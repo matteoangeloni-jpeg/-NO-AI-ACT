@@ -76,7 +76,17 @@ describe('Open Graph — complete on every page + the play shell', () => {
     // L'asserzione era binaria — «l'opposto come alternate» — e con una terza
     // lingua «l'opposto» non significa più niente: la pagina francese
     // dichiarava fr_FR e il test pretendeva it_IT.
-    const LOCALE: Record<string, string> = { it: 'it_IT', en: 'en_GB', fr: 'fr_FR', de: 'de_DE', es: 'es_ES', pt: 'pt_PT' };
+    // Era una mappa con sei lingue scritte a mano. Il 23 novembre 2026
+    // l'olandese è entrato nel sito e qui no: le pagine dichiaravano `nl_NL`
+    // e il controllo lo bocciava come «alternate sconosciuto», cioè accusava
+    // di un difetto la lingua nuova invece di accorgersi di non conoscerla.
+    // Il locale di Open Graph è `lingua_PAESE`, e il paese coincide con la
+    // lingua tranne due eccezioni storiche: l'inglese britannico e il
+    // portoghese europeo, che sono le varianti che questo sito pubblica.
+    const PAESE: Record<string, string> = { en: 'GB', pt: 'PT' };
+    const LOCALE: Record<string, string> = Object.fromEntries(
+      LANGUAGE_CODES.map((l: string) => [l, `${l}_${PAESE[l] ?? l.toUpperCase()}`])
+    );
     for (const d of ALL) {
       const html = read(fileOf(d));
       // la coque /play/ è in italiano (lang="it")

@@ -37,9 +37,20 @@ const get=(text,lang,required=true)=>{
  return text;
 };
 function ancestor(node,check){for(let parent=node.parentNode;parent;parent=parent.parentNode)if(check(parent))return true;return false;}
-function invariant(node){
+// I blocchi `pre.cite-block` del press kit sono PROSA da copiare e
+// ripubblicare — descrizione, dichiarazione privacy, biografia — non codice.
+// La regola precedente saltava tutto cio' che sta dentro `code`/`pre` con una
+// sola eccezione, riconosciuta dalle prime parole di una frase: tradotto il
+// blocco della descrizione, gli altri TRE restavano in inglese in tedesco,
+// spagnolo, portoghese e olandese. Un giornalista tedesco copiava e
+// ripubblicava una frase inglese, e la frase era quella sulla privacy.
+// Le citazioni di `how-to-cite` (APA, BibTeX) usano la stessa classe e NON
+// vanno tradotte: la distinzione e' la pagina, non la prima parola.
+const PROSA_RIUSABILE = /\/en\/press-kit\//;
+function invariant(node,base=''){
  if(ancestor(node,n=>['script','style','noscript'].includes(n.tagName)))return true;
- if(ancestor(node,n=>['code','pre'].includes(n.tagName))&&!node.value?.startsWith('NO AI ACT is a free, open-source serious game'))return true;
+ const riusabile=PROSA_RIUSABILE.test(base)&&ancestor(node,n=>attr(n,'class')==='cite-block');
+ if(ancestor(node,n=>['code','pre'].includes(n.tagName))&&!riusabile)return true;
  if(ancestor(node,n=>n.tagName==='a'&&attr(n,'rel')?.includes('external'))&&ancestor(node,n=>n.tagName==='h3'||attr(n,'id')==='press-references'))return true;
  if(ancestor(node,n=>attr(n,'class')==='press-outlet'))return true;
  if(ancestor(node,n=>attr(n,'class')==='locale-links'))return true;
@@ -74,7 +85,7 @@ function translate(source,base,lang,{italianShell=false}={}){
  for(const node of all){
   const location=node.sourceCodeLocation;if(!location)continue;
   const shell=ancestor(node,n=>n.tagName==='header')||node.tagName==='header'||italianShell&&(ancestor(node,n=>n.tagName==='footer')||node.tagName==='footer');
-  if(node.nodeName==='#text'&&!invariant(node)&&!shell)add(location.startOffset,location.endOffset,escape(get(node.value,lang)));
+  if(node.nodeName==='#text'&&!invariant(node,base)&&!shell)add(location.startOffset,location.endOffset,escape(get(node.value,lang)));
   if(node.tagName==='script'&&attr(node,'type')==='application/ld+json'){
    const data=JSON.parse(node.childNodes.map(n=>n.value??'').join(''));
    const update=value=>{if(!value||typeof value!=='object')return;for(const[key,child]of Object.entries(value)){

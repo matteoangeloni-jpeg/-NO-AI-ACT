@@ -153,6 +153,24 @@ describe('parità di localizzazione fra le lingue pubblicate', () => {
     });
   }
 
+/**
+ * Il prefisso che gli URL di una lingua devono avere, DERIVATO dalle lingue.
+ *
+ * Erano due mappe scritte a mano con sei lingue dentro. Il 23 novembre 2026
+ * l'olandese è entrato nel gioco e nelle due mappe no: il controllo è morto
+ * con «nessuna regola di prefisso per nl», cioè ha smesso di guardare proprio
+ * la lingua appena arrivata — quella che aveva più bisogno di essere guardata.
+ * Un elenco di lingue scritto a mano dentro il controllo che verifica le
+ * lingue è la stessa classe di difetto che il controllo esiste per prendere.
+ *
+ * L'italiano è la lingua alla radice del sito: il suo prefisso è la base
+ * NON seguita da nessun'altra lingua. Le altre hanno la propria cartella.
+ */
+const prefissoDi = (lang: string, base: string): RegExp => {
+  const altre = LANGUAGE_CODES.filter((l) => l !== 'it').map((l) => `${l}/`).join('|');
+  return lang === 'it' ? new RegExp(`^${base}(?!${altre})`) : new RegExp(`^${base}${lang}/`);
+};
+
   test('ogni lingua ha i propri collegamenti al sito, non quelli di un\'altra', () => {
     // IL DIFETTO CHE QUESTO CONTROLLO ESISTE PER PRENDERE.
     // `Record<LanguageCode, SiteLinkSet>` pretende sette URL per lingua, NON
@@ -160,18 +178,9 @@ describe('parità di localizzazione fra le lingue pubblicate', () => {
     // compila benissimo, e produce un francese che rimanda a pagine inglesi
     // senza che nulla lo segnali. È il caso peggiore, non il migliore, perché
     // non si manifesta come errore ma come esperienza mescolata.
-    const prefisso: Record<string, RegExp> = {
-      it: /^\.\.\/(?!en\/|fr\/|de\/|es\/|pt\/)/,
-      en: /^\.\.\/en\//,
-      fr: /^\.\.\/fr\//,
-      de: /^\.\.\/de\//,
-      es: /^\.\.\/es\//,
-      pt: /^\.\.\/pt\//
-    };
     const fuoriposto: string[] = [];
     for (const lang of LANGUAGE_CODES) {
-      const atteso = prefisso[lang];
-      expect(atteso, `nessuna regola di prefisso per ${lang}: aggiungerla`).toBeTruthy();
+      const atteso = prefissoDi(lang, '\\.\\./');
       for (const [chiave, url] of Object.entries(SITE_LINKS[lang])) {
         if (!atteso.test(url)) fuoriposto.push(`SITE_LINKS.${lang}.${chiave} = ${url}`);
       }
@@ -183,20 +192,17 @@ describe('parità di localizzazione fra le lingue pubblicate', () => {
   });
 
   test('i collegamenti ai concetti e quelli di ripiego restano nella lingua', () => {
-    const prefisso: Record<string, RegExp> = {
-      it: /^\/(?!en\/|fr\/|de\/|es\/|pt\/)/, en: /^\/en\//, fr: /^\/fr\//,
-      de: /^\/de\//, es: /^\/es\//, pt: /^\/pt\//
-    };
+
     const fuoriposto: string[] = [];
     for (const [concetto, perLingua] of Object.entries(CONCEPT_LINKS)) {
       for (const lang of LANGUAGE_CODES) {
         const url = (perLingua as Record<string, string>)[lang];
-        if (!prefisso[lang].test(url)) fuoriposto.push(`CONCEPT_LINKS.${concetto}.${lang} = ${url}`);
+        if (!prefissoDi(lang, '/').test(url)) fuoriposto.push(`CONCEPT_LINKS.${concetto}.${lang} = ${url}`);
       }
     }
     for (const lang of LANGUAGE_CODES) {
       for (const url of FALLBACK_LINKS[lang]) {
-        if (!prefisso[lang].test(url)) fuoriposto.push(`FALLBACK_LINKS.${lang} = ${url}`);
+        if (!prefissoDi(lang, '/').test(url)) fuoriposto.push(`FALLBACK_LINKS.${lang} = ${url}`);
       }
     }
     expect(fuoriposto, `fuori lingua:\n  ${fuoriposto.join('\n  ')}`).toEqual([]);

@@ -12,6 +12,24 @@ import { publicRoutes, languageCode } from '../src/site/route-inventory.mjs';
 const root = resolve(__dirname, '..');
 const read = (p: string) => readFileSync(resolve(root, p), 'utf8');
 const config = JSON.parse(read('scripts/seo/routes.config.json'));
+/**
+ * GLI HOST AMMESSI SI DERIVANO, E IL DIVIETO È SU QUELLI NUOVI.
+ *
+ * Questa riga vietava QUALUNQUE script esterno su queste pagine. Era vera
+ * quando le pagine europee erano sedici e nascevano senza analitica; oggi sono
+ * trentasette per lingua e portano il beacon di Cloudflare come le pagine
+ * italiane, inglesi e francesi — cioè l'unico host che il progetto dichiara
+ * pubblicamente e che `release.config.json` fissa in `runtimeHostAllowlist`.
+ * Il divieto alla lettera bocciava quindi la coerenza fra le lingue: 148 test
+ * rossi per una cosa giusta, e nessuno rosso il giorno che entrasse un host
+ * davvero nuovo in una lingua sola.
+ *
+ * Ciò che va vietato non è «uno script esterno», è «un host che non abbiamo
+ * dichiarato». L'elenco viene da release.config.json, come per le guardie
+ * privacy del gioco: aggiungere un host senza dichiararlo lì fa fallire questo
+ * controllo invece di passare inosservato.
+ */
+const HOST_AMMESSI: string[] = JSON.parse(read('release.config.json')).runtimeHostAllowlist ?? [];
 const attr = (n: any, name: string) => n.attrs?.find((a: any) => a.name === name)?.value;
 function nodes(n: any): any[] { return [n, ...(n.childNodes ?? []).flatMap(nodes)]; }
 
@@ -38,7 +56,12 @@ describe('European website localization aligned with gameplay', () => {
       expect(main.replace(/<[^>]+>/g, ' ').split(/\s+/).length).toBeGreaterThan(180);
       const play = all.filter(n => n.tagName === 'a' && attr(n, 'href')?.startsWith('/play/'));
       expect(new Set(play.map(n => attr(n, 'href')))).toEqual(new Set(LANGUAGE_CODES.map(lang => `/play/?lang=${lang}`)));
-      expect(html).not.toMatch(/<script[^>]+src="https?:/);
+      const host = [...html.matchAll(/<script[^>]+src="(https?:\/\/[^"]+)"/g)].map(m => new URL(m[1]).host);
+      expect(host.filter(h => !HOST_AMMESSI.includes(h)), `${route.dir}: host non dichiarati in runtimeHostAllowlist`).toEqual([]);
+      // Senza questa riga il controllo sopra sarebbe verde anche su una pagina
+      // senza alcuno script: passerebbe per assenza, non per correttezza, e
+      // non direbbe niente il giorno che l'elenco degli host cambia.
+      expect(host.length, `${route.dir}: nessuno script esterno, il controllo non misura niente`).toBeGreaterThan(0);
       expect(html).not.toContain('<form');
       expect(html).not.toContain('TBD');
       expect(html).not.toMatch(/\{(?:FR|EN|DE|ES|PT)\}/);

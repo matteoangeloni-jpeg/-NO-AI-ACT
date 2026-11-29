@@ -41,8 +41,12 @@ describe('explicit adult session consent and independent writing consent',()=>{
   expect(events.every(e=>validJournalEvent(e)&&e.caseId==='case_scoring'&&e.attemptId&&e.properties.stage==='before_feedback')).toBe(true);
   expect(events[1].writing).toEqual({uncertainty:'Missing log'});
  });
- it('accepts the complete copy contract in all six game languages',()=>{
-  expect(Object.keys(JOURNAL_COPY)).toEqual(LANGUAGE_CODES);const keys=Object.keys(JOURNAL_COPY.it).sort();
+ it('accepts the complete copy contract in every game language',()=>{
+  // Si confrontano INSIEMI, non sequenze: l'ordine in cui le lingue compaiono
+  // nell'oggetto e' cosmetico, e il 23 novembre 2026 l'olandese e' stato messo
+  // per primo invece che in fondo. Il controllo falliva per l'ordine mentre il
+  // contratto — una voce per lingua, stesse chiavi — era rispettato.
+  expect(Object.keys(JOURNAL_COPY).slice().sort()).toEqual(LANGUAGE_CODES.slice().sort());const keys=Object.keys(JOURNAL_COPY.it).sort();
   for(const lang of LANGUAGE_CODES){const copy=JOURNAL_COPY[lang];expect(Object.keys(copy).sort()).toEqual(keys);
    for(const value of Object.values(copy))if(typeof value==='string')expect(value.length).toBeGreaterThan(5);
    expect(copy.purpose).toContain('24');expect(copy.scope).toContain('90');expect(copy.adult).toContain('18');expect(copy.writing.length).toBeGreaterThan(100);
