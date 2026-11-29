@@ -38,7 +38,7 @@
       "timeNote": "De duur is een schatting, geen aftelling. Je kunt de moeilijkheidsgraad nog steeds in de instellingen veranderen."
     },
     "mobile": {
-      "open": "OPEN DOCUMENT",
+      "open": "DOCUMENT OPENEN",
       "uncite": "CITATIE OPHEFFEN",
       "search": "Het archief doorzoeken",
       "close": "SLUITEN"
@@ -561,8 +561,8 @@
         "questionsLabel": "BESPREKINGSVRAGEN",
         "reviewLabel": "ADVIES VOOR HERHALING",
         "reviewLine": "Lees de rechtsregelkaarten opnieuw bij casussen met een niet-conforme of betwistbare uitkomst.",
-        "downloadJson": "DOWNLOAD .JSON",
-        "downloadTxt": "DOWNLOAD .TXT",
+        "downloadJson": ".JSON DOWNLOADEN",
+        "downloadTxt": ".TXT DOWNLOADEN",
         "print": "AFDRUKKEN",
         "back": "TERUG NAAR HET VERSLAG",
         "notCompleted": "casus niet afgerond",
@@ -733,7 +733,7 @@
       "toastPrefixes": {
         "info": "MEDEDELING",
         "warning": "WAARSCHUWING",
-        "alert": "ALERT",
+        "alert": "ALARM",
         "ok": "VASTGELEGD"
       },
       "levels": {
@@ -798,8 +798,8 @@
       "osservatorio": "Arbeidswaarnemingspost",
       "municipio": "Centraal stadhuis",
       "lavoro": "Werkgelegenheidsagentschap",
-      "media": "Civic Media Center",
-      "scuola": "School of Emotions",
+      "media": "Stedelijk Mediacentrum",
+      "scuola": "School van de Emoties",
       "ospedale": "Predictief ziekenhuis",
       "sorveglianza": "Stadssurveillancecentrum",
       "welfare": "Bureau voor Welzijn en Diensten",
