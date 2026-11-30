@@ -28,16 +28,43 @@ const root = resolve(__dirname, '..');
 const read = (p: string) => readFileSync(resolve(root, p), 'utf8');
 const SITE = 'https://www.no-ai-act.eu/';
 
-/** Il motto, nella sola forma ammessa. Qualunque variante è una deriva. */
-const MOTTO_IT = "Fatto con l'IA, non dall'IA";
+/**
+ * IL MOTTO, UNA FORMA SOLA PER LINGUA, E LE LINGUE SI DERIVANO.
+ *
+ * Erano tre costanti scritte qui: italiano, inglese, francese. Il sito nel
+ * frattempo e' arrivato a sette lingue, e questo controllo ne guardava tre:
+ * tedesco, spagnolo, portoghese e olandese non erano verificati da nessuno.
+ * Quando lo sono stati, il 29 novembre 2026, portavano tre difetti che
+ * nessuno aveva visto — il francese aveva DUE motti diversi sulla stessa
+ * pagina (titolo «Fait avec l'IA», piè di pagina «Fabriqué avec l'IA»), il
+ * tedesco e lo spagnolo usavano l'acronimo inglese «AI» su un sito che
+ * scrive «KI» e «IA» dappertutto, e il portoghese concordava al femminile
+ * con niente.
+ *
+ * Ora l'italiano resta scritto qui perche' e' la lingua sorgente, e le altre
+ * si leggono dal dizionario che genera le pagine: la stessa fonte da cui
+ * escono i piè di pagina. Se una traduzione cambia, cambia in un posto solo.
+ */
 const MOTTO_EN = 'Made with AI, not by AI';
-const MOTTO_FR = "Fait avec l'IA, non par l'IA";
+const MOTTO_IT = "Fatto con l'IA, non dall'IA";
+const dizionario = (lang: string): Record<string, string> =>
+  JSON.parse(read(`src/site/unified/${lang}.json`));
+function mottoDi(lang: string): string {
+  if (lang === 'it') return MOTTO_IT;
+  if (lang === 'en') return MOTTO_EN;
+  const v = dizionario(lang)[MOTTO_EN];
+  if (!v) throw new Error(`nessun motto per ${lang}: il dizionario non lo traduce`);
+  return v;
+}
 
-function paginePubblicate(): string[] {
-  const out: string[] = [];
-  for (const sitemap of ['public/sitemap-it.xml', 'public/sitemap-en.xml', 'public/sitemap-fr.xml']) {
-    for (const m of read(sitemap).matchAll(/<loc>([^<]+)<\/loc>/g)) {
-      out.push(`${m[1].slice(SITE.length)}index.html`);
+/** Le lingue pubblicate, dai figli del sitemap index. */
+const LINGUE = [...read('public/sitemap.xml').matchAll(/sitemap-([a-z]{2})\.xml/g)].map((m) => m[1]);
+
+function paginePubblicate(): Array<[string, string]> {
+  const out: Array<[string, string]> = [];
+  for (const lang of LINGUE) {
+    for (const m of read(`public/sitemap-${lang}.xml`).matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      out.push([lang, `${m[1].slice(SITE.length)}index.html`]);
     }
   }
   return out;
@@ -46,10 +73,9 @@ function paginePubblicate(): string[] {
 describe("dichiarazione sull'uso dell'IA", () => {
   it('è nel piè di pagina di ogni rotta pubblicata, nella lingua della pagina', () => {
     const senza: string[] = [];
-    for (const pagina of paginePubblicate()) {
-      const html = read(pagina);
-      const atteso = pagina.startsWith('en/') ? MOTTO_EN : pagina.startsWith('fr/') ? MOTTO_FR : MOTTO_IT;
-      if (!html.includes(atteso)) senza.push(`${pagina}: manca «${atteso}»`);
+    for (const [lang, pagina] of paginePubblicate()) {
+      const atteso = mottoDi(lang);
+      if (!read(pagina).includes(atteso)) senza.push(`${pagina}: manca «${atteso}»`);
     }
     expect(
       senza,
@@ -63,11 +89,12 @@ describe("dichiarazione sull'uso dell'IA", () => {
     // assente: suggerisce che il testo sia approssimativo, e su una pagina che
     // parla di trasparenza l'approssimazione è il difetto.
     const varianti: string[] = [];
-    const quasi = /(Fatto|Realizzato|Creato) con (l'|l’)?(IA|AI)[^<]{0,40}|(Fait|Réalisé|Créé) avec (l'|l’)?(IA|AI)[^<]{0,40}|(Made|Built|Created) with AI[^<]{0,40}/g;
-    for (const pagina of paginePubblicate()) {
+    const quasi = /(Fatto|Realizzato|Creato) con (l'|l’)?(IA|AI)[^<]{0,40}|(Fait|Réalisé|Créé|Fabriqué) avec (l'|l’)?(IA|AI)[^<]{0,40}|(Made|Built|Created) with AI[^<]{0,40}|(Hergestellt|Gemacht) mit (KI|AI)[^<]{0,40}|(Hecho|Realizado) con (IA|AI)[^<]{0,40}|(Feito|Feita) com (IA|AI)[^<]{0,40}|(Gemaakt|Vervaardigd) met (AI|KI)[^<]{0,40}/g;
+    const ammessi = new Set(LINGUE.map(mottoDi));
+    for (const [, pagina] of paginePubblicate()) {
       for (const m of read(pagina).matchAll(quasi)) {
         const trovato = m[0].trim();
-        if (trovato !== MOTTO_IT && trovato !== MOTTO_EN && trovato !== MOTTO_FR) varianti.push(`${pagina}: «${trovato}»`);
+        if (!ammessi.has(trovato)) varianti.push(`${pagina}: «${trovato}»`);
       }
     }
     expect(varianti, `varianti del motto:\n  ${varianti.join('\n  ')}`).toEqual([]);
@@ -100,7 +127,7 @@ describe("dichiarazione sull'uso dell'IA", () => {
       /disclosure (obligation|requirement)[^<.]{0,40}(met|satisfied|discharged)/i
     ];
     const colpevoli: string[] = [];
-    for (const pagina of paginePubblicate()) {
+    for (const [, pagina] of paginePubblicate()) {
       const html = read(pagina);
       for (const re of vietate) {
         const m = html.match(re);

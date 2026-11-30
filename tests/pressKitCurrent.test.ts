@@ -1,7 +1,14 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 
-const pages = ['press-kit', 'en/press-kit', 'fr/dossier-de-presse', 'de/pressemappe', 'es/kit-de-prensa', 'pt/kit-de-imprensa'];
+/**
+ * Le rotte del press kit, una per lingua, dalla fonte unica delle rotte.
+ * Erano sei scritte a mano e l'olandese non c'era: il kit arrivato per ultimo
+ * era l'unico che nessuno controllava.
+ */
+const routeGroup: Record<string, string> = JSON.parse(readFileSync('scripts/seo/routes.config.json', 'utf8'))
+  .pairs.find((p: Record<string, string>) => p.en === 'en/press-kit');
+const pages = Object.values(routeGroup);
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version as string;
 const releaseDate = JSON.parse(readFileSync('release.config.json', 'utf8')).releaseDate as string;
 const screenshotVersion = JSON.parse(readFileSync('release.config.json', 'utf8')).pressScreenshotVersion ?? version;
@@ -9,11 +16,12 @@ const imageDirectory = `/assets/press/screenshots-v${version.split('.')[0]}/`;
 describe('public press kit freshness', () => {
   for (const route of pages) it(`${route} describes the public release without stale privacy claims`, () => {
     const html = readFileSync(`${route}/index.html`, 'utf8');
-    if (pages.indexOf(route) < 3) {
-      expect(html).toContain(releaseDate);
-      expect(html).toContain('id="release-title"');
-      expect(html).toContain('id="coverage-title"');
-    } else expect(html).toContain('section-11');
+    // Ogni kit dichiara la data del rilascio che descrive e porta la sezione
+    // sullo stato del rilascio. La distinzione fra «prime tre lingue» e «le
+    // altre» era posizionale: `pages.indexOf(route) < 3` smetteva di voler
+    // dire qualcosa appena l'elenco cambiava ordine o lunghezza.
+    expect(html, `${route}: data del rilascio`).toContain(releaseDate);
+    expect(html, `${route}: sezione rilascio`).toContain('id="release-title"');
     expect(html).toContain('/game-statistics.html#');
     expect(html).toMatch(new RegExp(`<td>v?${version.replace(/\./g, '\\.')}</td>`));
     // Search/social descriptions and table captions must identify the same
@@ -35,8 +43,8 @@ describe('public press kit freshness', () => {
     for (const route of pages) {
       const html = readFileSync(`${route}/index.html`, 'utf8');
       for (const target of pages) expect(html).toContain(`https://www.no-ai-act.eu/${target}/`);
-      expect(html).toMatch(/interfaccia italiana|Italian interface|interface italienne|italienischen Benutzeroberfläche|interfaz italiana|interface italiana/);
-      expect(html).toMatch(new RegExp(`(?:versione|version|Version|versión|versão) ${screenshotVersion.replaceAll('.', '\\.')}`));
+      expect(html, `${route}: lingua dell'interfaccia nelle immagini`).toMatch(/interfaccia italiana|Italian interface|interface italienne|italienisch\w* (?:Benutzer)?[Oo]berfläche|interfaz italiana|interface italiana|Italiaanse interface/);
+      expect(html).toMatch(new RegExp(`(?:versione|version|Version|versión|versão|versie) ${screenshotVersion.replaceAll('.', '\\.')}`));
     }
   });
   it('the public logo is copied into the deployment and guarded', () => {

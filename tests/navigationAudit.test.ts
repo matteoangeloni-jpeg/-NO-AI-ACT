@@ -8,6 +8,9 @@ const read = (p: string) => readFileSync(resolve(root, p), 'utf8');
 
 
 const file = (dir: string) => (dir === '' ? 'index.html' : `${dir}/index.html`);
+
+/** Le lingue pubblicate, dai figli del sitemap index. */
+const LINGUE = [...read('public/sitemap.xml').matchAll(/sitemap-([a-z]{2})\.xml/g)].map((m) => m[1]);
 const isEn = (dir: string) => dir === 'en' || dir.startsWith('en/');
 
 /** Resolve a relative/absolute href from a page dir to a repo file path, or null to skip. */
@@ -17,7 +20,12 @@ function resolveHref(dir: string, hrefRaw: string): string | null {
   if (href === '') return null; // pure anchor / query
   let path: string;
   if (href.startsWith('/')) {
-    path = href.slice(1);
+    // La barra finale va tolta: senza, `/educazione/` diventava
+    // `educazione//index.html` e non corrispondeva a nessuna cartella nota.
+    // Il ramo relativo scartava gia' i segmenti vuoti, quello assoluto no, e
+    // la differenza si vedeva solo sulle pagine raggiunte UNICAMENTE da link
+    // assoluti — cioe' quelle che stanno solo nel menu, le piu' fragili.
+    path = href.slice(1).replace(/\/+$/, '');
   } else {
     const parts = dir === '' ? [] : dir.split('/');
     for (const seg of href.split('/')) {
@@ -51,25 +59,47 @@ describe('global navigation — presence and content', () => {
     for (const d of ALL_PUBLIC) {
       const html = read(file(d));
       expect(html, `${d}: site-nav`).toContain('class="site-nav"');
-      expect(html, `${d}: nav-lang toggle`).toContain('class="nav-lang"');
-      expect(html, `${d}: nav aria-label`).toMatch(/aria-label="(Navigazione principale|Primary navigation)"/);
+      // IL CAMBIO LINGUA NON E' PIU' UN INTERRUTTORE. Si pretendeva
+      // `class="nav-lang"`, cioe' il collegamento singolo verso l'inglese di
+      // quando le lingue erano due. Oggi sono sette e il cambio lingua e' la
+      // barra `locale-links`, che le elenca tutte: pretendere la vecchia
+      // classe bocciava la pagina proprio perche' il selettore era migliorato.
+      expect(html, `${d}: selettore di lingua`).toContain('class="locale-links"');
+      for (const lang of LINGUE) {
+        expect(html, `${d}: il selettore non offre ${lang}`).toMatch(new RegExp(`hreflang="${lang === 'pt' ? 'pt-PT' : lang}"`));
+      }
     }
   });
 
-  it('nav includes the required top-level groups (structured menu)', () => {
-    for (const d of ALL_PUBLIC) {
+  it('ogni pagina mostra lo stesso menu della propria pagina d\'ingresso', () => {
+    // I GRUPPI NON SI ELENCANO PIU' QUI. Erano due liste scritte a mano
+    // («Risorse», «Aziende e PA»…) e il menu e' stato ridisegnato: i gruppi
+    // ora sono Gioca, Impara, Docenti, AI Act, Organizzazioni. Le liste
+    // bocciavano ogni pagina del sito per un cambiamento voluto, e non
+    // avrebbero detto niente nel caso che conta davvero — UNA pagina con il
+    // menu monco, mentre tutte le altre ce l'hanno intero.
+    //
+    // La proprieta' giusta e' il confronto: il menu di ogni pagina deve avere
+    // gli stessi gruppi e le stesse destinazioni di quello della pagina
+    // d'ingresso della sua lingua. Un gruppo rinominato passa; un gruppo
+    // perso su una pagina sola, no.
+    const menu = (d: string) => {
       const html = read(file(d));
       const nav = html.slice(html.indexOf('class="site-nav"'), html.indexOf('</nav>'));
-      const top = isEn(d)
-        ? ['>Play<', '>Education<', '>Teachers<', '>AI Act<', '>Business and public sector<', '>Glossary<', '>Privacy<']
-        : ['>Gioca<', '>Risorse<', '>Docenti<', '>AI Act<', '>Aziende e PA<', '>Glossario<', '>Privacy<'];
-      for (const t of top) expect(nav, `${d}: ${t}`).toContain(t);
-      // descriptive submenu items are present too
-      const subs = isEn(d)
-        ? ['>Education hub<', '>AI Act for teachers<', '>EU AI Act guide<']
-        : ['>Hub educativo<', '>AI Act per docenti<', '>Guida AI Act<'];
-      for (const s of subs) expect(nav, `${d}: ${s}`).toContain(s);
+      return {
+        gruppi: [...nav.matchAll(/<button class="nav-sub-btn"[^>]*>([^<]+)</g)].map(([, g]) => g).sort(),
+        mete: [...new Set([...nav.matchAll(/href="([^"]+)"/g)]
+          .map(([, h]) => resolveToDir(d, h)).filter((x): x is string => x !== null))].sort()
+      };
+    };
+    const atteso = { it: menu(''), en: menu('en') };
+    for (const d of ALL_PUBLIC) {
+      const rif = isEn(d) ? atteso.en : atteso.it;
+      const mio = menu(d);
+      expect(mio.gruppi, `${d}: gruppi del menu diversi dalla pagina d'ingresso`).toEqual(rif.gruppi);
+      expect(mio.mete, `${d}: destinazioni del menu diverse dalla pagina d'ingresso`).toEqual(rif.mete);
     }
+    expect(atteso.it.gruppi.length, 'la home non ha gruppi: il confronto non misura niente').toBeGreaterThan(2);
   });
 
   /**
@@ -91,9 +121,14 @@ describe('global navigation — presence and content', () => {
     for (const d of ALL_PUBLIC) {
       const html = read(file(d));
       const nav = html.slice(html.indexOf('class="site-nav"'), html.indexOf('</nav>'));
-      const i = nav.indexOf('id="sub-organizzazioni"');
-      expect(i, `${d}: gruppo aziende/PA assente dal menu`).toBeGreaterThan(-1);
-      const gruppo = nav.slice(i, nav.indexOf('</ul>', i));
+      // Il gruppo si riconosce dalla pagina che DEVE contenere, non da un id:
+      // `sub-organizzazioni` non esiste piu' dopo la riprogettazione del menu,
+      // e un id e' un dettaglio di generazione, mentre la pubblica
+      // amministrazione nel menu e' la promessa al lettore.
+      const pagina = isEn(d) ? 'en/ai-act-public-administration' : 'ai-act-pubblica-amministrazione';
+      const liste = [...nav.matchAll(/<ul[^>]*id="topics-\d+"[\s\S]*?<\/ul>/g)].map(([g]) => g);
+      const gruppo = liste.find((g) => g.includes(`/${pagina}/`)) ?? '';
+      expect(gruppo, `${d}: nessun gruppo del menu porta alla pubblica amministrazione`).not.toBe('');
       const mete = [...gruppo.matchAll(/href="([^"]+)"/g)]
         .map(([, h]) => resolveToDir(d, h))
         .filter((t): t is string => t !== null);

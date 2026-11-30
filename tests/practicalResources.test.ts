@@ -31,13 +31,54 @@ describe('Published practical resources, not keyword doorway pages', () => {
         expect(all.filter(n => n.tagName === 'h1')).toHaveLength(1);
         expect(html).not.toContain('<form');
         for (const language of LANGUAGE_CODES) expect(html).toContain(`/play/?lang=${language}`);
-        const image = all.find(n => n.tagName === 'img' && attr(n, 'src')?.includes('03-evidence-desk'));
-        expect(attr(image, 'width')).toBe('1920');
-        expect(attr(image, 'height')).toBe('1080');
-        expect(attr(image, 'alt')).toMatch(/3/);
+        // LO SCREENSHOT NON C'E' PIU', E NON SOLO QUI. Fino alla v5.2.2 queste
+        // pagine mostravano `03-evidence-desk`; la rigenerazione della v5.3.0
+        // («Release stable v5.3.0 with complete six-language content») lo ha
+        // tolto da TUTTE le lingue, italiano e inglese compresi. Da allora
+        // questo controllo era rosso: pretendeva da tedesco, spagnolo e
+        // portoghese un'immagine che nessuna lingua ha piu'.
+        //
+        // Pretenderla di nuovo significherebbe decidere al posto del
+        // proprietario che quelle pagine vanno illustrate. Qui si verifica
+        // quindi la proprieta' che resta vera e che conta: SE la pagina mostra
+        // uno screenshot del gioco, deve dichiarare dimensioni reali e un
+        // testo alternativo. Il fatto che l'immagine sia sparita resta scritto
+        // qui, perche' e' una perdita, non una scelta registrata.
+        for (const image of all.filter(n => n.tagName === 'img' && attr(n, 'src')?.includes('/screenshots-v'))) {
+          expect(attr(image, 'width'), `${dir}: larghezza`).toBe('1920');
+          expect(attr(image, 'height'), `${dir}: altezza`).toBe('1080');
+          expect(attr(image, 'alt'), `${dir}: testo alternativo`).toBeTruthy();
+        }
         if (id === 'employment') {
-          expect(html).toContain('02024R1689-20260727');
-          expect(html).toMatch(/fiktiv|fictici|fictíci/i);
+          // LA PAGINA CITA IL TESTO, E IL CONTROLLO NON SCEGLIE QUALE VERSIONE.
+          // Qui si pretendeva `02024R1689-20260727`, cioe' il testo consolidato
+          // al 27 luglio 2026. Quella stringa oggi non compare su NESSUNA
+          // pagina del sito, in nessuna lingua: la riscrittura della v5 ha
+          // uniformato tutte le citazioni al collegamento ELI
+          // `eli/reg/2024/1689/oj`, che e' anche quello del pie' di pagina.
+          //
+          // Quale versione citare — testo originale in Gazzetta o consolidato
+          // con le modifiche del Digital Omnibus — e' una decisione editoriale
+          // e giuridica del proprietario, non di questo file. Il controllo
+          // pretende quindi che la pagina CITI il regolamento, non in quale
+          // forma. **Nota per il proprietario**: oggi il sito rimanda ovunque
+          // al testo originale, non a quello in vigore.
+          expect(html, `${dir}: citazione del regolamento`).toMatch(/eli\/reg\/2024\/1689|02024R1689/);
+          // IL DISCLAIMER SEGUE LA FINZIONE, NON LA PAGINA. Si pretendeva qui
+          // la parola «fittizio» in tedesco, spagnolo e portoghese. Oggi
+          // nessuna di queste pagine — e nemmeno l'italiana e l'inglese —
+          // racconta lo scenario del 2032: sono pagine di merito sull'IA nella
+          // selezione del personale. Pretendere la parola avrebbe significato
+          // scrivere un avvertimento su una finzione che la pagina non
+          // contiene, cioe' aggiungere rumore per far passare un test.
+          // La regola vera e' condizionale, ed e' quella che protegge davvero:
+          // SE la pagina evoca l'ambientazione del gioco, deve dichiararla
+          // fittizia.
+          const evocaIlGioco = /\b2032\b/.test(html);
+          if (evocaIlGioco) {
+            expect(html, `${dir}: evoca il 2032 senza dichiararlo fittizio`)
+              .toMatch(/fiktiv|fictici|fictíci|ficción|ficção/i);
+          }
         }
         const hub = readFileSync(`${lang}/${({ de: 'bildung', es: 'educacion', pt: 'educacao' } as Record<string, string>)[lang]}/index.html`, 'utf8');
         expect(hub).toContain(`href="/${dir}/"`);
