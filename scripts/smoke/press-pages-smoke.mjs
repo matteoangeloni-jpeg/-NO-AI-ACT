@@ -4,13 +4,16 @@
  * press imagery, while preserving screenshots for human review.
  */
 import { chromium } from 'playwright';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { smokeBrowserLaunchOptions } from './lib-browser.mjs';
+import { publishedLanguages } from '../../src/site/route-inventory.mjs';
 
 const BASE = process.env.BASE || 'http://localhost:4200';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const cfg = JSON.parse(readFileSync(resolve(root, 'scripts/seo/routes.config.json'), 'utf8'));
+const pressKit = cfg.pairs.find(group => group.en === 'en/press-kit');
 const out = resolve(root, 'scripts/smoke/out/press-pages');
 mkdirSync(out, { recursive: true });
 
@@ -18,15 +21,12 @@ const pages = [
   ['provider-deployer', '/provider-deployer-ai-act/'],
   ['public-administration', '/ai-act-pubblica-amministrazione/'],
   ['fria', '/fria-ai-act-valutazione-diritti-fondamentali/'],
-  ['press-kit', '/press-kit/'],
   ['provider-deployer-en', '/en/provider-deployer-ai-act/'],
   ['public-administration-en', '/en/ai-act-public-administration/'],
   ['fria-en', '/en/fria-ai-act-fundamental-rights-impact-assessment/'],
-  ['press-kit-en', '/en/press-kit/'],
-  ['press-kit-fr', '/fr/dossier-de-presse/'],
-  ['press-kit-de', '/de/pressemappe/'],
-  ['press-kit-es', '/es/kit-de-prensa/'],
-  ['press-kit-pt', '/pt/kit-de-imprensa/']
+  // One press kit per published language, read from the route inventory: the
+  // transcribed list stopped at six and never saw the Dutch kit.
+  ...publishedLanguages(cfg).map(lang => [`press-kit${lang === 'it' ? '' : '-' + lang}`, `/${pressKit[lang]}/`])
 ];
 const viewports = [
   ['desktop', { width: 1440, height: 900 }],
@@ -107,4 +107,4 @@ if (failures.length) {
 }
 console.log('press pages smoke — PASS');
 console.log(`  screenshots: ${out}`);
-console.log('  ok 12 pagine, sei press kit, desktop/mobile/320px, logo e ZIP disponibili, 10 immagini Full HD valide');
+console.log(`  ok ${pages.length} pagine, ${publishedLanguages(cfg).length} press kit, desktop/mobile/320px, logo e ZIP disponibili, 10 immagini Full HD valide`);

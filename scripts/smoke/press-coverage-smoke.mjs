@@ -5,6 +5,10 @@ import { preview } from 'vite';
 import { chromium } from 'playwright';
 import { smokeBrowserLaunchOptions } from './lib-browser.mjs';
 import { PRESS_COVERAGE } from '../../src/site/press-coverage.mjs';
+import { publishedLanguages } from '../../src/site/route-inventory.mjs';
+import { readFileSync as leggi } from 'node:fs';
+// The carousel is on every language's landing page; the list here stopped at six.
+const LINGUE_PUBBLICATE = publishedLanguages(JSON.parse(leggi('scripts/seo/routes.config.json', 'utf8')));
 
 const out = resolve('scripts/smoke/out/press-coverage');
 mkdirSync(out, { recursive: true });
@@ -16,7 +20,7 @@ try {
   for (const width of [320, 390, 768, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
     await context.route(/cloudflareinsights\.com/, route => route.abort());
-    for (const [lang, path] of [['it', '/'], ['en', '/en/'], ['fr', '/fr/'], ['de', '/de/'], ['es', '/es/'], ['pt', '/pt/']]) {
+    for (const [lang, path] of LINGUE_PUBBLICATE.map(lang => [lang, lang === 'it' ? '/' : `/${lang}/`])) {
       const page = await context.newPage();
       await page.goto(`${base}${path}`, { waitUntil: 'networkidle' });
       const section = page.locator('section[aria-labelledby="press-title"]');

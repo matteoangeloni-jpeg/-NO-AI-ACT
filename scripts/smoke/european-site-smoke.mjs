@@ -3,10 +3,15 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { chromium } from 'playwright';
 import { smokeBrowserLaunchOptions } from './lib-browser.mjs';
-import { publicRoutes, languageCode } from '../../src/site/route-inventory.mjs';
+import { publicRoutes, languageCode, publishedLanguages } from '../../src/site/route-inventory.mjs';
 
 const cfg = JSON.parse(readFileSync('scripts/seo/routes.config.json', 'utf8'));
 const routes = publicRoutes(cfg).filter(r => process.argv.includes('--all-languages') || ['de', 'es', 'pt'].includes(r.lang));
+// The flag bar carries one link per published language; it was asserted as a
+// literal 6 and broke on the seventh.
+const LINGUE_PUBBLICATE = publishedLanguages(cfg);
+const LINGUE = LINGUE_PUBBLICATE.length;
+let contaHome = 0, contaLiteracy = 0, contaEducation = 0;
 const base = process.env.BASE ?? 'http://localhost:4218';
 const out = 'artifacts/european-localization';
 mkdirSync(out, { recursive: true });
@@ -76,11 +81,13 @@ try {
       results.push({ route: route.dir, width, ...state });
     }
   }
-  // Brand/intent edits must also keep the established IT/EN/FR heroes readable.
+  // Brand/intent edits must keep every language's hero readable, not only the
+  // six that existed when this loop was written.
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const lang of ['it', 'en', 'fr', 'de', 'es', 'pt']) {
+    for (const lang of LINGUE_PUBBLICATE) {
       await page.goto(`${base}/${lang === 'it' ? '' : `${lang}/`}`);
+      contaHome++;
       await page.locator('h1').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
       const state = await page.evaluate(() => {
         const heading = document.querySelector('h1');
@@ -91,7 +98,7 @@ try {
       });
       assert(state.title.includes('NO AI ACT'), `${lang}: product identity`);
       assert(!state.overflow && !state.overlap && !state.outside, `${lang}: hero layout at ${width}`);
-      assert.equal(await page.locator('.locale-links a').count(), 6);
+      assert.equal(await page.locator('.locale-links a').count(), LINGUE);
       assert(await page.locator('.locale-links img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0)), `${lang}: missing flag`);
       assert(await page.locator('.locale-links a').evaluateAll(links => links.every(link => {
         const rect = link.getBoundingClientRect();
@@ -101,17 +108,25 @@ try {
     }
   }
   // Long localized headings and the activity must also fit narrow viewports.
-  const literacyRoutes = {
-    it: 'alfabetizzazione-ai', en: 'en/ai-literacy', fr: 'fr/maitrise-de-l-ia',
-    de: 'de/ki-kompetenz', es: 'es/alfabetizacion-ia', pt: 'pt/literacia-ia'
-  };
+  // Route and heading both come from their single sources: the transcribed
+  // copies here listed six languages and six hand-written heading fragments,
+  // and went stale on the seventh language and on every reworded heading.
+  const TITOLO_EN = 'An evidence-based AI literacy classroom activity';
+  const literacyGroup = cfg.pairs.find(group => group.en === 'en/ai-literacy');
+  const literacyRoutes = Object.fromEntries(
+    publishedLanguages(cfg).map(lang => [lang, literacyGroup[lang]]).filter(([, dir]) => dir));
+  const titoloAtteso = lang => lang === 'en' ? TITOLO_EN
+    : JSON.parse(readFileSync(`src/site/unified/${lang}.json`, 'utf8'))[TITOLO_EN]
+      ?? "Un'attività di alfabetizzazione all'IA basata sulle prove";
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const [lang, dir] of Object.entries(literacyRoutes)) {
       await page.goto(`${base}/${dir}/`);
+      contaLiteracy++;
       assert(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), `${lang}: literacy overflow at ${width}`);
-      const exercise = page.locator('h2').filter({ hasText: /attività di alfabetizzazione|classroom activity|activité de maîtrise|Übung zur|actividad de alfabetización|atividade de literacia/ });
-      assert.equal(await exercise.count(), 1, `${lang}: missing literacy activity`);
+      const atteso = titoloAtteso(lang);
+      const exercise = page.locator('h2').filter({ hasText: atteso });
+      assert.equal(await exercise.count(), 1, `${lang}: missing literacy activity "${atteso}"`);
       await exercise.scrollIntoViewIfNeeded();
       assert(await exercise.isVisible());
       if (width === 390) await page.screenshot({ path: `${out}/literacy-${lang}-390.png`, animations: 'disabled' });
@@ -121,8 +136,9 @@ try {
   const educationGroup = cfg.pairs.find(group => group.en === 'en/education');
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const lang of ['it', 'en', 'fr', 'de', 'es', 'pt']) {
+    for (const lang of LINGUE_PUBBLICATE) {
       await page.goto(`${base}/${educationGroup[lang]}/`);
+      contaEducation++;
       assert(!await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), `${lang}: education overflow at ${width}`);
       for (const en of ['en/ai-act-classroom-lab', 'en/ai-in-recruitment-and-employment']) {
         const dir = cfg.pairs.find(group => group.en === en)[lang];
@@ -133,15 +149,21 @@ try {
   // The fallback is usable without scripts, not a JS-only language router.
   const fallback = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const plain = await fallback.newPage();
-  for (const lang of ['de', 'es', 'pt']) {
+  // #eu-topics was the id of the old six-language EU navigation; the unified
+  // nav numbers its submenus (topics-0…n) in every language, so the assertion
+  // had stopped describing the site. What matters is unchanged: without
+  // scripts the submenus are open rather than collapsed behind a button.
+  for (const lang of publishedLanguages(cfg).filter(l => l !== 'it' && l !== 'en')) {
     await plain.goto(`${base}/${lang}/`);
-    assert.equal(await plain.locator('.locale-links a').count(), 6);
-    assert(await plain.locator('#eu-topics').isVisible());
+    assert.equal(await plain.locator('.locale-links a').count(), LINGUE);
+    assert(await plain.locator('.nav-sub').first().isVisible(), `${lang}: submenus hidden without scripts`);
     assert(!await plain.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), `${lang}: no-JS overflow`);
   }
   assert.deepEqual(errors, []);
   writeFileSync(`${out}/results.json`, JSON.stringify({ generated: new Date().toISOString(), pass: true, results }, null, 2));
-  console.log(`PASS: ${results.length} route/viewport checks, 12 home layouts, 18 literacy layouts, 18 education layouts, menus, images, carousel and no-JS navigation.`);
+  // Counted, not asserted in prose: the literal "18 literacy layouts" stayed
+  // at six languages while seven were being checked.
+  console.log(`PASS: ${results.length} route/viewport checks, ${contaHome} home layouts, ${contaLiteracy} literacy layouts, ${contaEducation} education layouts, menus, images, carousel and no-JS navigation.`);
 } finally {
   await browser?.close();
   server?.kill();

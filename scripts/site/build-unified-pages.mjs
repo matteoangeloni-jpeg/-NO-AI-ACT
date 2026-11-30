@@ -60,6 +60,12 @@ function invariant(node,base=''){
 // The generic social card exists in every site language; the thematic ones
 // (play, education, guide, glossary) are shared. Without this, the English
 // card fronted every page of the five languages added after English.
+// Only canonical and alternate links are absolute URLs on the production
+// domain. Making every <link> absolute sent the stylesheet, the icon and the
+// preloads to https://www.no-ai-act.eu/..., where Vite cannot see them: the
+// five languages generated this way shipped in dist with a stylesheet that is
+// not in dist at all, so their pages rendered unstyled.
+const assoluto=node=>node.tagName==='link'&&/\b(canonical|alternate)\b/.test(attr(node,'rel')??'');
 function cartaSociale(value,lang){
  return value.replace(/no-ai-act-en-og\.png/g,lang==='it'?'no-ai-act-og.png':lang==='en'?'no-ai-act-en-og.png':`no-ai-act-${lang}-og.png`);
 }
@@ -104,7 +110,7 @@ function translate(source,base,lang,{italianShell=false}={}){
   }
   for(const attribute of node.attrs??[]){
    let next=attribute.value;
-   if(['href','src','action','poster'].includes(attribute.name)&&!next.startsWith('#'))next=ownLink(next,base,lang,node.tagName==='link',Boolean(attr(node,'hreflang')&&next.includes('/play/')));
+   if(['href','src','action','poster'].includes(attribute.name)&&!next.startsWith('#'))next=ownLink(next,base,lang,assoluto(node),Boolean(attr(node,'hreflang')&&next.includes('/play/')));
    if(['alt','title','aria-label','placeholder'].includes(attribute.name)&&!shell)next=get(next,lang);
    if(node.tagName==='meta'&&attribute.name==='content'){
     const name=attr(node,'name')??attr(node,'property');
