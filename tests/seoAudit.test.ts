@@ -78,15 +78,28 @@ describe('routes.config.json — the pair source of truth stays coherent', () =>
     }
   });
 
-  it('no mixed-language navigation: the nav language toggle is the only cross-language nav link', () => {
+  it('il cambio lingua offre ogni lingua pubblicata, e ognuna la propria pagina', () => {
+    // ERA UN INTERRUTTORE A DUE, ED E' DIVENTATO UNA BARRA A SETTE. Si
+    // pretendeva esattamente UN collegamento `class="nav-lang"` verso l'altra
+    // lingua: la regola descriveva il sito di quando le lingue erano due, e
+    // con sette bocciava ogni pagina — cioe' accusava il selettore di essere
+    // completo. La proprieta' che conta e' rimasta la stessa: da una pagina si
+    // raggiunge la STESSA pagina nelle altre lingue, non la loro home.
+    const LINGUE = Object.keys(cfg.pairs[0]).filter((k) => k !== 'enOnly');
     for (const p of cfg.pairs) {
-      for (const [d, other] of [[p.it, p.en], [p.en, p.it]] as const) {
+      for (const lang of LINGUE) {
+        const d = p[lang] as string | undefined;
+        if (d === undefined) continue;
         const html = read(d === '' ? 'index.html' : `${d}/index.html`);
-        const nav = html.slice(html.indexOf('class="site-nav"'), html.indexOf('</nav>'));
-        const langLinks = [...nav.matchAll(/class="nav-lang"[^>]*hreflang="(it|en)"/g)];
-        expect(langLinks.length, `${d}: one language toggle`).toBe(1);
-        const expectLang = d === p.it ? 'en' : 'it';
-        expect(langLinks[0][1], `${d}: toggle points to ${other}`).toBe(expectLang);
+        const i = html.indexOf('class="locale-links"');
+        expect(i, `${d}: nessun selettore di lingua`).toBeGreaterThan(-1);
+        const barra = html.slice(i, html.indexOf('</nav>', i));
+        for (const altra of LINGUE) {
+          const meta = p[altra] as string | undefined;
+          if (meta === undefined) continue;
+          const atteso = `href="/${meta}${meta === '' ? '' : '/'}"`;
+          expect(barra.includes(atteso), `${d}: il selettore non porta alla versione ${altra}`).toBe(true);
+        }
       }
     }
   });

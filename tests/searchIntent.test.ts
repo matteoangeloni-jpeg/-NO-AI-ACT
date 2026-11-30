@@ -24,7 +24,11 @@ describe('Search intent and brand clarity', () => {
       const html = read(file);
       const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
       expect(h1, lang).toContain('NO AI ACT');
-      expect(h1, lang).toMatch(/gioco|game|jeu|spiel|juego|jogo/i);
+      // «spel» e' l'olandese, e mancava: l'elenco delle parole per «gioco»
+      // aveva sei lingue quando il sito ne pubblica sette, e bocciava
+      // l'olandese per una parola che il suo titolo contiene davvero
+      // («onderzoeksspel»).
+      expect(h1, lang).toMatch(/gioco|game|jeu|spiel|spel|juego|jogo/i);
       expect(h1, lang).not.toMatch(/never entered|mai entrato/);
       expect(html).not.toMatch(/<meta\s+name="keywords"/i);
     }
@@ -36,13 +40,29 @@ describe('Search intent and brand clarity', () => {
     expect(read('.gitignore')).toContain('/.seo-cache/');
   });
   it('teacher-topic summaries introduce school use as well as playing the game', () => {
-    const pages = [
-      ['fr/ai-act-pour-enseignants', "Comprendre l'usage avant de classer le risque"],
-      ['de/ki-verordnung-fuer-lehrkraefte', 'KI-Nutzung in der Schule einordnen'],
-      ['es/reglamento-ia-para-docentes', 'Analizar el uso de IA en la escuela'],
-      ['pt/regulamento-ia-para-docentes', 'Analisar a utilização de IA na escola']
-    ];
-    for (const [dir, heading] of pages) expect(read(`${dir}/index.html`)).toContain(heading);
+    // NON SI FISSANO PIU' I TITOLI, SI VERIFICA LA PROPRIETA'. Qui stavano
+    // quattro intestazioni copiate alla lettera, e la riscrittura della v5 le
+    // ha cambiate tutte: il controllo e' diventato rosso per un cambiamento
+    // editoriale voluto, senza dire niente su cio' che gli stava a cuore —
+    // che queste pagine parlino anche dell'uso a scuola, non solo del gioco.
+    //
+    // Fissare un titolo tradotto ha un secondo costo, scoperto qui: nessuno
+    // rilegge una stringa che un test «protegge». Le quattro intestazioni
+    // attuali, quando sono state guardate, erano tradotte male in tutte e
+    // cinque le lingue — «at all» diventato «du tout» e «em tudo», il tedesco
+    // passato al «Sie», l'olandese che diceva «insegnare ALLA norma».
+    const SCUOLA = /scuola|school|école|Schule|escuela|escola|klas|classe|aula|Unterricht|docenti|enseignant|Lehrkräfte|docentes|leerkracht/i;
+    const pagine = Object.values(
+      (JSON.parse(read('scripts/seo/routes.config.json')) as { pairs: Record<string, string>[] })
+        .pairs.find((g) => g.en === 'en/ai-act-for-teachers') ?? {}
+    );
+    expect(pagine.length, 'nessuna pagina docenti nelle rotte: il controllo non misura niente').toBeGreaterThan(5);
+    for (const dir of pagine) {
+      const html = read(`${dir ? dir + '/' : ''}index.html`);
+      const main = html.split('<main')[1]?.split('</main>')[0] ?? '';
+      expect(SCUOLA.test(main), `${dir}: la pagina docenti non parla dell'uso a scuola`).toBe(true);
+      expect(main, `${dir}: la pagina docenti non rimanda al gioco`).toMatch(/\/play\/\?lang=/);
+    }
     expect(read('fr/ai-act-pour-enseignants/index.html')).toContain('pour-les-formateurs/');
   });
 });

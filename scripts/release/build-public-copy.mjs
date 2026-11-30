@@ -10,6 +10,48 @@ const families=['METHODOLOGY','LEGAL_LEARNING_MATRIX','COVERAGE_COMPLETION','ARG
 const readme=lang=>`README${lang==='it'?'':'.'+lang}.md`;
 const nav=prefix=>languages.map(lang=>`[${names[lang]}](${prefix}${readme(lang)})`).join(' · ');
 const href=(en,lang)=>release.domain+'/'+cfg.pairs.find(g=>g.en===en)[lang]+'/';
+/**
+ * LO STATO DEL RILASCIO, DERIVATO.
+ *
+ * La riscrittura della v5 ha tolto dal README la sezione che dice quale
+ * versione e' davvero taggata, quanti casi ci sono, quanti URL si pubblicano,
+ * che il DOI non esiste e che l'efficacia didattica non e' validata. Quelle
+ * righe sono la disciplina del progetto sul non dichiarare piu' di quanto sia
+ * vero, e sono rimaste fuori per tre release.
+ *
+ * Riaggiungerle a mano non bastava: questo script riscrive il README a ogni
+ * generazione e le avrebbe cancellate di nuovo. Qui si generano, dalla stessa
+ * `release.config.json` che i test leggono, cosi' non possono divergere.
+ */
+const statoRelease=()=>{
+ const pubblicato=release.versionTag===release.lastTaggedRelease;
+ const perLingua=Object.keys(release.publicUrls).filter(k=>k!=='total')
+  .map(k=>`${release.publicUrls[k]} ${k.toUpperCase()}`).join(' + ');
+ const lingue=Object.keys(release.publicUrls).filter(k=>k!=='total').map(k=>names[k]??k).join(', ');
+ return ['## <a name="stato-release"></a>Stato release','',
+  'Fonte machine-readable: [`release.config.json`](release.config.json)',
+  '(coerenza garantita da test automatici).',
+  `Note di rilascio: [\`docs/RELEASE_NOTES_${release.versionTag}.md\`](docs/RELEASE_NOTES_${release.versionTag}.md).`,'',
+  `- **Versione**: v${version} (fonte: \`package.json\`)`,
+  `- **Tag della versione**: \`${release.versionTag}\` — **${pubblicato?'pubblicato':'non ancora pubblicato'}**`,
+  `- **Ultima release effettivamente taggata**: \`${release.lastTaggedRelease}\``,
+  `- **Data di rilascio**: ${release.releaseDate}`,
+  `- **Casi giocabili**: ${release.playableCases}`,
+  `- **Lingue**: ${lingue}`,
+  `- **URL pubblici**: ${release.publicUrls.total} (${perLingua})`,
+  '- **Backend**: nessuno · **Account**: nessuno · **Raccolta dati personali**:',
+  '  nessuna · **Chiamate di rete durante il gameplay**: nessuna',
+  '- **DOI**: non ancora disponibile (previsto via Zenodo)',
+  '- **Efficacia didattica**: non ancora validata empiricamente','',
+  `In breve, in inglese: ${release.playableCases} playable cases, ${release.publicUrls.total} public URLs,`,
+  'no account and no personal-data collection.','',
+  'Riferimenti correnti:',
+  `[\`docs/RELEASE_NOTES_${release.versionTag}.md\`](docs/RELEASE_NOTES_${release.versionTag}.md) ·`,
+  '[`docs/OWNER_ACTIONS_2_0.md`](docs/OWNER_ACTIONS_2_0.md) ·',
+  '[`release.config.json`](release.config.json) ·',
+  '[`CITATION.cff`](CITATION.cff)',''].join('\n');
+};
+const distintivoStato=`[![Stato](https://img.shields.io/badge/stato-v${version.replace(/-/g,'--')}-3fa66a)](#stato-release)`;
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const releaseFile=lang=>`RELEASE_NOTES_v${version}${lang==='it'?'':'.'+lang}.md`;
 const releaseNav=languages.map(lang=>`[${names[lang]}](${releaseFile(lang)})`).join(' · ');
@@ -17,7 +59,11 @@ const dossierNav=languages.map(lang=>`[${names[lang]}](${readme(lang)})`).join('
 for(const lang of languages){
  const c=PUBLIC_COPY[lang],folder=lang==='it'?'':lang+'/';
  const text=`# NO AI ACT · v${version}\n\n${nav('')}\n\n**${c.tagline}**\n\n[▶ ${c.play}](${release.domain}/play/?lang=${lang}) · [${c.site}](${release.domain}/${lang==='it'?'':lang+'/'}) · [${c.release}](https://github.com/matteoangeloni-jpeg/-NO-AI-ACT/releases/tag/v${version})\n\n${c.intro}\n\n## ${c.coverage}\n\n${c.coverageText}\n\n## ${c.features}\n\n${c.items.map(item=>'- '+item).join('\n')}\n\n## ${c.method}\n\n${c.methodText}\n\n[${c.method}](docs/v5/${readme(lang)}) · [${c.docTitles[0]}](docs/v5/${folder}METHODOLOGY.md) · [${c.docTitles[1]}](docs/v5/${folder}LEGAL_LEARNING_MATRIX.md)\n\n## ${c.privacy}\n\n${c.privacyText}\n\n[${c.privacy}](${release.domain}/game-statistics.html#${lang}) · [${c.docTitles[7]}](docs/v5/${folder}SESSION_JOURNAL.md)\n\n## ${c.study}\n\n${c.studyText}\n\n[${c.docTitles[3]}](docs/v5/${folder}ARGUMENTATION_STUDY02.md) · [Study 02](research/study02/)\n\n## ${c.development}\n\nNode.js 22+ · TypeScript · Phaser 3 · Vite.\n\n\`\`\`sh\nnpm ci\nnpm run dev\n# http://localhost:5173/play/?lang=${lang}\nnpm run site:generate\nnpm run build\nnpm run study02:local\n# http://127.0.0.1:4262/\n\`\`\`\n\n## ${c.author}\n\n${c.authorText}\n\n[Matteo Angeloni](${href('en/matteo-angeloni',lang)})\n\n## ${c.license}\n\n${c.licenseText}\n\n[LICENSE](LICENSE) · [CREDITS](CREDITS.md) · [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES.md)\n\n## ${c.archive}\n\n[${c.release}](docs/${releaseFile(lang)}) · [${c.method}](docs/v5/${readme(lang)}) · [Press kit](${href('en/press-kit',lang)}) · [GDD](docs/GDD.md) · [README < v5.3.0](docs/archive/README_pre_v5.3.0.it.md)\n`;
- writeFileSync(readme(lang),text);
+ // La sezione sullo stato sta nel README italiano, che e' quello che i
+ // controlli di rilascio leggono e l'unico che la portava prima della v5.
+ writeFileSync(readme(lang), lang==='it'
+  ? text.replace(/^(# NO AI ACT · v[\d.]+\n)/, `$1\n${distintivoStato}\n`).replace(`## ${c.archive}`, statoRelease()+`\n## ${c.archive}`)
+  : text);
  let index=`# NO AI ACT V5 · ${c.method}\n\n${dossierNav}\n\n${c.coverageText}\n\n${c.methodText}\n\n${c.studyText}\n\n| ${c.method} | ${names[lang]} |\n|---|---|\n${families.map((name,i)=>`| ${c.docTitles[i]} | [${names[lang]}](${folder}${name}.md) |`).join('\n')}\n\n${c.privacyText}\n\n[${c.docTitles[7]}](${folder}SESSION_JOURNAL.md) · [${c.privacy}](${release.domain}/game-statistics.html#${lang}) · [v${version}](../${releaseFile(lang)})\n`;
  writeFileSync('docs/v5/'+readme(lang),index);
  const notes=`# NO AI ACT v${version} — ${c.releaseTitle}\n\n${releaseNav}\n\n2026-11-23 · ${c.release}\n\n${c.changes.map(item=>'- '+item).join('\n')}\n\n${c.methodText}\n\n${c.privacyText}\n\n${c.studyText}\n\n[${c.play}](${release.domain}/play/?lang=${lang}) · [${c.site}](${release.domain}/${lang==='it'?'':lang+'/'}) · [${c.method}](v5/${readme(lang)})\n`;

@@ -115,3 +115,29 @@ describe('all playable languages and cases traverse the actual client/server bou
   expect((await handleJournalAdmin(admin('/api/journal/sessions?from=2026-02-30&to=2026-03-01'),env,NOW))!.status).toBe(400);
  });
 });
+
+// The Dutch release failed on a CHECK constraint that listed six language codes
+// by hand: every application layer accepted 'nl' and the database refused it.
+// Migration 0008 removed that whitelist; this keeps the class from returning,
+// in the schema and in the one place the codes are still enumerated.
+describe('the schema never carries its own list of languages',()=>{
+ // Read the schema the migrations actually produce, not their text: migration
+ // 0007 is history and stays as it was applied, 0008 supersedes it.
+ it('the resulting schema enumerates no language codes',()=>{
+  const {db}=fixture();
+  const tables=db.sqlite.prepare("SELECT name,sql FROM sqlite_master WHERE type='table' AND name LIKE 'journal%'").all() as {name:string;sql:string}[];
+  expect(tables.map(t=>t.name).sort()).toEqual(['journal_daily_limits','journal_events','journal_revocations','journal_sessions']);
+  for(const {name,sql} of tables)
+   for(const [,list] of sql.matchAll(/CHECK\s*\(\s*(?:\w+\.)?language\s+IN\s*\(([^)]*)\)/gi))
+    expect.fail(`${name}: language IN (${list.trim()}) — derive it from release.config.json instead`);
+ });
+ it('every playable language survives a round trip through the real schema',async()=>{
+  const {env,db}=fixture();
+  for(const language of LANGUAGE_CODES){
+   const response=await handleJournalCollector(request('start',{...consent,language},'https://beta.no-ai-act.eu'),env,NOW);
+   expect(response.status,language).toBe(201);
+  }
+  expect(count(db,'journal_sessions')).toBe(LANGUAGE_CODES.length);
+  expect(new Set(db.sqlite.prepare('SELECT language FROM journal_sessions').all().map((r:any)=>r.language)).size).toBe(LANGUAGE_CODES.length);
+ });
+});

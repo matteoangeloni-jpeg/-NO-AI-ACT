@@ -12,3 +12,4 @@ Sitemap: https://www.no-ai-act.eu/sitemap-fr.xml
 Sitemap: https://www.no-ai-act.eu/sitemap-de.xml
 Sitemap: https://www.no-ai-act.eu/sitemap-es.xml
 Sitemap: https://www.no-ai-act.eu/sitemap-pt.xml
+Sitemap: https://www.no-ai-act.eu/sitemap-nl.xml

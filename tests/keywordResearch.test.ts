@@ -45,18 +45,20 @@ describe('Six-language keyword research, not unmeasured ranking claims', () => {
     }
   });
 
+  // The six headings used to be transcribed here, and five of the six drifted
+  // out of the pages without anyone noticing until the sixth broke the build.
+  // Each one is now read from the dictionary that generates it.
   it('adds a concrete literacy exercise to all six existing pages', () => {
-    const headings = {
-      it: "Un'attività di alfabetizzazione all'IA basata sulle prove",
-      en: 'An evidence-based AI literacy classroom activity',
-      fr: 'Une activité de maîtrise de l’IA fondée sur les preuves',
-      de: 'Eine Übung zur KI-Kompetenz im Unterricht',
-      es: 'Una actividad de alfabetización en IA para el aula',
-      pt: 'Uma atividade de literacia em IA para a sala de aula'
-    };
+    const INGLESE = 'An evidence-based AI literacy classroom activity';
+    const heading = (lang: string) =>
+      lang === 'en' ? INGLESE
+      : lang === 'it' ? "Un'attività di alfabetizzazione all'IA basata sulle prove"
+      : JSON.parse(readFileSync(`src/site/unified/${lang}.json`, 'utf8'))[INGLESE];
     for (const row of plan.filter((row: any) => row.topic === 'literacy')) {
       const html = readFileSync(`${row.dir}/index.html`, 'utf8');
-      expect(html).toContain(headings[row.lang as keyof typeof headings]);
+      const atteso = heading(row.lang);
+      expect(atteso, `${row.lang}: heading in the dictionary`).toBeTruthy();
+      expect(html, `${row.lang}: ${atteso}`).toContain(atteso);
       expect(html).not.toContain('<form');
       expect(row.gap).toContain('esercizio localizzato');
     }

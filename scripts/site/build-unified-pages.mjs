@@ -57,6 +57,12 @@ function invariant(node,base=''){
  if(ancestor(node,n=>n.tagName==='a'&&attr(n,'hreflang')&&attr(n,'href')?.includes('/play/')))return true;
  return false;
 }
+// The generic social card exists in every site language; the thematic ones
+// (play, education, guide, glossary) are shared. Without this, the English
+// card fronted every page of the five languages added after English.
+function cartaSociale(value,lang){
+ return value.replace(/no-ai-act-en-og\.png/g,lang==='it'?'no-ai-act-og.png':lang==='en'?'no-ai-act-en-og.png':`no-ai-act-${lang}-og.png`);
+}
 function ownLink(value,base,lang,absolute=false,multi=false){
  let url;try{url=new URL(value,base);}catch{return value;}
  if(url.origin===origin){
@@ -91,7 +97,7 @@ function translate(source,base,lang,{italianShell=false}={}){
    const update=value=>{if(!value||typeof value!=='object')return;for(const[key,child]of Object.entries(value)){
     if(typeof child==='string'){
      if(['name','description','headline','text','caption'].includes(key))value[key]=get(child,lang,false);
-     if(child.startsWith(origin+'/'))value[key]=ownLink(child,base,lang,true);
+     if(child.startsWith(origin+'/'))value[key]=cartaSociale(ownLink(child,base,lang,true),lang);
      if(key==='inLanguage'&&!['SoftwareApplication','VideoGame','WebSite'].includes(value['@type']))value[key]=languageCode(lang);
     }else if(child&&typeof child==='object')update(child);
    }};update(data);add(location.startTag.endOffset,location.endTag.startOffset,'\n'+JSON.stringify(data,null,2)+'\n');
@@ -103,7 +109,7 @@ function translate(source,base,lang,{italianShell=false}={}){
    if(node.tagName==='meta'&&attribute.name==='content'){
     const name=attr(node,'name')??attr(node,'property');
     if(['description','og:title','og:description','og:image:alt','twitter:title','twitter:description','twitter:image:alt'].includes(name))next=get(next,lang);
-    if(['og:url','og:image','og:image:secure_url','twitter:image'].includes(name))next=ownLink(next,base,lang,true);
+    if(['og:url','og:image','og:image:secure_url','twitter:image'].includes(name))next=cartaSociale(ownLink(next,base,lang,true),lang);
     if(name==='og:locale')next=locale[lang];
    }
    if(node.tagName==='html'&&attribute.name==='lang')next=languageCode(lang);
@@ -160,12 +166,30 @@ for(const group of groups)for(const lang of SITE_LANGUAGES){
  write(file(current),html.replace(/(?:[\t ]*\r?\n){3,}/g,'\n\n'));
 }
 const social=JSON.parse(read('scripts/social/meta.config.json'));
-for(const group of groups)for(const lang of SITE_LANGUAGES)social.pageCategory[group[lang]]=social.pageCategory[group.en];
+// Copying the English page's category verbatim also copied the English social
+// card onto every other language, Italian included. The thematic categories
+// are shared; the generic one belongs to each language.
+const categoriaSociale=(cat,lang)=>/^(?:[a-z]{2}-)?default$/.test(cat)?(lang==='it'?'default':`${lang}-default`):cat;
+for(const group of groups)for(const lang of SITE_LANGUAGES)social.pageCategory[group[lang]]=categoriaSociale(social.pageCategory[group.en],lang);
 write('scripts/social/meta.config.json',JSON.stringify(social,null,2)+'\n');
 write('scripts/seo/routes.config.json',JSON.stringify(config,null,2)+'\n');
 for(const lang of SITE_LANGUAGES)write(`public/sitemap-${lang}.xml`,`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${groups.map(g=>`  <url><loc>${canonical(g[lang])}</loc><lastmod>2026-11-23</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write('public/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${SITE_LANGUAGES.map(lang=>`  <sitemap><loc>${origin}/sitemap-${lang}.xml</loc><lastmod>2026-11-23</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
 const release=JSON.parse(read('release.config.json'));release.publicUrls={...Object.fromEntries(SITE_LANGUAGES.map(lang=>[lang,groups.length])),total:groups.length*SITE_LANGUAGES.length};write('release.config.json',JSON.stringify(release,null,2)+'\n');
+// Not every page is rewritten from the English source on every run — some
+// French pages are preserved editorial translations — so the generic social
+// card is reconciled here, over the pages as they stand.
+let carteCorrette=0;
+for(const group of groups)for(const lang of SITE_LANGUAGES){
+ const path=file(group[lang]);if(!existsSync(path))continue;
+ // Only the metadata in <head>: the press kit lists every cover image in its
+ // body, including the English one, and those links must stay as written.
+ const before=read(path),taglio=before.indexOf('</head>');if(taglio<0)continue;
+ const after=cartaSociale(before.slice(0,taglio),lang)+before.slice(taglio);
+ if(after!==before){write(path,after);carteCorrette++;}
+}
+if(carteCorrette)console.log(`Social cards: ${carteCorrette} page(s) moved to their own language's card.`);
+
 const {DUTCH_PRIVACY_SECTION}=await import('../../src/site/nl-privacy.mjs');
 let privacy=read('public/game-statistics.html').replace(/<section id="nl"[\s\S]*?<\/section>/g,'');
 if(!privacy.includes('href="#nl"'))privacy=privacy.replace('<a href="/play/">NO AI ACT</a>','<a href="#nl">Nederlands</a><a href="/play/">NO AI ACT</a>');

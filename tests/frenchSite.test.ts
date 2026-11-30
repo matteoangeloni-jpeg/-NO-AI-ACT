@@ -19,7 +19,16 @@ const nodes = (html: string) => { const out: any[] = []; walk(parse(html), (n: a
 describe('French publication candidate', () => {
   it('covers all English routes with an Italian counterpart for every topic', () => {
     expect(french).toHaveLength(37);
-    expect(new Set(INVENTORY_DIRS.filter(d => !/^(de|es|pt)(\/|$)/.test(d))).size).toBe(cfg.pairs.length * 3);
+    // Le lingue da escludere erano elencate a mano: de, es, pt. All'arrivo
+    // dell'olandese l'elenco e' rimasto indietro e il conto e' passato da 111
+    // a 148 — cioe' il test misurava quattro lingue credendo di misurarne tre.
+    // Qui interessano solo le tre di questo file: si tengono quelle.
+    const TRE = ['it', 'en', 'fr'] as const;
+    const dirTre = INVENTORY_DIRS.filter((d: string) => {
+      const prefisso = d.split('/')[0];
+      return TRE.includes(prefisso as typeof TRE[number]) || !/^[a-z]{2}$/.test(prefisso);
+    });
+    expect(new Set(dirTre).size).toBe(cfg.pairs.length * TRE.length);
     expect(translations).toHaveLength(24);
     expect(Object.keys(cfg.frForEn).sort()).toEqual([...cfg.enOnly].sort());
   });
@@ -44,7 +53,15 @@ describe('French publication candidate', () => {
         expect(dst.filter(n => n.tagName === tag).length, `${p.en}: ${tag}`).toBe(src.filter(n => n.tagName === tag).length);
       }
       for (const n of src.filter(n => n.tagName === 'a' && /^https?:/.test(attr(n, 'href')))) {
-        const url = attr(n, 'href').replace('/oj/eng', '/oj/fra');
+        // Un riferimento resta lo stesso documento, nella sua versione
+        // francese dove esiste: il testo del regolamento su EUR-Lex e il
+        // dossier metodologico del progetto, che e' scritto in sette lingue.
+        // Pretendere il link INGLESE sulla pagina francese avrebbe voluto dire
+        // chiedere alla traduzione di rimandare il lettore francese a un
+        // documento inglese che esiste anche nella sua lingua.
+        const url = attr(n, 'href')
+          .replace('/oj/eng', '/oj/fra')
+          .replace(/\/docs\/v5\/README\.en\.md$/, '/docs/v5/README.fr.md');
         expect(dst.some(n => attr(n, 'href') === url), `${p.en}: reference ${url}`).toBe(true);
       }
     }

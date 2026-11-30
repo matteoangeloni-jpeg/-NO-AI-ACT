@@ -35,7 +35,7 @@ const selectedSmokes = selectSmokes(SMOKES, smokeGroup);
 const output = resolve(root, 'scripts/smoke/out/final-qa');
 mkdirSync(output, { recursive: true });
 const report = { sha: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
-  sourceDiffSha256: createHash('sha256').update(execFileSync('git', ['diff', 'HEAD'], { cwd: root })).digest('hex'),
+  sourceDiffSha256: createHash('sha256').update(execFileSync('git', ['diff', 'HEAD'], { cwd: root, maxBuffer: 512 * 1024 * 1024 })).digest('hex'),
   builtPlayIndexSha256: existsSync(resolve(root, 'dist/play/index.html'))
     ? createHash('sha256').update(readFileSync(resolve(root, 'dist/play/index.html'))).digest('hex') : null,
   node: process.version, rendererMode: process.env.SMOKE_GPU || 'swiftshader', smokeGroup,

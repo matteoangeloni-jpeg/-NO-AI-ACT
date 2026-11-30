@@ -24,7 +24,14 @@ describe('independent Study 02 research sheet', () => {
     for (const key of ['participantId', 'score', 'total', 'timestamp']) expect(copy).not.toHaveProperty(key);
   });
   it('rejects unsupported configurations and automatic grading values', () => {
-    expect(() => new StudySheet('C')).toThrow(); expect(() => new StudySheet('A', 'de')).toThrow();
+    // 'de' used to be the unsupported language here. The German materials then
+    // shipped, and the assertion became a claim about the materials rather than
+    // about the constructor; both are now derived from what actually exists.
+    const formaIgnota = ['C', 'D', 'Z'].find((f) => !(f in FORMS))!;
+    const linguaIgnota = ['zz', 'xx', 'qq'].find((l) => !LANGUAGES.includes(l))!;
+    expect(() => new StudySheet(formaIgnota)).toThrow();
+    expect(() => new StudySheet('A', linguaIgnota)).toThrow();
+    for (const lingua of LANGUAGES) expect(() => new StudySheet('A', lingua), lingua).not.toThrow();
     const sheet = new StudySheet();
     expect(sheet.code(0, 99, 'automatic')).toBe(false);
     expect(sheet.code(-1, 2, 'bad index')).toBe(false);

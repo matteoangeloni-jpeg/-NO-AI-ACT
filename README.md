@@ -1,5 +1,7 @@
 # NO AI ACT · v5.4.0
 
+[![Stato](https://img.shields.io/badge/stato-v5.4.0-3fa66a)](#stato-release)
+
 [Italiano](README.md) · [English](README.en.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt.md) · [Nederlands](README.nl.md)
 
 **Serious game investigativo sull’AI Act europeo**
@@ -63,6 +65,33 @@ Matteo Angeloni: ideazione, game design, sviluppo e contenuti educativi. Dottora
 Codice GPL-3.0-or-later; contenuti CC BY-SA 4.0. Consultare LICENSE, CREDITS e THIRD_PARTY_LICENSES per attribuzioni e componenti. I titoli delle fonti e degli articoli stampa restano nella lingua originale.
 
 [LICENSE](LICENSE) · [CREDITS](CREDITS.md) · [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES.md)
+
+## <a name="stato-release"></a>Stato release
+
+Fonte machine-readable: [`release.config.json`](release.config.json)
+(coerenza garantita da test automatici).
+Note di rilascio: [`docs/RELEASE_NOTES_v5.4.0.md`](docs/RELEASE_NOTES_v5.4.0.md).
+
+- **Versione**: v5.4.0 (fonte: `package.json`)
+- **Tag della versione**: `v5.4.0` — **pubblicato**
+- **Ultima release effettivamente taggata**: `v5.4.0`
+- **Data di rilascio**: 2026-11-23
+- **Casi giocabili**: 14
+- **Lingue**: Italiano, English, Français, Deutsch, Español, Português, Nederlands
+- **URL pubblici**: 259 (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL)
+- **Backend**: nessuno · **Account**: nessuno · **Raccolta dati personali**:
+  nessuna · **Chiamate di rete durante il gameplay**: nessuna
+- **DOI**: non ancora disponibile (previsto via Zenodo)
+- **Efficacia didattica**: non ancora validata empiricamente
+
+In breve, in inglese: 14 playable cases, 259 public URLs,
+no account and no personal-data collection.
+
+Riferimenti correnti:
+[`docs/RELEASE_NOTES_v5.4.0.md`](docs/RELEASE_NOTES_v5.4.0.md) ·
+[`docs/OWNER_ACTIONS_2_0.md`](docs/OWNER_ACTIONS_2_0.md) ·
+[`release.config.json`](release.config.json) ·
+[`CITATION.cff`](CITATION.cff)
 
 ## Documentazione tecnica e storico
 
