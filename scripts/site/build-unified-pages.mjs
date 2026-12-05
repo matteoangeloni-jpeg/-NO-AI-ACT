@@ -197,7 +197,9 @@ for(const group of groups)for(const lang of SITE_LANGUAGES){
 if(carteCorrette)console.log(`Social cards: ${carteCorrette} page(s) moved to their own language's card.`);
 
 const {DUTCH_PRIVACY_SECTION}=await import('../../src/site/nl-privacy.mjs');
-let privacy=read('public/game-statistics.html').replace(/<section id="nl"[\s\S]*?<\/section>/g,'');
+// Togliendo la sezione restavano le sue righe vuote, e rimettendola se ne
+// aggiungeva una: il file cresceva di una riga a ogni rigenerazione.
+let privacy=read('public/game-statistics.html').replace(/<section id="nl"[\s\S]*?<\/section>/g,'').replace(/\n{3,}/g,'\n\n');
 if(!privacy.includes('href="#nl"'))privacy=privacy.replace('<a href="/play/">NO AI ACT</a>','<a href="#nl">Nederlands</a><a href="/play/">NO AI ACT</a>');
 write('public/game-statistics.html',privacy.replace('</body>',DUTCH_PRIVACY_SECTION+'\n</body>'));
 console.log(`Generated shared content: ${groups.length} full sections in each of ${SITE_LANGUAGES.length} languages; ${release.publicUrls.total} public URLs.`);

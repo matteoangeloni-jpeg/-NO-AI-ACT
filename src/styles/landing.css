@@ -1102,6 +1102,12 @@ footer .credit-affil {
 }
 /* Explicit language links: no forced redirects or locale cookies. */
 main h1, main h2 { overflow-wrap: anywhere; hyphens: auto; letter-spacing: 0; }
+/* Il corpo del testo si spezza come i titoli. Il tedesco e l'olandese
+   producono composti lunghissimi — «Desktop- oder Landschaftstabletten»
+   seguito senza spazio da «Porträttelefone» faceva 35 caratteri — e a 320px
+   una parola sola basta a far scorrere la pagina di lato. Le regole qui sopra
+   coprivano titoli, pulsanti e menu, non i paragrafi e gli elenchi. */
+main p, main li, main dd, main dt, main figcaption, main td, main th { overflow-wrap: anywhere; }
 .locale-links { border-bottom: 1px solid #46505a; }
 .locale-links .wrap { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 12px; }
 .locale-links a { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 6px 12px; font-size: 14px; letter-spacing: 0; text-decoration: none; border: 1px solid #626b74; border-radius: 4px; }

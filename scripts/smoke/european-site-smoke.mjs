@@ -35,7 +35,12 @@ try {
   page.on('response', response => {
     if (response.url().startsWith(base) && response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
   });
-  for (const width of [1440, 390, 320]) {
+  // 300px non è una larghezza che il sito promette: è il margine. Il 5
+  // dicembre 2026 questa verifica era verde qui e rossa sul runner, perché
+  // là i font di ripiego sono più larghi e una parola tedesca di 35 caratteri
+  // che qui arrivava esatta al bordo, là lo superava. Misurare solo al limite
+  // dichiarato rende il risultato dipendente dai font della macchina.
+  for (const width of [1440, 390, 320, 300]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of routes) {
       await page.goto(`${base}${route.dir ? '/'+route.dir+'/' : '/'}`);
