@@ -25,6 +25,7 @@
  */
 import { chromium } from 'playwright';
 import { mkdirSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve as pathResolve } from 'node:path';
 import { worldToPageFn } from './lib-canvas-coords.mjs';
@@ -71,6 +72,45 @@ const GLYPHS = [
 ];
 if (GLYPHS.length < 12) fail.push(`lettura dei glifi dal sorgente fallita: ${GLYPHS.length} trovati`);
 
+/**
+ * Le etichette dei pulsanti si LEGGONO dai dizionari, come i glifi.
+ *
+ * Qui c'era una scala di ternari — `lang === 'it' ? 'NUOVA PARTITA' : lang ===
+ * 'fr' ? 'NOUVELLE PARTIE' : 'NEW GAME'` — ripetuta otto volte. Copriva tre
+ * lingue su sette e invecchiava a ogni riformulazione: due di quelle etichette
+ * erano gia' state riscritte altrove e qui erano rimaste quelle vecchie. I
+ * dizionari sono in TypeScript, quindi si leggono in un processo con tsx.
+ */
+const PERCORSI = {
+  newGame: 'ui.menu.newGame', start: 'ui.newGamePanel.start', mappa: 'briefing.cta',
+  esamina: 'ui.case.examineButton', classifica: 'ui.evidence.proceedButton',
+  lezione: 'ui.report.lessonLabel', prosegui: 'ui.report.continueButton',
+  // Il pulsante che apre la scheda della norma cambia con l'esito della
+  // decisione, quindi si cercano entrambe le etichette.
+  normaOk: 'ui.consequence.nextCorrect', normaKo: 'ui.consequence.nextWrong'
+};
+const ETICHETTE = (() => {
+  const codice = `import { LOCALES } from './src/game/i18n/index.ts';
+const P = ${JSON.stringify(PERCORSI)};
+const leggi = (o, p) => p.split('.').reduce((a, k) => a?.[k], o);
+console.log(JSON.stringify(Object.fromEntries(Object.entries(LOCALES).map(([l, L]) =>
+  [l, Object.fromEntries(Object.entries(P).map(([n, p]) => [n, leggi(L, p)]))]))));`;
+  try {
+    return JSON.parse(execFileSync(process.execPath,
+      ['--import', 'tsx', '--input-type=module', '-e', codice], { cwd: root, encoding: 'utf8' }));
+  } catch (e) {
+    fail.push(`etichette non leggibili dai dizionari: ${String(e.message).split('\n')[0].slice(0, 140)}`);
+    return {};
+  }
+})();
+if (Object.keys(ETICHETTE).length < 2) fail.push('dizionari delle etichette non letti');
+/** L'etichetta esatta, resa inerte come espressione regolare. */
+const etichetta = (lang, nome) => {
+  const valore = ETICHETTE[lang]?.[nome];
+  if (!valore) { fail.push(`[${lang}] etichetta assente nel dizionario: ${nome}`); return nome; }
+  return valore.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+};
+
 const save = (v) => JSON.stringify({
   version: 1, indicators: { efficienza: 74, controllo: 50, diritti: 62, fiducia: 57 },
   completedCases: {}, unlockedNorms: [], audioMuted: true, musicVolume: 0,
@@ -104,11 +144,15 @@ async function giro({ lang, reducedMotion, width, height, dpr, tag, soloRilievi 
   // collapse cannot move the canvas between pointer measurement and click.
   const noticeClose = page.locator('#usage-close');
   if (await noticeClose.isVisible()) {
-    await noticeClose.click();
-    await page.waitForFunction(() => document.getElementById('game-usage')?.hidden);
-    // Closing restores focus to the shield, whose shortcuts stay isolated.
-    await page.evaluate(() => document.activeElement?.blur());
+    // L'avviso si richiude anche da solo dopo qualche secondo: fra il
+    // controllo di visibilità e il clic può vincere lui, e allora il clic non
+    // ha più un bersaglio. Conta che l'avviso sia chiuso, non chi lo chiude.
+    await noticeClose.click({ timeout: 5000 }).catch(() => {});
   }
+  await page.waitForFunction(() => document.getElementById('game-usage')?.hidden,
+    undefined, { timeout: 15000 }).catch(() => fail.push(`[${tag}] l'avviso di utilizzo non si è chiuso`));
+  // Closing restores focus to the shield, whose shortcuts stay isolated.
+  await page.evaluate(() => document.activeElement?.blur());
 
   const toPage = (lx, ly) => page.evaluate(worldToPageFn, { x: lx, y: ly });
   const click = async (lx, ly, w = 260) => {
@@ -259,11 +303,11 @@ async function giro({ lang, reducedMotion, width, height, dpr, tag, soloRilievi 
    */
   if (soloRilievi) { await ctx.close(); return; }
 
-  await clickButton(lang === 'it' ? 'NUOVA PARTITA' : lang === 'fr' ? 'NOUVELLE PARTIE' : 'NEW GAME');
-  await clickButton(lang === 'it' ? '^INIZIA' : lang === 'fr' ? '^COMMENCER' : '^START');
+  await clickButton(etichetta(lang, 'newGame'));
+  await clickButton(etichetta(lang, 'start'));
   await waitScene('Briefing');
   await click(640, 300, 300);
-  await clickButton(lang === 'it' ? 'MAPPA CIVICA' : lang === 'fr' ? 'CARTE CIVIQUE' : 'CIVIC MAP');
+  await clickButton(etichetta(lang, 'mappa'));
   if (!(await waitScene('CityMap'))) { await ctx.close(); return; }
   await screenshot('01-map');
 
@@ -313,7 +357,7 @@ async function giro({ lang, reducedMotion, width, height, dpr, tag, soloRilievi 
    * «ESAMINA I REPERTI» compare solo quando ha finito: un clic e via
    * funzionava a 1×, a 2× trovava lo schermo ancora vuoto.
    */
-  const prontoAiReperti = await page.waitForFunction(() => {
+  const prontoAiReperti = await page.waitForFunction((atteso) => {
     /**
      * SI GUARDA LA SCENA ATTIVA, non quella con quel nome.
      *
@@ -326,8 +370,12 @@ async function giro({ lang, reducedMotion, width, height, dpr, tag, soloRilievi 
     const s = attive.length ? attive[attive.length - 1] : null;
     if (!s || s.scene.key !== 'Case') return false;
     return s.children.list.some((o) => o.type === 'Container' && o.visible !== false && o.input?.enabled
-      && (o.list || []).some((c) => typeof c.text === 'string' && /REPERTI|EXHIBITS|PIÈCES/i.test(c.text)));
-  }, undefined, { timeout: 30000 }).then(() => true).catch(() => false);
+      && (o.list || []).some((c) => typeof c.text === 'string'
+        && c.text.toUpperCase().includes(atteso.toUpperCase())));
+    // L'etichetta attesa arriva dal dizionario della lingua: qui c'era
+    // /REPERTI|EXHIBITS|PIÈCES/, e nelle altre quattro lingue l'attesa
+    // scadeva sempre su una schermata che era pronta.
+  }, ETICHETTE[lang]?.esamina ?? 'EXHIBITS', { timeout: 30000 }).then(() => true).catch(() => false);
   if (!prontoAiReperti) { fail.push(`[${tag}] il caso non ha mai mostrato l'invito ai reperti`); await ctx.close(); return; }
 
   /**
@@ -369,7 +417,7 @@ async function giro({ lang, reducedMotion, width, height, dpr, tag, soloRilievi 
     }
   }
   await screenshot('02-case');
-  await clickButton(lang === 'it' ? 'ESAMINA I REPERTI' : lang === 'fr' ? 'EXAMINER LES PI' : 'EXAMINE THE EXHIBITS');
+  await clickButton(etichetta(lang, 'esamina'));
   if (!(await waitScene('Evidence'))) { await ctx.close(); return; }
 
   /**
@@ -427,7 +475,7 @@ async function giro({ lang, reducedMotion, width, height, dpr, tag, soloRilievi 
    * assume il ramo felice non me lo dirà mai: accetta il bivio, lo
    * attraversa, e se fallisce dice QUALE caso stava giocando.
    */
-  await clickButton(lang === 'it' ? 'PASSA ALLA CLASSIFICAZIONE|CLASSIFICA' : lang === 'fr' ? 'PASSER À LA CLASSIFICATION' : 'PROCEED TO CLASSIFICATION');
+  await clickButton(etichetta(lang, 'classifica'));
   const arrivo = await page.waitForFunction(() => {
     const attive = window.game?.scene.getScenes(true) ?? [];
     const k = attive.length ? attive[attive.length - 1].scene.key : '';
@@ -522,7 +570,7 @@ async function giro({ lang, reducedMotion, width, height, dpr, tag, soloRilievi 
     const testo = b.text.replace(/\s+/g, ' ').trim();
     return testo.length >= 40 && b.corpo > 0 && !tuttoMaiuscolo(testo);
   });
-  const etichettaLezione = lang === 'it' ? 'LEZIONE DEL CASO' : lang === 'fr' ? 'LEÇON DU DOSSIER' : 'LESSON OF THE CASE';
+  const etichettaLezione = ETICHETTE[lang]?.lezione ?? '';
   const lezione = prosaRapporto.find((b) => b.text.includes(etichettaLezione));
   if (!lezione) {
     fail.push(`[${tag}] nel rapporto non si trova il blocco «${etichettaLezione}»: il controllo sulla gerarchia non sta misurando niente`);
@@ -538,14 +586,14 @@ async function giro({ lang, reducedMotion, width, height, dpr, tag, soloRilievi 
     }
   }
 
-  await clickButton(lang === 'it' ? 'PROSEGUI' : lang === 'fr' ? 'POURSUIVRE' : 'CONTINUE');
+  await clickButton(etichetta(lang, 'prosegui'));
   if (await waitScene('Consequence')) {
     await page.waitForTimeout(1400);
     await screenshot('07-consequence');
     // la carta norma è l'unico posto in cui si vede l'identità normativa:
     // senza questo passo il distintivo delle categorie non lo guarda nessuno
     await click(640, 300, 200);
-    await clickButton(lang === 'it' ? 'NORMA' : 'NORM', 500);
+    await clickButton(`${etichetta(lang, 'normaOk')}|${etichetta(lang, 'normaKo')}`, 500);
     if (await waitScene('NormCard', 12000)) {
       await page.waitForTimeout(900);
       await screenshot('08-normcard');
@@ -576,7 +624,13 @@ const MATRICE = [
   { tag: 'en-1080',    lang: 'en', reducedMotion: false, width: 1920, height: 1080, dpr: 1 },
   { tag: 'en-ridotto', lang: 'en', reducedMotion: true,  width: 1280, height: 720, dpr: 1 },
   { tag: 'fr-1080', lang: 'fr', reducedMotion: false, width: 1920, height: 1080, dpr: 1 },
-  { tag: 'fr-ridotto', lang: 'fr', reducedMotion: true, width: 1280, height: 720, dpr: 1 }
+  { tag: 'fr-ridotto', lang: 'fr', reducedMotion: true, width: 1280, height: 720, dpr: 1 },
+  // Le quattro lingue entrate dopo non erano mai state guardate da un
+  // browser: la verifica visiva si fermava a italiano, inglese e francese.
+  { tag: 'de-1080', lang: 'de', reducedMotion: false, width: 1920, height: 1080, dpr: 1 },
+  { tag: 'es-1080', lang: 'es', reducedMotion: false, width: 1920, height: 1080, dpr: 1 },
+  { tag: 'pt-1080', lang: 'pt', reducedMotion: false, width: 1920, height: 1080, dpr: 1 },
+  { tag: 'nl-1080', lang: 'nl', reducedMotion: false, width: 1920, height: 1080, dpr: 1 }
 ];
 
 /** `ONLY=it-720` gira un solo caso: serve quando si sta correggendo una scena. */

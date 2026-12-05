@@ -113,6 +113,50 @@ describe('parità fra le lingue del gioco', () => {
     void sorvegliate;
   });
 
+  /**
+   * LA FORMA DELL'INTERFACCIA, NON SOLO LE PAROLE.
+   *
+   * Il 30 novembre 2026 l'olandese portava il segno ▸ su 4 delle 29 stringhe
+   * che lo hanno in inglese: il marcatore che dice «questo pulsante fa
+   * avanzare» spariva quasi ovunque. Nessun test se ne accorgeva, perché le
+   * stringhe c'erano tutte ed erano tradotte — mancava la forma. Insieme alla
+   * freccia mancavano il glifo ▣ di «citato nel rapporto» e il maiuscolo di
+   * cinque etichette che tutte le altre sei lingue scrivono in maiuscolo.
+   *
+   * I glifi non si ricopiano qui: si leggono dalle stringhe inglesi, così un
+   * simbolo nuovo entra nel controllo il giorno che nasce.
+   */
+  const GLIFI = /[▸▣◆◇■□●○▲▼△▽✓✕✦★☆⬢⬡]/gu;
+  const soloGlifi = (s: string) => (s.match(GLIFI) ?? []).join('');
+  const tuttoMaiuscolo = (s: string) => {
+    const lettere = s.replace(/[^\p{L}]/gu, '');
+    return lettere.length > 2 && lettere === lettere.toUpperCase();
+  };
+
+  it('ogni lingua porta gli stessi glifi di interfaccia dell\'inglese', () => {
+    const conGlifi = CHIAVI.filter((k) => soloGlifi(D.en[k]) !== '');
+    expect(conGlifi.length, 'nessun glifo nelle stringhe inglesi: controllo inerte').toBeGreaterThan(20);
+    for (const lang of ALTRE) {
+      const diverse = conGlifi
+        .filter((k) => soloGlifi(D[lang][k]) !== soloGlifi(D.en[k]))
+        .map((k) => `${k}: en «${soloGlifi(D.en[k])}» ${lang} «${soloGlifi(D[lang][k])}»`);
+      expect(diverse, `${lang}: glifi diversi dall'inglese`).toEqual([]);
+      const fuoriPosto = conGlifi.filter((k) => D.en[k].startsWith('▸') !== D[lang][k].startsWith('▸'));
+      expect(fuoriPosto, `${lang}: ▸ in testa invece che in coda, o viceversa`).toEqual([]);
+    }
+  });
+
+  it('le etichette che l\'inglese scrive in maiuscolo restano maiuscole ovunque', () => {
+    const maiuscole = CHIAVI.filter((k) => tuttoMaiuscolo(D.en[k]));
+    expect(maiuscole.length, 'nessuna etichetta maiuscola in inglese: controllo inerte').toBeGreaterThan(100);
+    for (const lang of ALTRE) {
+      const minuscole = maiuscole
+        .filter((k) => !tuttoMaiuscolo(D[lang][k]))
+        .map((k) => `${k} = «${D[lang][k]}»`);
+      expect(minuscole, `${lang}: etichette non in maiuscolo`).toEqual([]);
+    }
+  });
+
   it('il controllo non è inerte: le lingue si discostano davvero dall\'inglese', () => {
     // Senza questa riga i controlli sopra sarebbero verdi anche su sei copie
     // dell'inglese: zero differenze, zero segnalazioni.

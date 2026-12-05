@@ -56,7 +56,7 @@
           "instant": "direct"
         }
       },
-      "typewriterHint": "Klik, SPACE of ENTER om de hele tekst tegelijk te tonen",
+      "typewriterHint": "▸ Klik, SPACE of ENTER om de hele tekst tegelijk te tonen",
       "footerDisclaimer": "Vereenvoudigde educatieve versie van de AI-verordening (Reg. EU 2024/1689, zoals gewijzigd bij Reg. EU 2026/1744). Dit is geen juridisch advies.",
       "menu": {
         "continue": "ONDERZOEK HERVATTEN",
@@ -90,7 +90,7 @@
         "settingsTitle": "Instellingen",
         "settingsPrivacy": "Voortgang wordt lokaal opgeslagen. Geaggregeerde statistieken kun je uitschakelen. Alleen na toestemming van volwassenen: sessieregistratie gedurende 90 dagen; teksten van het begeleide traject vereisen afzonderlijke toestemming. Intrekken, wissen en exporteren kan via de spelbalk.",
         "teachersTitle": "Docenten en onderwijs",
-        "classPreset": "KLAAR VOOR DE LES",
+        "classPreset": "KLAAR VOOR DE LES ▸",
         "classPresetDone": "Docentmodus aan; tekst verschijnt direct.",
         "classPresetNote": "Schakelt besprekingspauzes na elke casus in en toont tekst direct. Geen timer of groepsvergelijking. De vrijwillige sessieregistratie vereist toestemming via de spelbalk.",
         "teachersNote": "Het docentenverslag blijft lokaal. Beheer de vrijwillige sessieregistratie via de spelbalk.",
@@ -120,12 +120,12 @@
         "sealedToast": "Het dossier is verzegeld. Toegang geweigerd.",
         "alreadyClosedToast": "{code}: dossier is al gesloten.",
         "finaleReadyToast": "Minstens vier dossiers zijn gesloten. Het eindverslag is beschikbaar.",
-        "finaleButton": "EINDVERSLAG",
+        "finaleButton": "EINDVERSLAG ▸",
         "menuButton": "MENU"
       },
       "case": {
         "fileLabel": "DOSSIER {code}",
-        "examineButton": "BEWIJSSTUKKEN ONDERZOEKEN",
+        "examineButton": "BEWIJSSTUKKEN ONDERZOEKEN ▸",
         "backToMap": "KAART"
       },
       "context": {
@@ -199,11 +199,11 @@
         "allSolid": "Geen specifiek gebied: je beslissingen houden stand. Probeer een hogere moeilijkheidsgraad of een ander traject.",
         "noneYet": "Nog geen casus afgerond in deze sessie.",
         "recommendedLabel": "Drie aanbevolen teksten op de website (gratis, in een nieuw tabblad)",
-        "linkFor": "Lees meer: {concept}",
+        "linkFor": "Lees meer: {concept} ▸",
         "generalLinkLabels": [
-          "Onderwijshub",
-          "Gids voor de EU-AI-verordening",
-          "Begrippenlijst"
+          "Onderwijshub ▸",
+          "Gids voor de EU-AI-verordening ▸",
+          "Begrippenlijst ▸"
         ],
         "performance": {
           "strong": "stevig",
@@ -243,7 +243,7 @@
         "close": "SLUITEN"
       },
       "siteLinks": {
-        "button": "SITE & RESULTATEN",
+        "button": "SITE & RESULTATEN ▸",
         "title": "Website en educatieve middelen",
         "intro": "De site secties, met opzet. Ze openen in een nieuw tabblad: het spel blijft open en er wordt niets opgenomen. Je bent altijd vrij om het spel te verlaten.",
         "play": "Hoe het spel werkt",
@@ -256,7 +256,7 @@
         "close": "SLUITEN"
       },
       "discussionPause": {
-        "button": "BESPREKINGSPAUZE",
+        "button": "BESPREKINGSPAUZE ▸",
         "title": "Pauze voor bespreking",
         "intro": "Vragen voor de klas over deze casus. De antwoorden op deze gespreksvragen worden niet geregistreerd; bespreek ze vóór het volgende dossier.",
         "close": "HERVATTEN"
@@ -296,7 +296,7 @@
             "weakened": "publiek vertrouwen daalt"
           }
         },
-        "learnMore": "MEER LEZEN OP DE WEBSITE",
+        "learnMore": "MEER LEZEN OP DE WEBSITE ▸",
         "close": "SLUITEN"
       },
       "evidence": {
@@ -306,7 +306,7 @@
         "exhibit": "BEWIJSSTUK {num}",
         "sealed": "Klik om te onderzoeken",
         "cite": "AANHALEN IN VERSLAG",
-        "cited": "Aangehaald in het verslag",
+        "cited": "AANGEHAALD IN HET VERSLAG ▣",
         "allRevealedToast": "Bewijsstukken onderzocht. Haal minstens 2 bewijsstukken aan om door te gaan.",
         "contradictionButton": "TEGENSTRIJDIGHEID ZOEKEN [C]",
         "contradictionFound": "Tegenstrijdige documenten: «{a}» spreekt «{b}» tegen.",
@@ -314,7 +314,7 @@
         "progress": "Onderzochte bewijsstukken: {opened} van {total} · geciteerd: {cited} (ten minste {min} nodig)",
         "progressReady": "Je hebt genoeg om mee te werken: je kunt naar de classificatie.",
         "citedBecause": "„{title}” aangehaald · {stance}",
-        "proceedButton": "NAAR CLASSIFICATIE",
+        "proceedButton": "NAAR CLASSIFICATIE ▸",
         "backToEvidence": "BEWIJSSTUKKEN",
         "sourceLabel": "BRON",
         "sources": {
@@ -358,7 +358,7 @@
           "motivation": "Argumentatie",
           "clues": "Aangehaalde bewijsstukken"
         },
-        "sign": "VERSLAG ONDERTEKENEN",
+        "sign": "VERSLAG ONDERTEKENEN ▸",
         "signHint": "ENTER ondertekent het verslag. BACKSPACE gaat terug naar de argumentatie.",
         "signNote": "Ondertekenen betekent niet dat je antwoord juist is: de beoordeling volgt daarna. Tot de ondertekening kun je elke keuze wijzigen.",
         "question1": "Hoe wordt dit systeem volgens de AI-verordening geclassificeerd?",
@@ -395,7 +395,7 @@
         "incidentLabel": "VASTGESTELDE PROBLEMEN",
         "dominantLabel": "BELANGRIJKSTE BEVINDING",
         "secondaryLabel": "OVERIGE BEVINDINGEN",
-        "continueButton": "DOORGAAN",
+        "continueButton": "DOORGAAN ▸",
         "noEvidence": "geen bewijs aangehaald",
         "decisiveEvidenceLabel": "DOORSLAGGEVEND BEWIJS",
         "decisiveEvidenceOk": "de aangehaalde bewijsstukken ondersteunen de classificatie",
@@ -477,7 +477,7 @@
         "subtitle": "Systemische gevolgen van beslissingen. Geen score: trends.",
         "updatedLabel": "Stadsdossier bijgewerkt",
         "emptyHint": "Nog geen zaak gesloten: het dossier blijft stabiel.",
-        "openButton": "STADSDOSSIER",
+        "openButton": "STADSDOSSIER ▸",
         "indicators": {
           "publicTrust": "Publiek vertrouwen",
           "fundamentalRights": "Grondrechten",
@@ -506,8 +506,8 @@
         "noteLabel": "INSPECTIENOTITIE",
         "cityLabel": "TOESTAND VAN DE STAD",
         "cluesMismatch": "De aangehaalde bewijsstukken ondersteunen de classificatie niet: het besluit kan worden aangevochten.",
-        "nextCorrect": "RECHTSREGEL VRIJGESPEELD",
-        "nextWrong": "RECHTSREGEL RAADPLEGEN"
+        "nextCorrect": "RECHTSREGEL VRIJGESPEELD ▸",
+        "nextWrong": "RECHTSREGEL RAADPLEGEN ▸"
       },
       "normCard": {
         "democraticFunctionLabel": "DEMOCRATISCHE FUNCTIE",
@@ -515,8 +515,8 @@
         "subCorrect": "Deze bepaling had de schade kunnen voorkomen of beheersen.",
         "subWrong": "De rechtsregel bestond. In een ander Europa had iemand die toegepast.",
         "backToMap": "TERUG NAAR DE KAART",
-        "endOfShift": "DIENST BEËINDIGEN",
-        "nextCase": "VOLGENDE CASUS",
+        "endOfShift": "DIENST BEËINDIGEN ▸",
+        "nextCase": "VOLGENDE CASUS ▸",
         "disclaimer": "Vereenvoudigde educatieve versie"
       },
       "archive": {
@@ -535,8 +535,8 @@
         "newGame": "NIEUW SPEL",
         "archive": "REGELARCHIEF",
         "credits": "MAKERS",
-        "debrief": "NABESPREKING VOOR DOCENTEN",
-        "learningReport": "LEERVERSLAG",
+        "debrief": "NABESPREKING VOOR DOCENTEN ▸",
+        "learningReport": "LEERVERSLAG ▸",
         "privacyNote": {
           "title": "Sessieregistratie",
           "text": "Voortgang wordt lokaal opgeslagen. Geaggregeerde statistieken kun je uitschakelen. Alleen na toestemming van volwassenen: sessieregistratie gedurende 90 dagen; teksten van het begeleide traject vereisen afzonderlijke toestemming. Intrekken, wissen en exporteren kan via de spelbalk."
@@ -573,7 +573,7 @@
         "recommendedLine": "{name} · {duration} · {goal}"
       },
       "sessionEnd": {
-        "title": "Einde van de dienst",
+        "title": "EINDE VAN DE DIENST",
         "subtitle": "{mode} · {count} dossiers · ongeveer {minutes} min",
         "subtitleOne": "{mode} · één dossier · ongeveer {minutes} min",
         "countCorrectOne": "één correct afgerond",
@@ -594,8 +594,8 @@
         },
         "open": "open",
         "toMap": "TERUG NAAR DE KAART",
-        "learningReport": "LEERVERSLAG",
-        "debrief": "NABESPREKING VOOR DOCENTEN",
+        "learningReport": "LEERVERSLAG ▸",
+        "debrief": "NABESPREKING VOOR DOCENTEN ▸",
         "note": "Samenvatting van de zojuist gespeelde dienst. Deze blijft op je apparaat, zonder account of verzending."
       },
       "newGamePanel": {
@@ -612,7 +612,7 @@
         "nothingToReview": "Niets om te herhalen: nog geen onjuist of gedeeltelijk afgerond dossier. Kies een andere modus om te beginnen.",
         "note": "De tijd is een schatting voor de samenstelling van de sessie. Het spel meet of beperkt je werkelijke speeltijd niet.",
         "reroll": "OPNIEUW LOTEN",
-        "start": "STARTEN",
+        "start": "STARTEN ▸",
         "modes": {
           "turno": {
             "name": "Inspectiedienst",
@@ -653,11 +653,11 @@
         }
       },
       "missions": {
-        "title": "Kies een pad",
+        "title": "KIES EEN PAD",
         "subtitle": "Een pad suggereert aanbevolen gevallen. Je kunt ze nog steeds allemaal spelen.",
         "recommendedTag": "AANBEVOLEN",
         "durationLabel": "duur",
-        "start": "START PATH",
+        "start": "PAD STARTEN ▸",
         "modes": {
           "demo": {
             "name": "Snelle demo",
@@ -994,7 +994,7 @@
         ],
         "epilogue": "Het filter bepaalde loopbanen in 40 seconden. Nu heeft elke uitkomst een verantwoordelijke — of nog steeds niemand.",
         "incident": {
-          "title": "De Vendor loopt weg.",
+          "title": "DE LEVERANCIER TREKT ZICH TERUG",
           "text": "De leverancier van het systeem verklaart schriftelijk: \"Alle verantwoordelijkheid voor het gebruik ligt bij de gebruiker.\" HR-afdelingen vragen onmiddellijke instructies.",
           "options": {
             "document": "Zet het op record en meld verplichtingen aan zowel verkoper als gebruiker",
@@ -2000,7 +2000,7 @@
         "orderLabel": "Hoofdstuk {order} van {total}",
         "durationLabel": "{minutes} min",
         "completionLabel": "{done}/{total} casussen afgerond",
-        "completeTag": "Voltooid",
+        "completeTag": "VOLTOOID",
         "debriefLabel": "Nabespreking van het hoofdstuk",
         "objectivesLabel": "Doelstellingen",
         "close": "SLUITEN",
