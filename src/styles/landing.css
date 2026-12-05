@@ -273,6 +273,13 @@ a:hover { color: #8fa9d6; }
 }
 .btn {
   display: inline-block;
+  /* Un pulsante non allarga mai la pagina. «Transparenzverpflichtungen» sono
+     26 caratteri che con il margine interno superano i 300px: senza un punto
+     dove spezzare, il bottone sbordava dalla sua riga e la pagina scorreva di
+     lato. La regola equivalente esisteva solo sotto .eu-site. */
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
   font-family: var(--mono);
   font-weight: 700;
   font-size: 0.95rem;
