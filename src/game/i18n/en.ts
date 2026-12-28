@@ -259,7 +259,7 @@ export const en: Locale = {
       contradictionNone: 'No recognized conflict among the cited exhibits. Compare what each source claims.',
       progress: 'Exhibits examined: {opened} of {total} · cited: {cited} (at least {min} needed)',
       progressReady: 'You have enough to work with: you can move to the classification.',
-      citedBecause: 'Cited "{title}" \u2014 {stance}.',
+      citedConfirm: 'Cited "{title}" in the report.',
       proceedButton: 'PROCEED TO CLASSIFICATION ▸',
       backToEvidence: '◂ EXHIBITS',
       sourceLabel: 'SOURCE',

@@ -313,7 +313,6 @@
         "contradictionNone": "Kein erkannter Widerspruch zwischen den zitierten Beweisstücken. Vergleichen Sie die Aussagen der Quellen.",
         "progress": "Geprüft: {opened} von {total} · zitiert: {cited} (mindestens {min} nötig)",
         "progressReady": "Es liegen genügend Belege vor: Sie können mit der Einstufung fortfahren.",
-        "citedBecause": "„{title}“ zitiert — {stance}.",
         "proceedButton": "ZUR EINSTUFUNG ▸",
         "backToEvidence": "◂ BEWEISSTÜCKE",
         "sourceLabel": "QUELLE",
@@ -333,7 +332,8 @@
           "contextual": "Kontext",
           "concrete_effect": "konkrete Auswirkung",
           "decisive": "entscheidender Beleg"
-        }
+        },
+        "citedConfirm": "„{title}“ im Bericht zitiert."
       },
       "decision": {
         "stepBack": "◂ VORHERIGER SCHRITT",

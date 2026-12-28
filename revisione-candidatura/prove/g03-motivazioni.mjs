@@ -1,0 +1,55 @@
+/**
+ * G03 · Prova ripetibile sulle motivazioni.
+ *
+ * Misura, per ogni combinazione caso–lingua, la lunghezza di ciascuna opzione
+ * (Unicode NFC, spazi normalizzati), il rango della motivazione attesa e i
+ * pari merito. Poi calcola quante volte tre scorciatoie cieche — scegli la
+ * più lunga, la più corta, una posizione fissa — individuano da sole la
+ * risposta attesa. Una scorciatoia che funziona in oltre metà dei casi è una
+ * regola sistematica: il giocatore può vincere senza leggere.
+ *
+ * Uso:  node --import tsx revisione-candidatura/prove/g03-motivazioni.mjs [--csv]
+ */
+import { PLAYABLE_CASES } from '../../src/game/data/cases.ts';
+import { LOCALES, LANGUAGE_CODES } from '../../src/game/i18n/index.ts';
+
+const lunghezza = (s) => s.normalize('NFC').replace(/\s+/g, ' ').trim().length;
+const righe = [];
+for (const lang of LANGUAGE_CODES) {
+  for (const caso of PLAYABLE_CASES) {
+    const voci = LOCALES[lang].cases[caso.id].motivations;
+    const lung = voci.map(lunghezza);
+    const atteso = caso.correctMotivation;
+    const ordinate = [...lung].sort((a, b) => b - a);
+    const rango = ordinate.indexOf(lung[atteso]) + 1;
+    const pariMerito = lung.filter((x) => x === lung[atteso]).length > 1;
+    righe.push({ lang, caso: caso.id, fileCode: caso.fileCode, lung, atteso, rango, pariMerito,
+      piuLunga: !pariMerito && lung[atteso] === Math.max(...lung),
+      piuCorta: !pariMerito && lung[atteso] === Math.min(...lung) });
+  }
+}
+const totale = righe.length;
+const percentuale = (n) => `${n}/${totale} (${Math.round((n / totale) * 100)}%)`;
+console.log(`Combinazioni caso–lingua misurate: ${totale}`);
+console.log(`Scorciatoia «scegli la più lunga»  : ${percentuale(righe.filter((r) => r.piuLunga).length)}`);
+console.log(`Scorciatoia «scegli la più corta»  : ${percentuale(righe.filter((r) => r.piuCorta).length)}`);
+for (const pos of [0, 1, 2]) {
+  console.log(`Scorciatoia «posizione fissa ${pos}»   : ${percentuale(righe.filter((r) => r.atteso === pos).length)}`);
+}
+console.log(`Pari merito di lunghezza           : ${righe.filter((r) => r.pariMerito).length}`);
+console.log('\nPer lingua (quante volte la più lunga è quella attesa):');
+for (const lang of LANGUAGE_CODES) {
+  const q = righe.filter((r) => r.lang === lang);
+  const n = q.filter((r) => r.piuLunga).length;
+  console.log(`  ${lang}: ${n}/${q.length}`);
+}
+const fuori = righe.filter((r) => !r.piuLunga);
+console.log(`\nEccezioni alla regola «la più lunga è quella attesa»: ${fuori.length}`);
+for (const r of fuori.slice(0, 20)) console.log(`  ${r.lang} ${r.fileCode} lunghezze ${r.lung.join('/')} attesa ${r.atteso} rango ${r.rango}${r.pariMerito ? ' (pari merito)' : ''}`);
+if (process.argv.includes('--csv')) {
+  const csv = ['lingua,caso,fileCode,lunghezze,indice_atteso,rango_lunghezza,pari_merito,piu_lunga,piu_corta',
+    ...righe.map((r) => [r.lang, r.caso, r.fileCode, `"${r.lung.join('/')}"`, r.atteso, r.rango, r.pariMerito, r.piuLunga, r.piuCorta].join(','))];
+  const { writeFileSync } = await import('node:fs');
+  writeFileSync(new URL('./g03-motivazioni.csv', import.meta.url), csv.join('\n') + '\n');
+  console.log('\nScritto g03-motivazioni.csv');
+}

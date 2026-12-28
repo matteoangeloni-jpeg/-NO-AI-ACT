@@ -313,7 +313,6 @@
         "contradictionNone": "Geen herkende tegenstrijdigheid tussen de aangehaalde bewijsstukken. Vergelijk wat elke bron beweert.",
         "progress": "Onderzochte bewijsstukken: {opened} van {total} · geciteerd: {cited} (ten minste {min} nodig)",
         "progressReady": "Je hebt genoeg om mee te werken: je kunt naar de classificatie.",
-        "citedBecause": "„{title}” aangehaald · {stance}",
         "proceedButton": "NAAR CLASSIFICATIE ▸",
         "backToEvidence": "BEWIJSSTUKKEN",
         "sourceLabel": "BRON",
@@ -333,7 +332,8 @@
           "contextual": "context",
           "concrete_effect": "concreet gevolg",
           "decisive": "doorslaggevend bewijs"
-        }
+        },
+        "citedConfirm": "„{title}” aangehaald in het verslag."
       },
       "decision": {
         "stepBack": "STAP TERUG",

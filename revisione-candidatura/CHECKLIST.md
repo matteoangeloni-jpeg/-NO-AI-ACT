@@ -1,0 +1,98 @@
+# CHECKLIST — versione candidata Play4Change 2027
+
+Base di confronto: ramo `candidatura/play4change-2027`, partito da `93874b3`
+(uguale a `origin/main`), albero pulito, v5.4.0, Node v22.23.5, npm 10.9.9,
+`package-lock.json` presente. Nessun `engines` né `packageManager` dichiarati
+in `package.json` (annotato come rischio minore di riproducibilità).
+
+Stati usati: da fare · in corso · corretto da ritestare · verificato · già
+conforme · non riprodotto · bloccato · rinviato. Solo una prova consente
+«verificato» o «già conforme».
+
+## Esito iniziale dei cancelli, prima di qualsiasi intervento
+
+Registrato il 2026-12-28T19:01Z su `93874b3`, log in
+`prove/base-cancelli.log`.
+
+| Comando | Esito iniziale |
+|---|---|
+| `npm run typecheck` | passato, nessun errore |
+| `npx vitest run` | 107 file, 1792 test passati |
+| `npm run audit:localization` | 259 pagine, `errors: []` |
+| `npm run audit:seo` | PASS, 259 rotte, 0 difetti |
+| `npm run build` | completato |
+| `npm run verify:dist` | PASS |
+
+Copertura dichiarata e copertura effettiva coincidono: 7 lingue, 37 pagine per
+lingua = 259 URL, 14 fascicoli, 4 modalità (`turno`, `libera`, `sorpresa`,
+`ripasso`). Quindi 98 combinazioni caso–lingua e 28 percorsi modalità–lingua.
+
+## Voci di preparazione
+
+| ID | Priorità | Ambito | Problema riprodotto | Modifica e file | Prova di accettazione | Stato | Residuo |
+|---|---|---|---|---|---|---|---|
+| A01 | — | repository | — | ramo dedicato `candidatura/play4change-2027` creato da `93874b3`; nessun reset, nessuna pulizia | `git status` pulito, base registrata sopra | verificato | nessuno |
+| A02 | — | inventari | — | nessuna: la copia locale coincide con la base dichiarata | `publicRoutes()` = 259 (37×7); `PLAYABLE_CASES` = 14; `MODES` = 4; `LANGUAGES` = 7 | già conforme | la verifica sul sito pubblico non è possibile da qui (rete chiusa verso il dominio) |
+| A03 | — | cancelli | — | — | tabella qui sopra, log conservato | verificato | nessuno |
+
+## Gioco
+
+| ID | Priorità | Lingua e ambito | Problema riprodotto | Modifica e file | Prova di accettazione | Stato | Residuo |
+|---|---|---|---|---|---|---|---|
+| G01 | P0 | 7 lingue · reperti decisivi | **sì**: in 14/14 casi gli indici `decisive` coincidono con `relevantClues`, e il gioco li indicava prima della firma in tre punti — distintivo «PROVA DECISIVA» sulla scheda aperta, messaggio di citazione «— prova decisiva», riga «Funzione:» nell'aiuto di confronto | `DossierCard.ts` non riceve più la funzione; `EvidenceScene.ts` conferma solo la citazione (`ui.evidence.citedConfirm`, nuova in 7 lingue); `EvidenceCompareOverlay.ts` mostra fonte e contenuto; il rapporto resta invariato | `tests/evidenceJudgementTiming.test.ts` (4 controlli) + `gameplay-smoke` con regola invertita e nuova asserzione sul rapporto | verificato | il giudizio ora appare solo dopo la firma; da ricontrollare in Q04 su partita reale |
+| G02 | P0 | 7 lingue · 98 combinazioni | **sì**: vedi G03 | — | lunghezze prima/dopo e revisione del significato | in corso | riscrittura delle alternative |
+| G03 | P0 | 7 lingue · motivazioni | **sì**: in 98/98 la motivazione attesa è la più lunga in assoluto; rapporto mediano 1,75× e massimo 3,25× sulla migliore alternativa | prova ripetibile aggiunta: `prove/g03-motivazioni.mjs` (+ `.csv`) | la scorciatoia «scegli la più lunga» deve scendere sotto la metà dei casi | in corso | la prova esiste, la correzione no |
+| G04 | P0 | 7 lingue · conseguenze | da verificare | — | — | da fare | — |
+| G05 | P0 | 7 lingue · responsabilità | da verificare | — | — | da fare | — |
+| G06 | P0 | consenso e registro | da verificare | — | — | da fare | — |
+| G07 | P0 | salvataggi | da verificare | — | — | da fare | — |
+| G08 | P1 | primo accesso | da verificare | — | — | da fare | — |
+| G09 | P1 | discussione e feedback | da verificare | — | — | da fare | — |
+| G10 | P1 | accessibilità | da verificare | — | — | da fare | — |
+
+### Fascicoli
+
+| ID | Caso | Verifica da chiudere | Stato |
+|---|---|---|---|
+| AX-031 | `case_scoring` | metodo: utilità dichiarata, dati usati, conseguenze | da fare |
+| AX-047 | `case_lavoro` | premessa CV e registri di convalida umana | da fare |
+| AX-052 | `case_media` | autore, etichettatura, verificabilità del falso | da fare |
+| AX-063 | `case_scuola` | l'introduzione non deve risolvere il caso | da fare |
+| AX-071 | `case_ospedale` | medie e sottogruppi, costo della sospensione | da fare |
+| AX-088 | `case_biometria` | titoli che anticipano la regola | da fare |
+| AX-102 | `case_credito` | pertinenza del confronto, differenza con AX-031 | da fare |
+| AX-115 | `case_chatbot` | informazione all'utente contro intervento umano | da fare |
+| AX-121 | `case_procurement` | quale decisione supporta il sistema acquistato | da fare |
+| AX-128 | `case_edtech` | benefici e rischi del supporto precoce | da fare |
+| AX-134 | `case_gpai` | modello, sistema e decisione concreta | da fare |
+| AX-141 | `case_predpol` | circolo previsioni–controlli, ordine di blocco | da fare |
+| AX-152 | `case_frodi` | benefici e falsi positivi insieme, esito parziale | da fare |
+| AX-163 | `case_bias` | condizioni e garanzie dell'audit verificabili | da fare |
+
+## Sito
+
+| ID | Priorità | Ambito | Problema riprodotto | Modifica e file | Prova di accettazione | Stato | Residuo |
+|---|---|---|---|---|---|---|---|
+| S01 | P1 | sorgenti e pagine | da verificare | — | — | da fare | — |
+| S02 | P1 | primo incontro | da verificare | — | — | da fare | — |
+| S03 | P1 | uso didattico | da verificare | — | — | da fare | — |
+| S04 | **P0** | privacy e accuratezza | da verificare | — | — | da fare | — |
+| S05 | P1 | navigazione e indicizzazione | da verificare | — | — | da fare | — |
+
+## Revisione linguistica
+
+| ID | Priorità | Ambito | Problema riprodotto | Modifica e file | Prova di accettazione | Stato | Residuo |
+|---|---|---|---|---|---|---|---|
+| L01 | P1 | 7 lingue | da verificare | — | — | da fare | — |
+| L02 | P1 | glossario e terminologia UE | da verificare | — | — | da fare | — |
+
+## Ricontrollo
+
+| ID | Ambito | Stato | Note |
+|---|---|---|---|
+| Q01 | copertura reale degli script | da fare | da ispezionare `final-modes-smoke.mjs` e `final-routes-smoke.mjs` |
+| Q02 | rigenerazione pulita | da fare | `npm ci` non ancora eseguito in questa sessione |
+| Q03 | test funzionali | da fare | — |
+| Q04 | partita dal primo accesso | da fare | — |
+| Q05 | prove visive e negative | da fare | — |
+| Q06 | secondo passaggio da revisore | da fare | — |

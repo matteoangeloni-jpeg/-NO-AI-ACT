@@ -313,7 +313,6 @@
         "contradictionNone": "No se ha reconocido ninguna contradicción entre las pruebas citadas. Compara lo que afirma cada fuente.",
         "progress": "Examinadas: {opened} de {total} · citadas: {cited} (se necesitan al menos {min})",
         "progressReady": "Tienes suficientes elementos: puedes pasar a la clasificación.",
-        "citedBecause": "«{title}» citada — {stance}.",
         "proceedButton": "PASAR A LA CLASIFICACIÓN ▸",
         "backToEvidence": "◂ PRUEBAS",
         "sourceLabel": "FUENTE",
@@ -333,7 +332,8 @@
           "contextual": "contexto",
           "concrete_effect": "efecto concreto",
           "decisive": "prueba decisiva"
-        }
+        },
+        "citedConfirm": "«{title}» citada en el informe."
       },
       "decision": {
         "stepBack": "◂ PASO ANTERIOR",

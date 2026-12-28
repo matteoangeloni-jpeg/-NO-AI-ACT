@@ -308,7 +308,7 @@ export const fr = {
       progress:
         'Pièces examinées : {opened} sur {total} · citées : {cited} (il en faut au moins {min})',
       progressReady: "Vous avez assez d'éléments : vous pouvez passer à la classification.",
-      citedBecause: '« {title} » citée — {stance}.',
+      citedConfirm: '« {title} » citée dans le rapport.',
       proceedButton: 'PASSER À LA CLASSIFICATION ▸',
       backToEvidence: '◂ PIÈCES',
       sourceLabel: 'SOURCE',

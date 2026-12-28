@@ -258,7 +258,7 @@ export const it = {
       contradictionNone: 'Nessun contrasto riconosciuto tra i reperti citati. Confronta cosa afferma ciascuna fonte.',
       progress: 'Reperti esaminati: {opened} di {total} · citati: {cited} (ne servono almeno {min})',
       progressReady: 'Hai abbastanza elementi: puoi passare alla classificazione.',
-      citedBecause: 'Citato «{title}» — {stance}.',
+      citedConfirm: 'Citato «{title}» nel rapporto.',
       proceedButton: 'PROCEDI ALLA CLASSIFICAZIONE ▸',
       backToEvidence: '◂ REPERTI',
       sourceLabel: 'FONTE',

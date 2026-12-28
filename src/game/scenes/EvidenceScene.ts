@@ -173,13 +173,12 @@ export class EvidenceScene extends Phaser.Scene {
       // Alla scheda si passa la FUNZIONE del reperto, non la sua etichetta:
       // è lei a sapere che «prova decisiva» è uno stato e merita il
       // distintivo, mentre le altre funzioni restano una riga di testo.
-      const stance = this.caseData.clueStances?.[i];
       const card = new DossierCard(this, x, y, cardW, cardH, clue, i, () => {
         const current = this.cards[i];
         sessionJournal.record('evidence_interaction',{caseId:this.caseData.id,evidenceIndex:i,opened:current.isRevealed,cited:current.isCited},{caseId:this.caseData.id});
         AnalyticsSystem.evidenceAction(this.caseData.id, i, current.isRevealed, current.isCited);
         this.refreshState();
-      }, sourceLabel, stance, src);
+      }, sourceLabel, src);
       card.setAlpha(0);
       reveal(this, { targets: card, alpha: 1, duration: 250, delay: i * 100 });
       this.cards.push(card);
@@ -502,13 +501,18 @@ export class EvidenceScene extends Phaser.Scene {
       // il gesto centrale del gioco: finora suonava come un pulsante qualunque
       AudioSystem.citeEvidence();
       const ui = L().ui.evidence;
-      const stance = this.caseData.clueStances?.[justCited];
-      const label = stance ? (ui.stances as Record<string, string>)[stance] : null;
-      if (label) {
-        const msg = fmt(ui.citedBecause, { title: caseText(this.caseData.id).clues[justCited].title, stance: label });
-        showToast(this, msg, 'info', TOAST_Y);
-        ReadingLayer.announce(msg);
-      }
+      /**
+       * LA CONFERMA DICE CHE HAI CITATO, NON SE HAI RAGIONE.
+       *
+       * Qui il messaggio aggiungeva la funzione del reperto — «prova
+       * decisiva», «minimizza» — e cosi' il gioco confermava la bonta' della
+       * scelta nell'istante in cui veniva fatta, prima della
+       * classificazione. Ora conferma il gesto: quale documento e' entrato
+       * nel rapporto.
+       */
+      const msg = fmt(ui.citedConfirm, { title: caseText(this.caseData.id).clues[justCited].title });
+      showToast(this, msg, 'info', TOAST_Y);
+      ReadingLayer.announce(msg);
     }
 
     this.syncReadingLayer();
