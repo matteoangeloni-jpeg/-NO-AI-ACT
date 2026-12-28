@@ -1046,9 +1046,9 @@ export const fr = {
         "scolaires. L'efficacité administrative progresse. Les demandes de logement " +
         'des familles signalées disparaissent silencieusement des files d\'attente.',
       motivations: [
-        "Le système est opaque : les citoyens ne reçoivent pas de motivation compréhensible.",
+        "La notification dit seulement « Score insuffisant. Code E-77 » : aucune motivation compréhensible n'est donnée, et aucun canal ne permet de la contester.",
         "Le score produit des traitements défavorables dans des contextes étrangers à celui de la collecte des données : notation sociale interdite (art. 5).",
-        'Le système collecte trop de données : il faut l\'alléger et le rendre plus efficace.'
+        'Le score croise historique social, amendes et contacts téléphoniques : il faut le réduire aux seules données utiles à la décision de logement.'
       ],
       debriefQuestions: [
         'Pourquoi la notation sociale généralisée est-elle interdite plutôt que simplement encadrée ?',
@@ -1106,8 +1106,8 @@ export const fr = {
         'Le taux d\'« incompatibilité » chez celles et ceux qui ont eu des interruptions ' +
         "pour raisons familiales atteint 81 %. Personne ne s'en aperçoit : aucun journal n'existe.",
       motivations: [
-        'La sélection automatisée des candidats est en soi une pratique interdite.',
-        'Les candidats ne reçoivent pas d\'explications adéquates sur les résultats.',
+        'Filtrer les candidats avec un système automatique est une pratique interdite par l\'article 5 : il faut l\'éteindre, pas l\'entourer de contrôles.',
+        'La notification est identique pour tous, « Profil non compatible » : aucun candidat ne reçoit d\'explication individuelle utile.',
         "Système de recrutement du personnel : haut risque (annexe III) ; des données biaisées et un contrôle de façade violent les obligations."
       ],
       debriefQuestions: [
@@ -1177,8 +1177,8 @@ export const fr = {
         'par la moitié de la population. Elle était vraie.',
       motivations: [
         "Contenus générés ou manipulés diffusés sans marquage : violation des obligations de transparence (art. 50).",
-        'La génération de contenus par des organismes publics est une pratique interdite.',
-        'La communication de la municipalité est peu fiable et doit être réorganisée.'
+        'Un organisme public qui génère des contenus synthétiques commet une pratique interdite : le service doit être fermé, pas étiqueté.',
+        'Après l\'incident, 64 % des citoyens disent ne plus croire aucun communiqué : la communication municipale doit être refondée.'
       ],
       debriefQuestions: [
         "Pourquoi marquer un contenu de synthèse est-il différent de l'interdire ?",
@@ -1246,9 +1246,9 @@ export const fr = {
         'à composer le « bon » visage huit heures par jour. Les cas d\'anxiété ' +
         'scolaire doublent. Le tableau de bord signale : « climat émotionnel : optimal ».',
       motivations: [
-        'Les journaux et la documentation technique adéquats manquent : il faut les compléter.',
+        'Les classifications émotionnelles ne sont ni notifiées ni contestables : journaux, documentation et voie de réclamation manquent et doivent être ajoutés.',
         "Inférence des émotions dans un établissement d'enseignement : pratique interdite (art. 5), sauf exceptions qui ne se présentent pas ici.",
-        'Le système pénalise les élèves les plus fragiles et doit être recalibré.'
+        'Les élèves neurodivergents et introvertis se retrouvent systématiquement dans les groupes à risque : le modèle doit être recalibré sur des données représentatives.'
       ],
       debriefQuestions: [
         "Pourquoi l'interdiction frappe-t-elle l'inférence des émotions à l'école même si la technologie « fonctionnait » ?",
@@ -1304,8 +1304,8 @@ export const fr = {
         'aux urgences : elle a appris que le système ne la voit pas.',
       motivations: [
         "Triage sanitaire à haut risque : des données non représentatives et un contrôle inefficace violent les obligations prévues.",
-        'Le personnel se fie trop au score et doit être mieux formé.',
-        "Le triage assisté par IA est une pratique interdite dans le domaine de la santé."
+        '« Si le système dit vert, c\'est vert » : le personnel suit le score sans en connaître les limites et doit être formé avant toute remise en service.',
+        "Attribuer une priorité de soins avec un système automatique est interdit en santé : le triage doit redevenir entièrement une décision humaine."
       ],
       debriefQuestions: [
         "Pourquoi une exactitude moyenne élevée peut-elle masquer des dommages graves sur les sous-groupes ?",

@@ -949,9 +949,9 @@
         "consequenceCorrect": "Het systeem wordt uitgeschakeld. Wachtlijsten volgen weer relevante, controleerbare criteria. Het bezwaarloket heropent: traag, menselijk en met aanvechtbare beslissingen.",
         "consequenceWrong": "De index voor maatschappelijke betrouwbaarheid wordt uitgebreid naar openbaar vervoer en schoolkantines. De administratieve efficiëntie stijgt. Woningaanvragen van gemarkeerde gezinnen verdwijnen stilletjes uit de wachtrijen.",
         "motivations": [
-          "Het systeem is ondoorzichtig: burgers krijgen geen begrijpelijke uitleg.",
+          "De kennisgeving zegt alleen «Score onvoldoende. Code E-77»: er wordt geen begrijpelijke motivering gegeven en er is geen kanaal om die aan te vechten.",
           "De score veroorzaakt nadelige behandeling in een context die losstaat van de verzameling van de gegevens. Dit is verboden sociale scoring, artikel 5.",
-          "Het systeem verzamelt te veel gegevens. Het moet worden afgeslankt en efficiënter worden gemaakt."
+          "De score mengt socialemediageschiedenis, boetes en telefooncontacten: hij moet worden beperkt tot de gegevens die het woningbesluit nodig heeft."
         ],
         "debriefQuestions": [
           "Waarom wordt algemene sociale scoring verboden in plaats van alleen gereguleerd?",
@@ -983,8 +983,8 @@
         "consequenceCorrect": "De audit toont bias tegen afwijkende loopbanen. Het systeem wordt opnieuw afgestemd, recruiters lezen grensgevallen weer zelf en kandidaten krijgen uitleg en een bezwaarkanaal.",
         "consequenceWrong": "Ook de overheid gaat het filter voor stages gebruiken. Bij mensen met loopbaanonderbrekingen voor zorgtaken bereikt het percentage „niet passend” 81%. Niemand merkt het: er zijn geen logboeken.",
         "motivations": [
-          "Automatische selectie van sollicitanten is op zichzelf een verboden praktijk.",
-          "Sollicitanten krijgen onvoldoende uitleg over de uitkomsten.",
+          "Sollicitanten automatisch filteren is een door artikel 5 verboden praktijk: het systeem moet uit, niet worden aangevuld met extra controles.",
+          "De kennisgeving luidt voor iedereen hetzelfde, «Profiel niet geschikt»: niemand krijgt een inhoudelijke motivering over zijn eigen sollicitatie.",
           "Een systeem voor personeelsselectie is hoog risico, bijlage III. Vertekende gegevens en slechts schijnbaar toezicht schenden de verplichtingen."
         ],
         "debriefQuestions": [
@@ -1027,8 +1027,8 @@
         "consequenceWrong": "Een tweede misleidend vormgegeven aankondiging, deze keer over een evacuatie, wordt door de helft van de bevolking genegeerd. De inhoud was waar.",
         "motivations": [
           "Gegenereerde of gemanipuleerde inhoud wordt zonder aanduiding verspreid. Dat schendt de transparantieverplichtingen van artikel 50.",
-          "Het genereren van inhoud door overheidsinstanties is een verboden praktijk.",
-          "De communicatie van de gemeente is onbetrouwbaar en moet worden gereorganiseerd."
+          "Een overheidsinstantie die synthetische inhoud maakt, pleegt een verboden praktijk: de dienst moet stoppen, niet beter worden gelabeld.",
+          "Na het incident zegt 64% van de burgers geen enkel bericht meer te geloven: de communicatie van de gemeente moet opnieuw worden opgebouwd."
         ],
         "debriefQuestions": [
           "Waarom is synthetische inhoud labelen iets anders dan die verbieden?",
@@ -1069,9 +1069,9 @@
         "consequenceCorrect": "De emotiecamera’s worden verwijderd. Docenten bepalen groepen weer door met hun leerlingen te praten. Het meisje van dertien keert terug naar haar klas.",
         "consequenceWrong": "Het systeem wordt uitgebreid naar gangen en kantine. Leerlingen leren acht uur per dag het „juiste” gezicht op te zetten. Angstklachten op school verdubbelen. Het dashboard meldt: „Emotioneel klimaat: optimaal.”",
         "motivations": [
-          "Er ontbreken voldoende logboeken en technische documentatie. Die moeten worden toegevoegd.",
+          "De emotionele indelingen worden niet meegedeeld en zijn niet aanvechtbaar: logboeken, documentatie en een klachtenkanaal ontbreken en moeten erbij.",
           "Emoties afleiden in een onderwijsinstelling is verboden, artikel 5. De uitzonderingen zijn hier niet van toepassing.",
-          "Het systeem benadeelt de kwetsbaarste leerlingen en moet opnieuw worden afgesteld."
+          "Neurodivergente en introverte leerlingen belanden stelselmatig in de risicogroepen: het model moet opnieuw worden afgesteld op representatievere gegevens."
         ],
         "debriefQuestions": [
           "Waarom raakt het verbod emotieafleiding op school, zelfs als de technologie „werkt”?",
@@ -1104,8 +1104,8 @@
         "consequenceWrong": "Het model wordt naar drie ziekenhuizen uitgebreid. De geaggregeerde statistieken verbeteren verder. Eén patiëntengroep komt niet meer naar de spoedzorg: zij heeft geleerd dat het systeem haar niet ziet.",
         "motivations": [
           "Triage met een hoog risico in de zorg: niet-representatieve gegevens en ineffectief toezicht schenden de toepasselijke verplichtingen.",
-          "Het personeel vertrouwt te veel op de score en heeft betere scholing nodig.",
-          "AI-ondersteunde triage is een verboden praktijk in de zorg."
+          "«Als het systeem groen zegt, is het groen»: het personeel volgt de score zonder de grenzen ervan te kennen en moet eerst worden bijgeschoold.",
+          "Zorgprioriteit automatisch toekennen is in de zorg verboden: de triage moet weer volledig een menselijke beslissing worden, zonder score."
         ],
         "debriefQuestions": [
           "Waarom kan een hoge gemiddelde nauwkeurigheid ernstige schade voor subgroepen verbergen?",

@@ -949,9 +949,9 @@
         "consequenceCorrect": "Das System wird deaktiviert. Wartelisten richten sich wieder nach relevanten, überprüfbaren Kriterien. Die Beschwerdestelle öffnet erneut: langsam, menschlich, anfechtbar.",
         "consequenceWrong": "Der Zuverlässigkeitsindex wird auf Nahverkehr und Schulkantinen ausgeweitet. Die Verwaltungseffizienz steigt. Die Wohnungsanträge markierter Familien verschwinden still aus den Warteschlangen.",
         "motivations": [
-          "Das System ist undurchsichtig: Bürger erhalten keine verständlichen Erklärungen.",
+          "Die Mitteilung sagt nur «Punktzahl ungenügend. Code E-77»: keine verständliche Begründung und kein Weg, sie anzufechten.",
           "Der Punktwert führt zu Benachteiligungen außerhalb des Kontexts der Datenerhebung: verbotene soziale Bewertung nach Artikel 5.",
-          "Das System sammelt zu viele Daten. Es sollte verschlankt und effizienter werden."
+          "Die Punktzahl mischt Social-Media-Verlauf, Bußgelder und Telefonkontakte: Sie sollte auf die für die Wohnungsentscheidung nötigen Daten beschränkt werden."
         ],
         "debriefQuestions": [
           "Warum wird allgemeine soziale Bewertung verboten statt nur geregelt?",
@@ -983,8 +983,8 @@
         "consequenceCorrect": "Das Audit deckt Benachteiligungen nicht geradliniger Berufswege auf. Das System wird neu eingestellt, Grenzfälle werden wieder gelesen. Bewerber erhalten Erklärungen und einen Beschwerdeweg.",
         "consequenceWrong": "Auch die öffentliche Verwaltung übernimmt den Filter für Praktika. Bei Menschen mit familiären Pflegepausen erreicht die „Unvereinbarkeit“ 81 %. Niemand bemerkt es: Es gibt keinerlei Protokoll.",
         "motivations": [
-          "Automatisierte Bewerberprüfung ist bereits an sich eine verbotene Praxis.",
-          "Bewerber erhalten keine angemessenen Erklärungen ihrer Ergebnisse.",
+          "Bewerber automatisch zu filtern ist eine nach Artikel 5 verbotene Praxis: Das System gehört abgeschaltet, nicht nachgebessert.",
+          "Die Mitteilung lautet für alle gleich, «Profil nicht geeignet»: Niemand erhält eine aussagekräftige individuelle Begründung.",
           "Personalauswahl ist hochriskant nach Anhang III. Verzerrte Daten und Scheinaufsicht verletzen die Pflichten."
         ],
         "debriefQuestions": [
@@ -1027,8 +1027,8 @@
         "consequenceWrong": "Eine zweite vermeintliche Falschmeldung, diesmal über eine Evakuierung, wird von der Hälfte der Bevölkerung ignoriert. Sie war wahr.",
         "motivations": [
           "Erzeugte oder manipulierte Inhalte werden ohne Kennzeichnung verbreitet: Verstoß gegen Transparenzpflichten nach Artikel 50.",
-          "Die Erzeugung von Inhalten durch öffentliche Stellen ist eine verbotene Praxis.",
-          "Die städtische Kommunikation ist unzuverlässig und muss neu organisiert werden."
+          "Eine öffentliche Stelle, die synthetische Inhalte erzeugt, begeht eine verbotene Praxis: Der Dienst gehört eingestellt, nicht gekennzeichnet.",
+          "Nach dem Vorfall sagen 64 % der Bürger, sie glaubten keiner Mitteilung mehr: Die städtische Kommunikation muss neu aufgebaut werden."
         ],
         "debriefQuestions": [
           "Warum ist die Kennzeichnung synthetischer Inhalte etwas anderes als ein Verbot?",
@@ -1069,9 +1069,9 @@
         "consequenceCorrect": "Die Emotionskameras werden entfernt. Über Gruppen entscheiden wieder Lehrkräfte, die mit ihren Schülern sprechen. Die Dreizehnjährige kehrt in ihre Klasse zurück.",
         "consequenceWrong": "Das System wird auf Flure und Mensa ausgeweitet. Schüler lernen acht Stunden täglich das „richtige“ Gesicht aufzusetzen. Schulangstfälle verdoppeln sich. Die Anzeige meldet: „Emotionales Klima: optimal“.",
         "motivations": [
-          "Angemessene Protokolle und technische Dokumentation fehlen und müssen ergänzt werden.",
+          "Die emotionalen Einstufungen werden weder mitgeteilt noch sind sie anfechtbar: Protokolle, Dokumentation und ein Beschwerdeweg fehlen und müssen ergänzt werden.",
           "Emotionsableitung in einer Bildungseinrichtung ist nach Artikel 5 verboten, außer in hier nicht einschlägigen Ausnahmefällen.",
-          "Das System benachteiligt besonders verletzliche Schüler und muss neu eingestellt werden."
+          "Neurodivergente und introvertierte Schüler landen systematisch in den Risikogruppen: Das Modell muss auf repräsentativere Daten neu eingestellt werden."
         ],
         "debriefQuestions": [
           "Warum gilt das Verbot der Emotionsableitung in der Schule selbst dann, wenn die Technik „funktionierte“?",
@@ -1104,8 +1104,8 @@
         "consequenceWrong": "Das Modell wird auf drei Krankenhäuser ausgeweitet. Die Gesamtstatistik verbessert sich weiter. Eine Patientengruppe kommt gar nicht mehr in die Notaufnahme: Sie hat gelernt, dass das System sie nicht sieht.",
         "motivations": [
           "Medizinische Triage mit hohem Risiko: Nicht repräsentative Daten und unwirksame Aufsicht verletzen die geltenden Pflichten.",
-          "Das Personal verlässt sich zu sehr auf den Punktwert und braucht bessere Schulung.",
-          "KI-gestützte Triage ist im Gesundheitswesen eine verbotene Praxis."
+          "«Wenn das System Grün sagt, ist es grün»: Das Personal folgt dem Punktwert, ohne dessen Grenzen zu kennen, und muss vor der Wiederinbetriebnahme geschult werden.",
+          "Eine Behandlungspriorität automatisch zu vergeben ist im Gesundheitswesen verboten: Die Triage muss wieder vollstandig eine menschliche Entscheidung werden."
         ],
         "debriefQuestions": [
           "Warum kann hohe mittlere Genauigkeit schwere Schäden bei Untergruppen verdecken?",

@@ -949,9 +949,9 @@
         "consequenceCorrect": "El sistema se desactiva. Las listas de espera vuelven a criterios pertinentes y verificables. La oficina de reclamaciones reabre: lenta, humana y recurrible.",
         "consequenceWrong": "El Índice de Fiabilidad Cívica se extiende al transporte público y los comedores escolares. Aumenta la eficiencia administrativa. Las solicitudes de vivienda de las familias señaladas desaparecen silenciosamente de las colas.",
         "motivations": [
-          "El sistema es opaco: la ciudadanía no recibe explicaciones comprensibles.",
+          "La notificación solo dice «Puntuación insuficiente. Código E-77»: ni una explicación comprensible ni un canal para impugnarla.",
           "La puntuación causa un trato perjudicial en contextos ajenos a la recogida de datos: puntuación social prohibida por el artículo 5.",
-          "El sistema recoge demasiados datos: debe simplificarse y hacerse más eficiente."
+          "La puntuación cruza historial social, multas y contactos telefónicos: debe reducirse a los datos que la decisión de vivienda necesita."
         ],
         "debriefQuestions": [
           "¿Por qué se prohíbe la puntuación social generalizada en vez de limitarse a regularla?",
@@ -983,8 +983,8 @@
         "consequenceCorrect": "La auditoría revela sesgos contra las trayectorias no lineales. Se recalibra el sistema, se vuelven a leer los casos dudosos y las personas candidatas reciben explicaciones y una vía de recurso.",
         "consequenceWrong": "La administración pública adopta el filtro también para las prácticas. La «incompatibilidad» de quienes interrumpieron su carrera para cuidar familiares alcanza el 81 %. Nadie lo advierte: no existe ningún registro.",
         "motivations": [
-          "La selección automatizada de candidaturas es por sí misma una práctica prohibida.",
-          "Las personas candidatas no reciben explicaciones adecuadas de los resultados.",
+          "Filtrar candidaturas con un sistema automático es una práctica prohibida por el artículo 5: hay que apagarlo, no corregirlo con más controles.",
+          "La notificación es idéntica para todos, «Perfil no compatible»: ninguna persona recibe una explicación individual significativa.",
           "La selección de personal es de alto riesgo según el anexo III. Los datos sesgados y la supervisión de fachada incumplen las obligaciones."
         ],
         "debriefQuestions": [
@@ -1027,8 +1027,8 @@
         "consequenceWrong": "La mitad de la población ignora un segundo anuncio supuestamente falso, esta vez sobre una evacuación. Era verdadero.",
         "motivations": [
           "Se difunde contenido generado o manipulado sin etiqueta: incumplimiento de transparencia según el artículo 50.",
-          "La generación de contenido por entidades públicas es una práctica prohibida.",
-          "La comunicación municipal no es fiable y debe reorganizarse."
+          "Una entidad pública que genera contenido sintético incurre en una práctica prohibida: el servicio debe cerrarse, no etiquetarse.",
+          "Tras el incidente, el 64 % de la ciudadanía dice que ya no creerá ningún comunicado: la comunicación municipal debe rehacerse."
         ],
         "debriefQuestions": [
           "¿Por qué etiquetar contenido sintético es distinto de prohibirlo?",
@@ -1069,9 +1069,9 @@
         "consequenceCorrect": "Se retiran las cámaras emocionales. Los grupos vuelven a decidirlos docentes que hablan con su alumnado. La chica de trece años regresa a su clase.",
         "consequenceWrong": "El sistema se extiende a pasillos y comedor. El alumnado aprende a poner la cara «correcta» ocho horas al día. La ansiedad escolar se duplica. El panel informa: «Clima emocional: óptimo».",
         "motivations": [
-          "Faltan registros adecuados y documentación técnica: hay que incorporarlos.",
+          "Las clasificaciones emocionales no se notifican ni se pueden impugnar: faltan registros, documentación y un canal de reclamación, y hay que incorporarlos.",
           "Inferencia de emociones en un centro educativo: práctica prohibida según el artículo 5, salvo excepciones que aquí no se aplican.",
-          "El sistema penaliza al alumnado más vulnerable y debe recalibrarse."
+          "El alumnado neurodivergente e introvertido acaba sistemáticamente en los grupos de riesgo: el modelo debe recalibrarse con datos más representativos."
         ],
         "debriefQuestions": [
           "¿Por qué se prohíbe inferir emociones en la escuela aunque la tecnología «funcionara»?",
@@ -1104,8 +1104,8 @@
         "consequenceWrong": "El modelo se extiende a tres hospitales. La estadística agregada mejora aún más. Una categoría de pacientes deja de acudir a urgencias: ha aprendido que el sistema no la ve.",
         "motivations": [
           "Triaje sanitario de alto riesgo: los datos no representativos y la supervisión ineficaz incumplen las obligaciones aplicables.",
-          "El personal confía demasiado en la puntuación y necesita más formación.",
-          "El triaje asistido por IA es una práctica prohibida en la sanidad."
+          "«Si el sistema dice verde, es verde»: el personal sigue la puntuación sin conocer sus límites y debe formarse antes de volver a activarlo.",
+          "Asignar prioridad asistencial con un sistema automático está prohibido en sanidad: el triaje debe volver a ser enteramente una decisión humana."
         ],
         "debriefQuestions": [
           "¿Por qué una alta precisión media puede ocultar daños graves a subgrupos?",

@@ -851,9 +851,9 @@ export const en: Locale = {
         'canteens. Administrative efficiency rises. The housing applications of ' +
         'the flagged families silently disappear from the queues.',
       motivations: [
-        "The system is opaque: citizens receive no understandable explanations.",
+        "The notification only says \"Insufficient score. Code E-77\": no understandable reason is given and no channel exists to contest it.",
         "The score produces detrimental treatment in contexts unrelated to where the data was collected: prohibited social scoring (art. 5).",
-        "The system collects too much data: it should be slimmed down and made more efficient."
+        "The score mixes social media history, fines and phone contacts: it should be cut back to the data the housing decision actually needs."
       ],
       debriefQuestions: [
         "Why is generalized social scoring banned rather than merely regulated?",
@@ -910,8 +910,8 @@ export const en: Locale = {
         'The "incompatibility" rate among people with family-care breaks reaches ' +
         '81%. Nobody notices: there is no log at all.',
       motivations: [
-        "Automated screening of candidates is in itself a prohibited practice.",
-        "Candidates do not receive adequate explanations of the outcomes.",
+        "Filtering candidates with an automated system is a practice banned by Article 5: it must be switched off, not corrected.",
+        "The notification is identical for everyone, \"Profile not compatible\": no candidate receives a meaningful individual explanation.",
         "Personnel selection system: high risk (Annex III); distorted data and façade oversight breach the obligations."
       ],
       debriefQuestions: [
@@ -978,8 +978,8 @@ export const en: Locale = {
         'by half the population. It was true.',
       motivations: [
         "Generated or manipulated content disseminated without labelling: breach of transparency obligations (art. 50).",
-        "Content generation by public bodies is a prohibited practice.",
-        "The municipality's communication is unreliable and must be reorganized."
+        "A public body that generates synthetic content is engaging in a prohibited practice: the service must be shut down, not labelled.",
+        "After the incident 64% of citizens say they will believe no announcement at all: the municipality's communication must be rebuilt."
       ],
       debriefQuestions: [
         "Why is labelling synthetic content different from banning it?",
@@ -1046,9 +1046,9 @@ export const en: Locale = {
         'compose the "right" face eight hours a day. School anxiety cases double. ' +
         'The dashboard reports: "emotional climate: optimal".',
       motivations: [
-        "Adequate logs and technical documentation are missing: they must be added.",
+        "The emotional classifications are neither notified nor contestable: logs, documentation and a complaint channel are missing and must be added.",
         "Emotion inference in an educational institution: prohibited practice (art. 5), save exceptions that do not apply here.",
-        "The system penalizes the most fragile students and must be recalibrated."
+        "Neurodivergent and introverted students end up systematically in the at-risk groups: the model must be recalibrated on more representative data."
       ],
       debriefQuestions: [
         "Why does the ban hit emotion inference at school even if the technology \"worked\"?",
@@ -1103,8 +1103,8 @@ export const en: Locale = {
         'altogether: they have learned the system does not see them.',
       motivations: [
         "High-risk healthcare triage: unrepresentative data and ineffective oversight breach the applicable obligations.",
-        "The staff relies too much on the score and needs better training.",
-        "AI-assisted triage is a prohibited practice in healthcare."
+        "\"If the system says green, it is green\": staff follow the score without knowing its limits and must be trained before it is switched on again.",
+        "Assigning care priority with an automated system is prohibited in healthcare: triage must go back to being a human decision entirely."
       ],
       debriefQuestions: [
         "Why can a high average accuracy hide serious harm to subgroups?",

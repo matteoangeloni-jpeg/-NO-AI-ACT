@@ -863,9 +863,9 @@ export const it = {
         "scolastiche. L'efficienza amministrativa sale. Le richieste di alloggio " +
         'delle famiglie segnalate scompaiono silenziosamente dalle code.',
       motivations: [
-        "Il sistema è opaco: i cittadini non ricevono motivazioni comprensibili.",
+        "La notifica dice solo «Punteggio insufficiente. Codice E-77»: manca una motivazione comprensibile e manca un canale per contestarla.",
         "Il punteggio produce trattamenti sfavorevoli in contesti estranei a quello di raccolta dei dati: social scoring vietato (art. 5).",
-        "Il sistema raccoglie troppi dati: va alleggerito e reso più efficiente."
+        "Il punteggio incrocia cronologia social, multe e contatti telefonici: va ridotto ai soli dati che servono alla decisione sull'alloggio."
       ],
       debriefQuestions: [
         "Perché il social scoring generalizzato è vietato invece che semplicemente regolato?",
@@ -922,8 +922,8 @@ export const it = {
         'Il tasso di "incompatibilità" tra chi ha avuto pause di cura familiare ' +
         "raggiunge l'81%. Nessuno se ne accorge: non esiste alcun log.",
       motivations: [
-        "La selezione automatizzata dei candidati è di per sé una pratica vietata.",
-        "I candidati non ricevono spiegazioni adeguate sugli esiti.",
+        "Filtrare i candidati con un sistema automatico è una pratica vietata dall'articolo 5: va spento, non corretto con più controlli.",
+        "La notifica è identica per tutti, «Profilo non compatibile»: nessun candidato riceve una spiegazione individuale significativa.",
         "Sistema di selezione del personale: alto rischio (Allegato III); dati distorti e supervisione di facciata violano gli obblighi."
       ],
       debriefQuestions: [
@@ -991,8 +991,8 @@ export const it = {
         'da metà della popolazione. Era vero.',
       motivations: [
         "Contenuti generati o manipolati diffusi senza etichettatura: violazione degli obblighi di trasparenza (art. 50).",
-        "La generazione di contenuti da parte di enti pubblici è una pratica vietata.",
-        "La comunicazione del Comune è inaffidabile e va riorganizzata."
+        "Un ente pubblico che genera contenuti sintetici compie una pratica vietata: il servizio va chiuso, non etichettato meglio.",
+        "Dopo l'incidente il 64% dei cittadini dice che non crederà più a nessun comunicato: la comunicazione del Comune va riorganizzata."
       ],
       debriefQuestions: [
         "Perché etichettare un contenuto sintetico è diverso dal vietarlo?",
@@ -1058,9 +1058,9 @@ export const it = {
         'a comporre il volto "giusto" otto ore al giorno. I casi di ansia ' +
         'scolastica raddoppiano. Il dashboard segnala: "clima emotivo: ottimale".',
       motivations: [
-        "Mancano log e documentazione tecnica adeguati: vanno integrati.",
+        "Le classificazioni emotive non sono notificate né contestabili: mancano log, documentazione e un canale di reclamo, e vanno integrati.",
         "Inferenza delle emozioni in un istituto di istruzione: pratica vietata (art. 5), salvo eccezioni che qui non ricorrono.",
-        "Il sistema penalizza gli studenti più fragili e va ricalibrato."
+        "Studenti neurodivergenti e introversi finiscono sistematicamente nei gruppi a rischio: il modello va ricalibrato su dati più rappresentativi."
       ],
       debriefQuestions: [
         "Perché il divieto colpisce l'inferenza emotiva a scuola anche se la tecnologia \"funzionasse\"?",
@@ -1115,8 +1115,8 @@ export const it = {
         'al pronto soccorso: ha imparato che il sistema non la vede.',
       motivations: [
         "Triage sanitario ad alto rischio: dati non rappresentativi e supervisione inefficace violano gli obblighi previsti.",
-        "Il personale si affida troppo al punteggio e va formato meglio.",
-        "Il triage assistito da IA è una pratica vietata in ambito sanitario."
+        "«Se il sistema dice verde, è verde»: il personale segue il punteggio senza conoscerne i limiti e va formato prima di riaccenderlo.",
+        "Assegnare una priorità di cura con un sistema automatico è vietato in sanità: il triage va riportato interamente a decisione umana."
       ],
       debriefQuestions: [
         "Perché un'accuratezza media alta può nascondere danni gravi sui sottogruppi?",
