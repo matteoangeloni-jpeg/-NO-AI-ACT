@@ -11,7 +11,7 @@ import { GUIDED_COPY } from '../../src/game/i18n/guidedInquiry.ts';
 import { PLAYABLE_CASES } from '../../src/game/data/cases.ts';
 import { smokeBrowserLaunchOptions } from '../smoke/lib-browser.mjs';
 import { prepareEvidenceWithKeyboard } from '../smoke/lib-evidence.mjs';
-import { completeDecisionWithKeyboard } from '../smoke/lib-decision.mjs';
+import { completeDecisionWithKeyboard, motivationKey } from '../smoke/lib-decision.mjs';
 
 const cfg = JSON.parse(readFileSync('release.config.json', 'utf8'));
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version;
@@ -124,7 +124,7 @@ try {
         ['vietata','alto_rischio','trasparenza','basso_rischio','non_rilevante'].indexOf(data.correctClassification)+1,
         ['blocco','oversight','audit','informare','etichettare','dati_logging','nessuna'].indexOf(data.correctMeasures[0])+1,
         ['provider','deployer','autorita','responsabile_umano','fornitore_esterno'].indexOf(data.responsibleSubjectCorrect)+1,
-        data.correctMotivation+1
+        await motivationKey(page)
       ].map(String));
       await activate(locale.ui.decision.sign);
       assert.equal(await page.evaluate(() => window.game.scene.isActive('Report')), false);

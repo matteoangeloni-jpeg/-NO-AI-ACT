@@ -92,9 +92,31 @@ describe('G03 · la motivazione attesa non si riconosce dalla posizione', () => 
     }
   });
 
+  it('nessuno script di verifica preme più l’indice nei dati', () => {
+    // Il 29 dicembre 2026 sette script premevano `correctMotivation + 1` e, con
+    // l'ordine derivato, sceglievano un'altra motivazione: il rapporto usciva
+    // parziale e lo smoke delle modalità falliva. Ora il tasto si chiede alla
+    // scena viva (`motivationKey` in scripts/smoke/lib-decision.mjs), che
+    // funziona anche sul pacchetto compilato.
+    const dir = resolve(__dirname, '../scripts');
+    const file = (p: string): string => readFileSync(resolve(dir, p), 'utf8');
+    const script = [
+      'smoke/final-modes-smoke.mjs', 'smoke/beta-smoke.mjs', 'smoke/beta-usage-smoke.mjs',
+      'smoke/release-cases-smoke.mjs', 'smoke/release-surprise-smoke.mjs', 'smoke/gameplay-ux-smoke.mjs',
+      'smoke/guided-inquiry-smoke.mjs', 'release/verify-v5-live.mjs'
+    ];
+    for (const nome of script) {
+      const src = file(nome);
+      expect(src, `${nome}: preme ancora l’indice nei dati`).not.toContain('correctMotivation');
+      expect(src, `${nome}: non chiede il tasto alla scena`).toContain('motivationKey(');
+    }
+    expect(file('smoke/lib-decision.mjs')).toContain('scene.motivationSlots.indexOf(scene.caseData.correctMotivation)');
+  });
+
   it('DecisionScene presenta le motivazioni nell’ordine derivato, non in quello dei dati', () => {
     const src = readFileSync(resolve(__dirname, '../src/game/scenes/DecisionScene.ts'), 'utf8');
     expect(src).toContain('motivationOrder(this.caseData.id)');
+    expect(src, 'l’ordine non è esposto per le verifiche').toContain('get motivationSlots()');
     expect(src, 'il passo 4 itera di nuovo l’ordine dei dati').not.toContain('texts.motivations.forEach');
   });
 });

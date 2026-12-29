@@ -5,7 +5,7 @@ import { parse } from 'parse5';
 import { chromium } from 'playwright';
 import { smokeBrowserLaunchOptions } from './lib-browser.mjs';
 import { prepareEvidenceWithKeyboard } from './lib-evidence.mjs';
-import { completeDecisionWithKeyboard } from './lib-decision.mjs';
+import { completeDecisionWithKeyboard, motivationKey } from './lib-decision.mjs';
 import { pagesDevOptions } from '../beta/local-pages.mjs';
 
 const base = 'http://127.0.0.1:4221', out = 'scripts/smoke/out/beta';
@@ -72,7 +72,7 @@ try {
     await p.keyboard.press('Enter'); await scene(p, 'Decision');
     const keys = [['vietata', 'alto_rischio', 'trasparenza', 'basso_rischio', 'non_rilevante'].indexOf(data.correctClassification) + 1,
       ['blocco', 'oversight', 'audit', 'informare', 'etichettare', 'dati_logging', 'nessuna'].indexOf(data.correctMeasures[0]) + 1,
-      ['provider', 'deployer', 'autorita', 'responsabile_umano', 'fornitore_esterno'].indexOf(data.responsibleSubjectCorrect) + 1, data.correctMotivation + 1].map(String);
+      ['provider', 'deployer', 'autorita', 'responsabile_umano', 'fornitore_esterno'].indexOf(data.responsibleSubjectCorrect) + 1, await motivationKey(p)].map(String);
     await completeDecisionWithKeyboard(p, keys); await p.keyboard.press('Enter'); await scene(p, 'Report');
     assert.equal(await p.evaluate(() => window.game.scene.getScene('Report').params.result.quality), 'correct');
     assert.equal(await p.evaluate(() => localStorage.getItem('no-ai-act-save-v2')), sentinel);

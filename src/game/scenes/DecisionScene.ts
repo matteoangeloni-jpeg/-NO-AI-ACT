@@ -538,6 +538,19 @@ export class DecisionScene extends Phaser.Scene {
     this.backBtn = this.addBackButton(L().ui.decision.stepBack, back);
   }
 
+  /**
+   * ORDINE DI PRESENTAZIONE DELLE MOTIVAZIONI AL PASSO 4 (difetto G03).
+   *
+   * Pubblico di proposito: è il contratto su cui si appoggiano gli script di
+   * verifica, che premono i tasti numerici e devono sapere quale posizione
+   * porta quale motivazione. Senza questo, un'automazione che prema
+   * `correctMotivation + 1` sceglie un'altra motivazione e il rapporto risulta
+   * parziale — è successo davvero il 29 dicembre 2026, in sette script.
+   */
+  get motivationSlots(): readonly number[] {
+    return motivationOrder(this.caseData.id);
+  }
+
   // ------------------------------------------------------------ passo 4
   private showMotivationStep(): void {
     const cx = GAME_WIDTH / 2;
@@ -553,7 +566,7 @@ export class DecisionScene extends Phaser.Scene {
     };
 
     // L'ordine di presentazione non è quello dei dati: vedi motivationOrder.
-    const ordine = motivationOrder(this.caseData.id);
+    const ordine = this.motivationSlots;
     ordine.forEach((indiceDati, slot) => {
       const motivation = texts.motivations[indiceDati] ?? '';
       // bottone largo con etichetta vuota: il testo multilinea è sovrapposto

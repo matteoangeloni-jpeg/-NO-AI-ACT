@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import { chromium } from 'playwright';
 import { smokeBrowserLaunchOptions } from './lib-browser.mjs';
 import { prepareEvidenceWithKeyboard } from './lib-evidence.mjs';
-import { completeDecisionWithKeyboard } from './lib-decision.mjs';
+import { completeDecisionWithKeyboard, motivationKey } from './lib-decision.mjs';
 import { PLAYABLE_LANGUAGES } from '../../src/site/route-inventory.mjs';
 
 const compiled=ts.transpileModule(readFileSync('src/game/data/cases.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
@@ -47,7 +47,7 @@ try {
       await scene(p,'Decision');
       const keys=[['vietata','alto_rischio','trasparenza','basso_rischio','non_rilevante'].indexOf(data.correctClassification)+1,
         ['blocco','oversight','audit','informare','etichettare','dati_logging','nessuna'].indexOf(data.correctMeasures[0])+1,
-        ['provider','deployer','autorita','responsabile_umano','fornitore_esterno'].indexOf(data.responsibleSubjectCorrect)+1,data.correctMotivation+1].map(String);
+        ['provider','deployer','autorita','responsabile_umano','fornitore_esterno'].indexOf(data.responsibleSubjectCorrect)+1,await motivationKey(p)].map(String);
       await completeDecisionWithKeyboard(p,keys);await p.keyboard.press('Enter');await scene(p,'Report');
       const report=await p.evaluate(async id=>{
         const {StateManager}=await import('/src/game/systems/StateManager.ts');

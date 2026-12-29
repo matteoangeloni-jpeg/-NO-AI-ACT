@@ -1,15 +1,17 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'parse5';
+import { publicRoutes } from '../../src/site/route-inventory.mjs';
 
 const base = process.env.BASE ?? 'http://localhost:4212';
 assert(['localhost', '127.0.0.1'].includes(new URL(base).hostname), 'Local preview only');
 const cfg = JSON.parse(readFileSync('scripts/seo/routes.config.json', 'utf8'));
-const routes = cfg.pairs.flatMap(p => Object.entries(p).filter(([lang]) => ['it', 'en', 'fr'].includes(lang)).map(([lang, dir]) => ({ lang, dir })));
-for (const dir of cfg.enOnly) {
-  routes.push({ lang: 'en', dir });
-  if (cfg.frForEn[dir]) routes.push({ lang: 'fr', dir: cfg.frForEn[dir] });
-}
+// Q01: le rotte venivano ricostruite qui a mano e filtrate a tre lingue, così
+// le pagine delle altre quattro non venivano mai scaricate da questo controllo.
+// Ora vengono dall'inventario pubblico, la stessa fonte di audit:seo e della
+// build: una pagina nuova entra in questo controllo il giorno che entra
+// nell'inventario.
+const routes = publicRoutes(cfg).map(({ lang, dir }) => ({ lang, dir }));
 const results = [], images = new Set();
 for (const { lang, dir } of routes) {
   const path = dir ? `/${dir}/` : '/';
