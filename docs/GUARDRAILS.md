@@ -178,7 +178,8 @@ No observed production counters are seeded by the smoke.
 Run the same script without that variable after an explicit automatic beta build
 to test the isolated beta artifact. Privacy notice: `public/game-statistics.html`.
 
-`npm run smoke:mobile-ux` verifica il percorso a tocco nelle tre lingue,
+`npm run smoke:mobile-ux` verifica il percorso a tocco in tutte le lingue
+giocabili (`PLAYABLE_LANGUAGES`, etichette lette dai dizionari),
 le dimensioni dei target, il reflow, il testo al 200%, la rotazione e il ripasso.
 Fa parte di `smoke:all`; sostituisce il vecchio percorso mobile basato sulle
 coordinate del canvas in `gameplay-smoke.mjs`.
