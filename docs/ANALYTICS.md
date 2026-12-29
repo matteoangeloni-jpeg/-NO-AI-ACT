@@ -66,6 +66,61 @@ verifica umana sul deploy reale.
   non confermate restano nel buffer limitato. Una risposta Plausible marcata
   `x-plausible-dropped: 1` non viene considerata una conferma.
 
+## v5.5 — che cosa arriva davvero in produzione (TEL-01)
+
+Fino alla v5.4 l'adapter `analytics/beta-usage.ts` mappava **12 eventi su 34** e,
+per i casi completati, ricostruiva soltanto `{language, mode, phase, caseId}`.
+Poiché `AnalyticsSystem.record()` scarta ciò che l'adapter non mappa, gli altri
+eventi non venivano nemmeno contati in memoria: la dashboard privata mostrava
+`n.d.` su aiuti, errori di citazione, esiti, decisioni inviate, durate di caso e
+di sessione e sull'intera sezione didattica — **per costruzione, non per assenza
+di giocatori.**
+
+Dalla v5.5 l'adapter riammette ventisette eventi e, sui casi, `result`,
+`durationBucket` e `hintUsed`. Restano conteggi aggregati di vocabolari chiusi,
+con la stessa soglia 10 e la stessa finestra di 90 giorni: nessun
+identificatore, nessun testo libero, nessuna lettura e nessuna archiviazione sul
+terminale. La base giuridica non cambia.
+
+Inoltre:
+
+- `interface_error` e `accessibility_used` esistevano nello schema,
+  nell'allowlist e nella dashboard ma **nessuno li emetteva**. Ora sono
+  collegati ai segnali che il gioco già produce. Il codice `audio` resta
+  scollegato di proposito: l'unico `catch` del sottosistema audio copre una
+  sorgente già ferma, che non è un guasto.
+- Il contesto didattico (`difficulty`, `mission`, `audience`, `durationBudget`)
+  entra fra le dimensioni, su un solo evento — `audience_selected` — per non
+  moltiplicare le celle su tutto il catalogo. Conseguenza dichiarata: le
+  metriche di sessione si segmentano per pubblico, quelle per singolo caso no.
+- Nuovi segnali: `first_case_opened`, `rage_quit` (caso aperto e lasciato entro
+  30 secondi senza aprire un reperto, citarne uno o chiedere aiuto) e
+  `screen_bounced` (schermata chiusa sotto i 3 secondi).
+- Il lotto passa da 10 a 32 celle rispettando anche il tetto di 1000
+  osservazioni, e la consegna avviene anche al cambio di fase.
+- **La migrazione 0010 va applicata al D1 prima di distribuire il client.**
+  Come per la 0009, una dimensione assente dal vincolo `CHECK` fa fallire
+  l'intera transazione di ingest e ferma anche i contatori esistenti.
+
+### Quello che resta fuori, e perché
+
+La **retention a 1, 7 e 30 giorni non è calcolabile** e non per una
+dimenticanza: non esiste alcun identificatore che sopravviva alla visita. Il
+registro consensuale vive in `sessionStorage` della singola scheda, è attivo 24
+ore e il consenso non si trasferisce ad altre schede o visite. Qualunque numero
+chiamato «retention» prodotto da questi dati sarebbe inventato. I sostituti
+onesti — rapporto riprese/avvii, completamento di percorso, confronto fra
+versioni — sono in [analytics/analysis/README.md](../analytics/analysis/README.md).
+
+La **coda aggregata non viene archiviata sul dispositivo.** L'art. 5(3)
+ePrivacy copre anche l'archiviazione, non solo la lettura, e le Linee guida EDPB
+2/2023 v2.0 precisano che la durata è irrilevante e che le esenzioni non sono
+analizzate. Ma la ragione decisiva è un'altra: la riga «Nessun tracking in
+localStorage, sessionStorage, cookie o nel salvataggio» qui sotto è un impegno
+già pubblicato, e persistere la coda lo renderebbe falso. Al suo posto la
+consegna è più frequente. Se un giorno servisse davvero, è una decisione a sé:
+informativa aggiornata e quella riga da riscrivere, non un dettaglio tecnico.
+
 Le statistiche delle pagine pubbliche e i contatori first-party del gioco sono
 flussi distinti. I contatori gameplay pubblici includono solo aperture/avvii,
 riprese, fasi e completamenti/uscite minimizzati. Schema 2 aggiunge categorie

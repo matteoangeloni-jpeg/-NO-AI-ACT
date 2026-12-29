@@ -124,3 +124,40 @@ describe('contesto didattico, imbuto di primo utilizzo e attrito', () => {
     expect(bounced[0].properties.phase).toBe('archive');
   });
 });
+
+describe('dashboard, informativa e strumenti di analisi', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const read = (relative: string) => readFileSync(resolve(root, relative), 'utf8');
+  const LEARNING = ['difficulty', 'mission', 'audience', 'durationBudget'] as const;
+
+  it('la dashboard può interrogare il contesto didattico e mostra i nuovi riquadri', () => {
+    const dashboard = read('analytics/dashboard/dashboard.js');
+    const page = read('analytics/dashboard/index.html');
+    for (const dimension of LEARNING) {
+      expect(DIMENSIONS).toContain(dimension);
+      expect(dashboard).toContain(`'${dimension}'`);
+    }
+    for (const id of ['ftue-funnel', 'ftue-time', 'audience-profile', 'friction-table', 'bounce-phase']) {
+      expect(page, `manca il contenitore ${id}`).toContain(`id="${id}"`);
+      expect(dashboard, `la dashboard non riempie ${id}`).toContain(`'${id}'`);
+    }
+  });
+  it('l\'informativa pubblica dichiara le categorie contate in tutte e sette le lingue', () => {
+    const notice = read('public/game-statistics.html');
+    // Una riammissione di eventi senza la corrispondente riga nell'informativa
+    // romperebbe la base su cui la raccolta sta senza consenso.
+    const disclosures = ['Le categorie contate sono', 'The categories counted are',
+      'Les catégories comptées sont', 'Gezählt werden', 'Las categorías contadas son',
+      'As categorias contadas são', 'De getelde categorieën zijn'];
+    for (const sentence of disclosures) expect(notice, `manca: ${sentence}`).toContain(sentence);
+  });
+  it('gli strumenti di analisi non si collegano al database e non promettono retention', () => {
+    for (const file of ['scripts/analysis/attrito.py', 'scripts/analysis/profili.py',
+      'analytics/analysis/README.md', 'analytics/analysis/queries.sql']) {
+      expect(read(file).length).toBeGreaterThan(0);
+    }
+    const scripts = ['scripts/analysis/attrito.py', 'scripts/analysis/profili.py'].map(read).join('\n');
+    for (const banned of ['wrangler', 'D1_', 'CLOUDFLARE_API', 'fetch(']) expect(scripts).not.toContain(banned);
+    expect(read('scripts/analysis/attrito.py')).toContain('non e\' calcolabile');
+  });
+});
