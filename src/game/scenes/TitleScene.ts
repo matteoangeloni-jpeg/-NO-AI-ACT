@@ -508,6 +508,8 @@ export class TitleScene extends Phaser.Scene {
     AudioSystem.init();
     AudioSystem.confirm();
     AnalyticsSystem.startSession('new');
+    AnalyticsSystem.sessionProfile({ difficulty: StateManager.difficulty, mission: StateManager.mission,
+      audience: StateManager.audience, minutes: StateManager.sessionMinutes });
     StateManager.markStarted();
     fadeOutScene(this, 300, () => {
       if (!StateManager.briefingSeen) this.scene.start('Briefing');
@@ -596,6 +598,8 @@ export class TitleScene extends Phaser.Scene {
     AudioSystem.init();
     AudioSystem.confirm();
     AnalyticsSystem.startSession(isNew ? 'new' : 'resume');
+    AnalyticsSystem.sessionProfile({ difficulty: StateManager.difficulty, mission: StateManager.mission,
+      audience: StateManager.audience, minutes: StateManager.sessionMinutes });
     StateManager.markStarted();
     fadeOutScene(this, 300, () => {
       if (isNew || !StateManager.briefingSeen) this.scene.start('Briefing');

@@ -31,7 +31,10 @@ const events: Record<string, AnalyticsPayload['event']> = {
   decision_submitted: 'decision_submitted', report_signed: 'report_signed',
   tutorial_started: 'tutorial_started', tutorial_completed: 'tutorial_completed',
   tutorial_skipped: 'tutorial_skipped', debrief_opened: 'debrief_opened',
-  review_started: 'review_started'
+  review_started: 'review_started',
+  // Contesto didattico, imbuto di primo utilizzo e attrito.
+  audience_selected: 'audience_selected', first_case_opened: 'first_case_opened',
+  rage_quit: 'rage_quit', screen_bounced: 'screen_bounced'
 };
 const allowed = new Set(Object.values(events));
 const DECISION_KEYS = ['selectedClassification', 'referenceClassification', 'classificationMatch', 'selectedMeasure',
@@ -59,7 +62,10 @@ const KEPT: Readonly<Record<string, readonly AllowedProperty[]>> = Object.freeze
   case_quality_assessed: DECISION_KEYS,
   decision_revised: DECISION_KEYS,
   accessibility_used: ['accessibilitySetting'],
-  interface_error: ['errorCode']
+  interface_error: ['errorCode'],
+  audience_selected: ['difficulty', 'mission', 'audience', 'durationBudget'],
+  first_case_opened: ['durationBucket'],
+  rage_quit: ['durationBucket', 'abandonmentPhase']
 });
 /** Unione delle chiavi che possono arrivare al collector, ordinata come lo schema. */
 export const USAGE_PROPERTY_KEYS: readonly string[] = Object.freeze(ALLOWED_PROPERTIES.filter(key =>

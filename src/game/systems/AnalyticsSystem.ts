@@ -1,5 +1,5 @@
 import { ANALYTICS_SCHEMA_VERSION, ANALYTICS_GAME_VERSION, ANALYTICS_LIMITS, EVENT_CATALOG, TUTORIAL_VERSION, USAGE_BATCH,
-  sanitizeProperties, validatePayload, durationBucket, isCaseId, isEvidenceIndex,
+  sanitizeProperties, validatePayload, durationBucket, durationBudget, isCaseId, isEvidenceIndex,
   type AnalyticsContext, type AnalyticsPhase, type AnalyticsPayload, type AnalyticsAggregate,
   type AnalyticsProperties, type AnalyticsEvent, type AnalyticsResult } from './analyticsSchema';
 import { usagePayload } from '../../../analytics/beta-usage';
@@ -28,6 +28,10 @@ const { cells: MAX_CELLS, count: MAX_COUNT } = ANALYTICS_LIMITS;
 const FLUSH_ON_PHASE_CELLS = 8;
 /** Codici che si contano una sola volta per sessione, per non alimentarsi da soli. */
 const ERROR_ONCE_PER_SESSION: readonly string[] = ['analytics_transport'];
+/** Sotto questa soglia un caso aperto e lasciato senza toccare nulla è un abbandono per attrito. */
+const RAGE_QUIT_MS = 30000;
+/** Sotto questa soglia una schermata è stata chiusa prima di poterla leggere. */
+const BOUNCE_MS = 3000;
 const BETA_USAGE_ENDPOINT = LEGACY_USAGE_ENDPOINT;
 const PUBLIC_USAGE_ENDPOINT = PRODUCTION_USAGE_ENDPOINT;
 function endpoint(config: AnalyticsConfig): string | undefined {
@@ -92,6 +96,7 @@ export class Analytics {
   private session: { started: number; context: AnalyticsContext } | null = null;
   private attempt: Attempt | null = null;
   private phase: AnalyticsPhase = 'menu';
+  private phaseStarted = 0;
   private hasPage = false;
   private contextProvider: () => AnalyticsContext = () => ({ language: 'it', mode: 'turno' });
   private lastSelection = new Map<string, string>();
@@ -171,6 +176,19 @@ export class Analytics {
     this.track('interface_error', { errorCode: code, ...(caseId ? { caseId } : {}) });
   }
 
+  /**
+   * Il contesto didattico scelto dal giocatore, su un evento solo. Tenerlo fuori
+   * dal contesto comune è deliberato: aggiungerlo a ogni evento moltiplicherebbe
+   * le celle su tutto il catalogo, e il tetto è 512.
+   */
+  sessionProfile(profile: { difficulty: string; mission: string; audience: string; minutes: number }): void {
+    if (!this.isEnabled()) return;
+    this.track('audience_selected', sanitizeProperties({
+      difficulty: profile.difficulty, mission: profile.mission, audience: profile.audience,
+      durationBudget: durationBudget(profile.minutes)
+    } as Record<string, unknown>));
+  }
+
   startSession(kind: 'new' | 'resume'): void {
     if (!this.isEnabled()) return;
     const event = kind === 'new' ? 'game_started' : 'game_resumed';
@@ -195,6 +213,10 @@ export class Analytics {
     if (this.attempt?.id === caseId && !this.attempt.completed) return;
     if (!this.session) this.startSession('resume');
     this.abandonCase();
+    // Prima di creare il tentativo: così `durationBucket` misura il tempo
+    // dall'avvio della sessione e non quello, nullo, del tentativo appena nato.
+    if (this.session) this.track('first_case_opened',
+      { caseId, durationBucket: durationBucket(this.now() - this.session.started) });
     this.attempt = { id: caseId, context: this.context(), started: this.now(), completed: false,
       hintUsed: false, once: new Set(), opened: new Set(), cited: new Set() };
     this.track('case_started', { caseId });
@@ -230,8 +252,12 @@ export class Analytics {
     if (!['case', 'evidence', 'incident', 'decision', 'report', 'consequence', 'norm'].includes(next)) this.abandonCase();
     if (next === 'menu') this.endSession();
     if (next === this.phase && this.hasPage) return;
+    // Emesso prima di cambiare `this.phase`, altrimenti registrerebbe la
+    // schermata in arrivo invece di quella appena chiusa.
+    if (this.hasPage && this.now() - this.phaseStarted < BOUNCE_MS) this.track('screen_bounced');
     this.hasPage = true;
     this.phase = next;
+    this.phaseStarted = this.now();
     this.track('pageview');
     // Consegna anche al cambio di fase, non solo ogni dieci secondi e alla
     // chiusura: riduce la finestra di perdita senza archiviare nulla sul
@@ -241,7 +267,14 @@ export class Analytics {
   }
   private abandonCase(): void {
     if (!this.attempt || this.attempt.completed) return;
-    this.track('case_abandoned', { caseId: this.attempt.id, ...this.attempt.context, abandonmentPhase: this.phase });
+    const attempt = this.attempt;
+    this.track('case_abandoned', { caseId: attempt.id, ...attempt.context, abandonmentPhase: this.phase });
+    // Attrito, non semplice abbandono: il caso è stato aperto e lasciato quasi
+    // subito senza aprire un reperto, citarne uno o chiedere aiuto. È una
+    // definizione verificabile, non un'inferenza sullo stato d'animo.
+    if (this.now() - attempt.started < RAGE_QUIT_MS && !attempt.opened.size && !attempt.cited.size && !attempt.hintUsed) {
+      this.track('rage_quit', { caseId: attempt.id, ...attempt.context, abandonmentPhase: this.phase });
+    }
     this.attempt = null;
   }
 

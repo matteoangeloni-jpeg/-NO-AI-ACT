@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { Analytics, type AnalyticsConfig } from '../src/game/systems/AnalyticsSystem';
 import { EVENT_CATALOG } from '../src/game/systems/analyticsSchema';
 import { usagePayload, validateUsageBatch } from '../analytics/beta-usage';
+import { DIMENSIONS } from '../analytics/types';
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const config: AnalyticsConfig = { dev: false, provider: 'first-party', releaseChannel: 'production',
   origin: 'https://www.no-ai-act.eu', remoteApproved: true, collectionMode: 'automatic',
@@ -66,5 +70,57 @@ describe('segnali di interfaccia e accessibilità', () => {
   });
   it('accessibility_used resta ripetibile nel catalogo, altrimenti si conta una sola impostazione', () => {
     expect(EVENT_CATALOG.accessibility_used.once).toBe('action');
+  });
+});
+
+describe('contesto didattico, imbuto di primo utilizzo e attrito', () => {
+  it('ogni dimensione aggregata è ammessa dall\'ultima migrazione', () => {
+    const dir = resolve(fileURLToPath(new URL('..', import.meta.url)), 'analytics/migrations');
+    const names = readdirSync(dir).sort();
+    const latest = names[names.length - 1];
+    const sql = readFileSync(resolve(dir, latest), 'utf8');
+    // La 0009 ha dimostrato che una dimensione assente dal CHECK fa fallire
+    // l'intera transazione di ingest, fermando anche i contatori esistenti.
+    const missing = DIMENSIONS.filter(d => d !== 'all' && !sql.includes(`'${d}'`));
+    expect(missing, `dimensioni assenti da ${latest}: ${missing.join(', ')}`).toEqual([]);
+  });
+  it('il contesto didattico viaggia su un evento solo, non su tutto il catalogo', () => {
+    const a = new Analytics(config, () => {});
+    a.startSession('new');
+    a.sessionProfile({ difficulty: 'standard', mission: 'full', audience: 'scuola', minutes: 30 });
+    a.startCase('case_scoring');
+    const carriers = a.snapshot().filter(c => c.properties.audience !== undefined).map(c => c.event);
+    expect(carriers).toEqual(['audience_selected']);
+    expect(a.snapshot().find(c => c.event === 'audience_selected')?.properties)
+      .toMatchObject({ difficulty: 'standard', mission: 'full', audience: 'scuola', durationBudget: 'm30' });
+  });
+  it('misura il tempo fino al primo caso dall\'avvio della sessione, non dal tentativo', () => {
+    let now = 0;
+    const a = new Analytics(config, () => {}, () => now);
+    a.startSession('new'); now = 400000; a.startCase('case_scoring');
+    const first = a.snapshot().filter(c => c.event === 'first_case_opened');
+    expect(first).toHaveLength(1);
+    expect(first[0].properties).toMatchObject({ caseId: 'case_scoring', durationBucket: '5_to_15m' });
+    now = 500000; a.startCase('lavoro');
+    expect(a.snapshot().filter(c => c.event === 'first_case_opened')).toHaveLength(1);
+  });
+  it('distingue l\'attrito dall\'abbandono: rage_quit solo senza alcuna azione', () => {
+    let now = 0;
+    const a = new Analytics(config, () => {}, () => now);
+    a.startSession('new'); a.page('case'); a.startCase('case_scoring');
+    now = 5000; a.page('title');
+    expect(a.snapshot().filter(c => c.event === 'rage_quit')).toHaveLength(1);
+    now = 100000; a.startSession('new'); a.page('case'); a.startCase('case_scoring');
+    a.evidenceAction('case_scoring', 0, true, false);
+    now = 102000; a.page('title');
+    expect(a.snapshot().filter(c => c.event === 'rage_quit')[0].count).toBe(1);
+  });
+  it('attribuisce il rimbalzo alla schermata chiusa, non a quella in arrivo', () => {
+    let now = 0;
+    const a = new Analytics(config, () => {}, () => now);
+    a.startSession('new'); a.page('archive'); now = 1000; a.page('glossary'); now = 60000; a.page('credits');
+    const bounced = a.snapshot().filter(c => c.event === 'screen_bounced');
+    expect(bounced).toHaveLength(1);
+    expect(bounced[0].properties.phase).toBe('archive');
   });
 });
