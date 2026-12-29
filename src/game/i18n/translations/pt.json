@@ -879,7 +879,7 @@
         "consequenceWrong": "O prestador aprende a lição errada: da próxima vez não procurará o enviesamento. A diferença regressa a catorze pontos e desta vez ninguém a mede.",
         "motivations": [
           "O artigo 4.º-A permite categorias especiais para detetar enviesamentos sob seis condições cumulativas. A transmissão a terceiros e a falta de justificação violam duas: o tratamento é ilícito mesmo que a correção tenha funcionado.",
-          "O prestador tratou origem étnica e saúde: o sistema deve ser bloqueado até utilizar métodos sem qualquer dado sensível, porque qualquer uso destas categorias na seleção de pessoal está excluído por princípio e nenhuma verificação de enviesamentos o justifica: o artigo 10.º sobre governação de dados não prevê exceções.",
+          "O prestador tratou origem étnica e saúde: o sistema deve ser bloqueado até utilizar métodos sem qualquer dado sensível, porque o artigo 10.º já exige examinar os enviesamentos e esse exame não implica tratar categorias especiais de dados.",
           "O enviesamento foi corrigido e a diferença fechou: o resultado demonstra proporcionalidade, pelo que basta completar o registo."
         ],
         "debriefQuestions": [
@@ -1071,7 +1071,7 @@
         "consequenceCorrect": "As câmaras emocionais são retiradas. Os grupos voltam a ser decididos por docentes que falam com os alunos. A rapariga de treze anos regressa à sua turma.",
         "consequenceWrong": "O sistema estende-se aos corredores e à cantina. Os alunos aprendem a fazer a cara «certa» oito horas por dia. A ansiedade escolar duplica. O painel informa: «Clima emocional: ótimo».",
         "motivations": [
-          "As classificações emocionais não são notificadas nem contestáveis: faltam registos, documentação e um canal de reclamação, que é preciso acrescentar, como em qualquer sistema de risco elevado do anexo III, ponto 3.",
+          "As classificações emocionais não são notificadas nem contestáveis: faltam registos, documentação e um canal de reclamação, que é preciso acrescentar, como em qualquer sistema de risco elevado do anexo III, ponto 1, alínea c).",
           "Inferência de emoções numa instituição de ensino: prática proibida pelo artigo 5.º, salvo exceções que aqui não se aplicam.",
           "Os alunos neurodivergentes e introvertidos acabam sistematicamente nos grupos de risco: o modelo tem de ser recalibrado com dados mais representativos."
         ],
@@ -1482,7 +1482,7 @@
       },
       "norm_lavoro_alto_rischio": {
         "title": "Sistemas de risco elevado no trabalho",
-        "reference": "Regulamento da IA — anexo III, emprego e gestão de trabalhadores",
+        "reference": "Regulamento da IA — anexo III, ponto 4 (emprego, gestão de trabalhadores e acesso ao emprego por conta própria)",
         "explanation": "Os sistemas de IA utilizados no recrutamento, seleção, avaliação e gestão de trabalhadores são classificados como de risco elevado. Exigem gestão de riscos, qualidade dos dados, supervisão humana efetiva, registos e informação às pessoas afetadas.",
         "democraticFunction": "O acesso ao trabalho não pode depender de classificações opacas que impeçam compreender, progredir ou contestar.",
         "notMeaning": "Nem toda a ferramenta digital de recursos humanos é proibida. Os sistemas que selecionam, avaliam ou gerem pessoas exigem garantias fortes.",
@@ -1583,7 +1583,7 @@
       },
       "norm_edtech": {
         "title": "Plataformas educativas e decisões relevantes",
-        "reference": "Regulamento da IA — anexo III, ensino e formação profissional",
+        "reference": "Regulamento da IA — anexo III, ponto 3 (ensino e formação profissional)",
         "explanation": "Os sistemas de IA utilizados na educação para avaliar, orientar ou decidir o acesso a percursos e oportunidades são de risco elevado. Exigem supervisão humana efetiva, qualidade e minimização de dados, explicações para docentes, alunos e famílias e uma via para contestar. Um apoio didático não deve tornar-se um veredicto automático.",
         "notMeaning": "Nem toda a plataforma educativa é proibida. O regime depende do efeito nas oportunidades dos alunos e da existência de controlo humano efetivo.",
         "democraticFunction": "As oportunidades educativas não podem depender de uma pontuação opaca seguida pelos docentes e impossível de contestar pelas famílias.",
