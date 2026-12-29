@@ -8,7 +8,13 @@ Ramo: `candidatura/play4change-2027` · base `93874b3` (`main` pubblicato) · No
 
 ## 1. Esito
 
-**(da compilare alla chiusura della batteria di verifica)**
+**GO per la versione candidata locale, con riserve non bloccanti.**
+
+I difetti P0 sono chiusi e ciascuno ha una prova che **è stata vista fallire**: la correzione è stata annullata una per una e il test corrispondente è diventato rosso (13 famiglie su 14; G10 è dimostrabile solo dallo smoke visivo, che infatti l'aveva trovato). La copertura dichiarata è documentata riga per riga in `COPERTURA.csv`: 98 percorsi fascicolo–lingua, 28 modalità–lingua, 259 pagine pubbliche, tutti PASS, nessuna riga «non eseguito». Non restano regressioni bloccanti.
+
+Restano otto riserve non bloccanti, elencate al § 3 e dettagliate in `RELEASE_CANDIDATE.md` § 4: la più sostanziale è che gli indicatori della città si muovono allo stesso modo in tutti e quattordici i fascicoli — un rilievo esterno che i dati confermano e che non è stato corretto perché toccare punteggio e finali è una modifica strutturale, rinviata per scelta dell'autore.
+
+**La decisione di pubblicare e di inviare la candidatura resta all'autore.** Da qui non è stato fatto alcun push, tag o deploy.
 
 ---
 

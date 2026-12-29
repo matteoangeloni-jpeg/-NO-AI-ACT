@@ -44,7 +44,78 @@ Ramo `candidatura/play4change-2027` · base `93874b3` (= `main` pubblicato, v5.4
 
 ## 3. Stato della release candidate
 
-**(da compilare alla chiusura della batteria)**
+### Verifica su installazione pulita (log: `prove/log/verifica-completa.log`)
+
+| Passo | Comando | Esito |
+|---|---|---|
+| installazione | `npm ci` | PASS |
+| generazione | `npm run site:generate` | PASS — 37 sezioni × 7 lingue, 259 URL |
+| idempotenza | seconda `npm run site:generate` | PASS — `git status` vuoto dopo entrambe |
+| typecheck | `npm run typecheck` | PASS |
+| test | `npm test` | PASS — 115 file, 1850 controlli |
+| build | `npm run build` | PASS |
+| localizzazione | `npm run audit:localization` | PASS — 259 pagine, 37 per lingua, 14 fascicoli per lingua, `errors: []` |
+| SEO | `npm run audit:seo` | PASS — 259 rotte, 0 difetti di indicizzabilità |
+| distribuzione | `npm run verify:dist` | PASS — dist completo, 261/261 HTML senza mojibake |
+| smoke (4 gruppi) | `npm run smoke:all` | PASS — 14 script |
+| fascicoli | `npm run smoke:release-cases` | PASS — **98** percorsi fascicolo–lingua |
+| modalità | `npm run smoke:final-modes` | PASS — **28** percorsi modalità–lingua (prima girava su 3 lingue) |
+| percorso guidato | `npm run smoke:guided-inquiry` | PASS — 102 cicli completi |
+| accessibilità | `npm run smoke:release-a11y` | PASS — 7 lingue |
+| sito | `npm run smoke:site-languages` | PASS — 1036 controlli rotta/viewport |
+| rotte | `npm run smoke:final-routes` | **FAIL**, poi PASS dopo la correzione (vedi sotto) |
+
+`smoke:final-routes`, esteso alle sette lingue, ha trovato un difetto vero: confrontava la lingua dichiarata dal documento con il nome della **cartella**, e su `/pt/` falliva perché la cartella è `pt` mentre il documento dichiara `pt-PT`. Il confronto passa ora per `languageCode(lang)`, l'unica fonte di quella differenza.
+
+### Riverifica sulla build definitiva (log: `prove/log/verifica-build-definitiva.log`)
+
+Le ultime modifiche ai contenuti (riscrittura delle motivazioni, reperti di AX-088 e AX-163) sono successive alla build della batteria, quindi la build e gli smoke che toccano il gioco sono stati rifatti:
+
+| Passo | Esito |
+|---|---|
+| `npm run build` | PASS |
+| `npm run verify:dist` | PASS |
+| `smoke:all` gruppo `core` | PASS |
+| `smoke:all` gruppo `visual` | PASS — 12 giri, 7 lingue |
+| `smoke:final-routes` | PASS — **259** rotte esatte, lingue, canonical e 10 risorse social |
+
+### Le guardie sono state viste fallire (log: `prove/log/guardie-mutate.log`)
+
+Una patch presente nel codice non è una verifica. Ogni correzione è stata annullata e il test corrispondente ha dovuto diventare rosso:
+
+| Difetto annullato | Test | Esito atteso |
+|---|---|---|
+| G01 · la conferma di citazione torna a nominare la funzione | `evidenceJudgementTiming` | rosso ✓ |
+| G03a · un'alternativa accorciata rende l'attesa la più lunga | `motivationShortcuts` | rosso ✓ |
+| G03b · `motivationOrder` torna a `[0,1,2]` | `motivationShortcuts` | rosso ✓ |
+| G03c · l'alternativa perde la citazione di contrasto | `motivationShortcuts` | rosso ✓ |
+| G04 · l'esito parziale torna al finale buono | `partialConsequence` | rosso ✓ |
+| G05 · i due soggetti tornano distinti | `responsibleSubjectLabels` | rosso ✓ |
+| G06 · il fallimento torna appeso al testo di stato | `journalConsentPaths` | rosso ✓ |
+| G07 · uno script torna a premere l'indice nei dati | `motivationShortcuts` | rosso ✓ |
+| G09 · la mappa torna all'etichetta generica | `outcomeNames` | rosso ✓ |
+| S04 · il generatore perde la riga del registro | `releaseMetadata` | rosso ✓ |
+| L01 · il nome dell'organizzazione torna tradotto | `properNamesParity` | rosso ✓ |
+| L02 · «contacto» torna «contato» | `properNamesParity` | rosso ✓ |
+| AX-088 · il titolo torna a recitare la regola | `evidenceJudgementTiming` | rosso ✓ |
+
+G10 (sovrapposizione nel rapporto olandese) non ha un test unitario: è stato trovato e si riverifica con `smoke:all` gruppo `visual`.
+
+### Copertura dichiarata
+
+`COPERTURA.csv`: **385 righe, 385 PASS, 0 «non eseguito»** — 98 fascicolo–lingua, 28 modalità–lingua, 259 pagine pubbliche, ciascuna con il riferimento alla riga di log che la prova.
+
+| Lingua | Casi su 14 | Modalità su 4 | Pagine su 37 | Primo accesso | Mobile e tastiera | Dati e consenso |
+|---|---|---|---|---|---|---|
+| IT | 14 | 4 | 37 | PASS | PASS | PASS |
+| EN | 14 | 4 | 37 | PASS | PASS | PASS |
+| FR | 14 | 4 | 37 | PASS | PASS | PASS |
+| DE | 14 | 4 | 37 | PASS | tastiera PASS · mobile non coperto | PASS |
+| ES | 14 | 4 | 37 | PASS | tastiera PASS · mobile non coperto | PASS |
+| PT | 14 | 4 | 37 | PASS | tastiera PASS · mobile non coperto | PASS |
+| NL | 14 | 4 | 37 | PASS | tastiera PASS · mobile non coperto | PASS |
+
+«Primo accesso» = `first-run-languages-smoke` e `release-a11y` (7 lingue). «Tastiera» = `release-a11y` (7 lingue) e `keyboard-smoke` (percorso completo, italiano). «Mobile» = `mobile-ux-smoke`, ancora su tre lingue (R5). «Dati e consenso» = `privacy-smoke`, `analytics-smoke` e `tests/journalConsentPaths.test.ts`, che non dipende dalla lingua.
 
 ## 4. Rischi residui
 

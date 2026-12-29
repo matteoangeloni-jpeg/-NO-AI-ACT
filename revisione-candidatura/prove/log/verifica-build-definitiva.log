@@ -1,0 +1,449 @@
+===== build =====
+
+> no-ai-act@5.4.0 build
+> tsc --noEmit && vite build && node scripts/copy-notices.mjs
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 2325 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/favicon-CkGNR7hW.svg                                         0.62 kB │ gzip:   0.36 kB
+dist/play/index.html                                                     4.01 kB │ gzip:   1.48 kB
+dist/assets/sfx_ui_click-DY2sRmC0.mp3                                   12.71 kB
+dist/assets/sfx_ui_hover-BgNaEqmF.mp3                                   12.71 kB
+dist/en/digital-citizenship-ai-regulation/index.html                    16.31 kB │ gzip:   4.66 kB
+dist/en/serious-games-for-ai-regulation/index.html                      16.54 kB │ gzip:   4.78 kB
+dist/en/lesson-plan-transparency-and-users/index.html                   16.62 kB │ gzip:   4.75 kB
+dist/cittadinanza-digitale-regolazione-ia/index.html                    16.80 kB │ gzip:   4.85 kB
+dist/serious-game-regolazione-ai/index.html                             16.85 kB │ gzip:   4.95 kB
+dist/de/digitale-buergerschaft-ki-regulierung/index.html                16.86 kB │ gzip:   5.04 kB
+dist/nl/digitaal-burgerschap-ai-regulering/index.html                   16.92 kB │ gzip:   4.88 kB
+dist/en/lesson-plan-risk-based-approach/index.html                      16.95 kB │ gzip:   4.86 kB
+dist/pt/cidadania-digital-regulacao-ia/index.html                       16.95 kB │ gzip:   4.99 kB
+dist/fr/citoyennete-numerique-reglementation-ia/index.html              16.96 kB │ gzip:   4.88 kB
+dist/lezione-trasparenza-utenti/index.html                              17.04 kB │ gzip:   5.00 kB
+dist/nl/lesplan-transparantie/index.html                                17.05 kB │ gzip:   4.98 kB
+dist/nl/serious-games-ai-regulering/index.html                          17.08 kB │ gzip:   5.00 kB
+dist/de/unterrichtsplan-transparenz/index.html                          17.08 kB │ gzip:   5.20 kB
+dist/es/ciudadania-digital-regulacion-ia/index.html                     17.09 kB │ gzip:   4.98 kB
+dist/en/privacy-conscious-learning/index.html                           17.11 kB │ gzip:   4.94 kB
+dist/de/serious-games-ki-regulierung/index.html                         17.16 kB │ gzip:   5.25 kB
+dist/fr/seance-transparence-utilisateurs/index.html                     17.21 kB │ gzip:   4.93 kB
+dist/fr/serious-games-reglementation-ia/index.html                      17.28 kB │ gzip:   5.01 kB
+dist/pt/jogos-serios-regulacao-ia/index.html                            17.29 kB │ gzip:   5.11 kB
+dist/es/plan-clase-transparencia/index.html                             17.30 kB │ gzip:   5.05 kB
+dist/en/lesson-plan-introduction-to-the-ai-act/index.html               17.33 kB │ gzip:   4.96 kB
+dist/es/juegos-serios-regulacion-ia/index.html                          17.34 kB │ gzip:   5.10 kB
+dist/lezione-introduzione-ai-act/index.html                             17.36 kB │ gzip:   5.13 kB
+dist/lezione-approccio-rischio/index.html                               17.37 kB │ gzip:   5.09 kB
+dist/pt/plano-aula-transparencia/index.html                             17.38 kB │ gzip:   5.10 kB
+dist/fr/seance-approche-par-les-risques/index.html                      17.39 kB │ gzip:   5.02 kB
+dist/nl/lesplan-risicobenadering/index.html                             17.41 kB │ gzip:   5.08 kB
+dist/de/unterrichtsplan-risiko/index.html                               17.43 kB │ gzip:   5.30 kB
+dist/apprendimento-privacy-consapevole/index.html                       17.58 kB │ gzip:   4.96 kB
+dist/pt/plano-aula-risco/index.html                                     17.63 kB │ gzip:   5.21 kB
+dist/fr/seance-introduction-ai-act/index.html                           17.64 kB │ gzip:   5.07 kB
+dist/nl/lesplan-inleiding-ai/index.html                                 17.65 kB │ gzip:   5.18 kB
+dist/es/plan-clase-riesgo/index.html                                    17.68 kB │ gzip:   5.20 kB
+dist/nl/privacybewust-leren/index.html                                  17.78 kB │ gzip:   5.24 kB
+dist/de/unterrichtsplan-ki-einstieg/index.html                          17.81 kB │ gzip:   5.47 kB
+dist/de/datenschutzbewusstes-lernen/index.html                          17.93 kB │ gzip:   5.52 kB
+dist/es/plan-clase-introduccion-ia/index.html                           17.95 kB │ gzip:   5.26 kB
+dist/pt/plano-aula-introducao-ia/index.html                             17.98 kB │ gzip:   5.33 kB
+dist/en/how-to-cite/index.html                                          18.08 kB │ gzip:   5.17 kB
+dist/pt/aprendizagem-respeitadora-privacidade/index.html                18.14 kB │ gzip:   5.33 kB
+dist/es/aprendizaje-respetuoso-privacidad/index.html                    18.15 kB │ gzip:   5.28 kB
+dist/fr/faq/index.html                                                  18.17 kB │ gzip:   5.25 kB
+dist/come-citare/index.html                                             18.24 kB │ gzip:   5.30 kB
+dist/fr/apprentissage-respectueux-vie-privee/index.html                 18.36 kB │ gzip:   5.15 kB
+dist/fr/comment-citer/index.html                                        18.54 kB │ gzip:   5.38 kB
+dist/de/richtig-zitieren/index.html                                     18.60 kB │ gzip:   5.62 kB
+dist/nl/citeren/index.html                                              18.60 kB │ gzip:   5.43 kB
+dist/en/matteo-angeloni/index.html                                      18.68 kB │ gzip:   5.28 kB
+dist/en/general-purpose-ai/index.html                                   18.69 kB │ gzip:   5.61 kB
+dist/pt/como-citar/index.html                                           18.74 kB │ gzip:   5.55 kB
+dist/fr/hypertrucages-transparence/index.html                           18.75 kB │ gzip:   5.36 kB
+dist/en/deepfakes-and-transparency/index.html                           18.75 kB │ gzip:   5.29 kB
+dist/es/como-citar/index.html                                           18.76 kB │ gzip:   5.49 kB
+dist/fr/matteo-angeloni/index.html                                      18.84 kB │ gzip:   5.46 kB
+dist/matteo-angeloni/index.html                                         18.85 kB │ gzip:   5.37 kB
+dist/en/ai-in-recruitment-and-employment/index.html                     19.08 kB │ gzip:   5.43 kB
+dist/ai-generativa-e-gpai/index.html                                    19.09 kB │ gzip:   5.84 kB
+dist/de/matteo-angeloni/index.html                                      19.09 kB │ gzip:   5.74 kB
+dist/fr/ia-recrutement-emploi/index.html                                19.14 kB │ gzip:   5.46 kB
+dist/deepfake-e-trasparenza/index.html                                  19.15 kB │ gzip:   5.54 kB
+dist/nl/matteo-angeloni/index.html                                      19.15 kB │ gzip:   5.50 kB
+dist/pt/matteo-angeloni/index.html                                      19.23 kB │ gzip:   5.61 kB
+dist/en/ai-act-classroom-lab/index.html                                 19.25 kB │ gzip:   5.34 kB
+dist/ai-nel-lavoro-e-selezione/index.html                               19.29 kB │ gzip:   5.56 kB
+dist/es/matteo-angeloni/index.html                                      19.30 kB │ gzip:   5.59 kB
+dist/fr/atelier-ai-act-en-classe/index.html                             19.34 kB │ gzip:   5.32 kB
+dist/laboratorio-ai-act-in-classe/index.html                            19.37 kB │ gzip:   5.46 kB
+dist/de/deepfakes-transparenz/index.html                                19.50 kB │ gzip:   5.84 kB
+dist/nl/deepfakes-en-transparantie/index.html                           19.71 kB │ gzip:   5.62 kB
+dist/nl/ai-lesworkshop/index.html                                       19.72 kB │ gzip:   5.65 kB
+dist/nl/ai-modellen-algemene-doeleinden/index.html                      19.78 kB │ gzip:   5.94 kB
+dist/de/ki-modelle-allgemeiner-verwendungszweck/index.html              19.78 kB │ gzip:   6.24 kB
+dist/en/how-it-works/index.html                                         19.78 kB │ gzip:   5.58 kB
+dist/pt/deepfakes-transparencia/index.html                              19.81 kB │ gzip:   5.75 kB
+dist/es/modelos-ia-uso-general/index.html                               19.82 kB │ gzip:   6.03 kB
+dist/pt/modelos-ia-finalidade-geral/index.html                          19.83 kB │ gzip:   6.10 kB
+dist/es/deepfakes-transparencia/index.html                              19.84 kB │ gzip:   5.71 kB
+dist/nl/ai-werving-en-werk/index.html                                   19.85 kB │ gzip:   5.73 kB
+dist/de/ki-personalauswahl/index.html                                   19.97 kB │ gzip:   6.06 kB
+dist/de/ai-act-unterrichtseinheit/index.html                            20.08 kB │ gzip:   5.91 kB
+dist/come-funziona/index.html                                           20.09 kB │ gzip:   5.84 kB
+dist/es/taller-ai-act-aula/index.html                                   20.09 kB │ gzip:   5.69 kB
+dist/es/ia-seleccion-personal/index.html                                20.18 kB │ gzip:   5.86 kB
+dist/pt/ia-recrutamento/index.html                                      20.24 kB │ gzip:   5.87 kB
+dist/pt/atividade-ai-act-sala-aula/index.html                           20.30 kB │ gzip:   5.75 kB
+dist/en/privacy-by-design/index.html                                    20.32 kB │ gzip:   5.41 kB
+dist/en/ai-literacy/index.html                                          20.39 kB │ gzip:   5.93 kB
+dist/nl/zo-werkt-het/index.html                                         20.69 kB │ gzip:   6.02 kB
+dist/pt/como-funciona/index.html                                        20.78 kB │ gzip:   6.06 kB
+dist/es/como-funciona/index.html                                        20.83 kB │ gzip:   5.97 kB
+dist/fr/ia-a-usage-general/index.html                                   20.87 kB │ gzip:   6.34 kB
+dist/de/so-funktioniert-es/index.html                                   20.90 kB │ gzip:   6.25 kB
+dist/en/ai-act-serious-game/index.html                                  21.16 kB │ gzip:   6.27 kB
+dist/en/faq/index.html                                                  21.23 kB │ gzip:   5.23 kB
+dist/alfabetizzazione-ai/index.html                                     21.37 kB │ gzip:   6.59 kB
+dist/privacy-by-design/index.html                                       21.46 kB │ gzip:   5.68 kB
+dist/de/datenschutz/index.html                                          21.48 kB │ gzip:   5.96 kB
+dist/pt/literacia-ia/index.html                                         21.48 kB │ gzip:   6.40 kB
+dist/ai-act-serious-game/index.html                                     21.48 kB │ gzip:   6.45 kB
+dist/nl/ai-geletterdheid/index.html                                     21.49 kB │ gzip:   6.25 kB
+dist/nl/privacy-door-ontwerp/index.html                                 21.52 kB │ gzip:   5.70 kB
+dist/de/ki-kompetenz/index.html                                         21.56 kB │ gzip:   6.58 kB
+dist/pt/privacidade/index.html                                          21.56 kB │ gzip:   5.85 kB
+dist/fr/comment-ca-marche/index.html                                    21.63 kB │ gzip:   6.24 kB
+dist/fr/calendrier-application-ai-act/index.html                        21.69 kB │ gzip:   6.10 kB
+dist/es/privacidad/index.html                                           21.73 kB │ gzip:   5.83 kB
+dist/es/alfabetizacion-ia/index.html                                    21.81 kB │ gzip:   6.33 kB
+dist/faq/index.html                                                     21.93 kB │ gzip:   5.39 kB
+dist/fr/serious-game-ai-act/index.html                                  21.99 kB │ gzip:   6.45 kB
+dist/en/ai-act-application-timeline/index.html                          22.14 kB │ gzip:   6.24 kB
+dist/nl/veelgestelde-vragen/index.html                                  22.20 kB │ gzip:   5.49 kB
+dist/pt/jogo-serio-regulamento-ia/index.html                            22.25 kB │ gzip:   6.79 kB
+dist/en/transparency-obligations/index.html                             22.27 kB │ gzip:   6.39 kB
+dist/es/juego-serio-reglamento-ia/index.html                            22.28 kB │ gzip:   6.74 kB
+dist/fr/maitrise-de-l-ia/index.html                                     22.29 kB │ gzip:   6.63 kB
+dist/nl/serious-game-ai-verordening/index.html                          22.32 kB │ gzip:   6.66 kB
+dist/de/serious-game-ki-verordnung/index.html                           22.34 kB │ gzip:   6.99 kB
+dist/en/fria-ai-act-fundamental-rights-impact-assessment/index.html     22.43 kB │ gzip:   6.52 kB
+dist/fr/protection-des-donnees-des-la-conception/index.html             22.48 kB │ gzip:   6.10 kB
+dist/tempi-applicazione-ai-act/index.html                               22.48 kB │ gzip:   6.43 kB
+dist/pt/perguntas-frequentes/index.html                                 22.51 kB │ gzip:   5.64 kB
+dist/de/faq/index.html                                                  22.55 kB │ gzip:   5.80 kB
+dist/es/preguntas-frecuentes/index.html                                 22.57 kB │ gzip:   5.60 kB
+dist/obblighi-trasparenza-ai-act/index.html                             22.64 kB │ gzip:   6.59 kB
+dist/en/ai-act-risk-categories/index.html                               22.77 kB │ gzip:   6.57 kB
+dist/en/ai-act-public-administration/index.html                         22.85 kB │ gzip:   6.61 kB
+dist/fr/analyse-impact-droits-fondamentaux-ai-act/index.html            22.97 kB │ gzip:   6.68 kB
+dist/categorie-rischio-ai-act/index.html                                23.03 kB │ gzip:   6.76 kB
+dist/en/eu-ai-act-guide/index.html                                      23.11 kB │ gzip:   6.36 kB
+dist/de/ki-verordnung-zeitplan/index.html                               23.12 kB │ gzip:   6.91 kB
+dist/nl/transparantieverplichtingen/index.html                          23.19 kB │ gzip:   6.72 kB
+dist/en/provider-deployer-ai-act/index.html                             23.24 kB │ gzip:   6.83 kB
+dist/nl/tijdlijn-ai-verordening/index.html                              23.30 kB │ gzip:   6.64 kB
+dist/en/prohibited-ai-practices/index.html                              23.38 kB │ gzip:   6.97 kB
+dist/ai-act-pubblica-amministrazione/index.html                         23.42 kB │ gzip:   6.87 kB
+dist/es/calendario-reglamento-ia/index.html                             23.42 kB │ gzip:   6.68 kB
+dist/en/high-risk-ai-systems/index.html                                 23.43 kB │ gzip:   6.78 kB
+dist/guida-ai-act/index.html                                            23.46 kB │ gzip:   6.55 kB
+dist/de/ki-transparenzpflichten/index.html                              23.48 kB │ gzip:   7.11 kB
+dist/pt/calendario-regulamento-ia/index.html                            23.49 kB │ gzip:   6.78 kB
+dist/en/classroom-activities/index.html                                 23.53 kB │ gzip:   6.71 kB
+dist/pt/obrigacoes-transparencia-ia/index.html                          23.59 kB │ gzip:   6.91 kB
+dist/sistemi-ai-ad-alto-rischio/index.html                              23.61 kB │ gzip:   6.98 kB
+dist/de/grundrechte-folgenabschaetzung-ki/index.html                    23.63 kB │ gzip:   7.24 kB
+dist/provider-deployer-ai-act/index.html                                23.64 kB │ gzip:   7.02 kB
+dist/es/obligaciones-transparencia-ia/index.html                        23.66 kB │ gzip:   6.88 kB
+dist/de/ki-risikokategorien/index.html                                  23.72 kB │ gzip:   7.21 kB
+dist/nl/grondrechteneffectbeoordeling-ai/index.html                     23.74 kB │ gzip:   6.96 kB
+dist/nl/risicocategorieen-ai/index.html                                 23.74 kB │ gzip:   6.88 kB
+dist/es/evaluacion-impacto-derechos-fundamentales-ia/index.html         23.75 kB │ gzip:   6.94 kB
+dist/pt/avaliacao-impacto-direitos-fundamentais-ia/index.html           23.80 kB │ gzip:   7.02 kB
+dist/nl/ai-overheid/index.html                                          23.87 kB │ gzip:   7.03 kB
+dist/fria-ai-act-valutazione-diritti-fondamentali/index.html            23.88 kB │ gzip:   6.97 kB
+dist/fr/activites-pedagogiques/index.html                               23.91 kB │ gzip:   6.73 kB
+dist/pt/categorias-risco-ia/index.html                                  23.94 kB │ gzip:   7.06 kB
+dist/fr/ai-act-administration-publique/index.html                       23.94 kB │ gzip:   6.94 kB
+dist/es/categorias-riesgo-ia/index.html                                 23.99 kB │ gzip:   7.02 kB
+dist/fr/fournisseur-deployeur-ai-act/index.html                         24.01 kB │ gzip:   6.98 kB
+dist/attivita-didattiche/index.html                                     24.06 kB │ gzip:   6.91 kB
+dist/de/ki-verordnung-leitfaden/index.html                              24.22 kB │ gzip:   7.00 kB
+dist/fr/obligations-de-transparence/index.html                          24.24 kB │ gzip:   7.16 kB
+dist/nl/gids-ai-verordening/index.html                                  24.26 kB │ gzip:   6.71 kB
+dist/pt/ia-administracao-publica/index.html                             24.29 kB │ gzip:   7.21 kB
+dist/nl/verboden-ai-praktijken/index.html                               24.29 kB │ gzip:   7.31 kB
+dist/es/ia-administracion-publica/index.html                            24.31 kB │ gzip:   7.09 kB
+dist/de/ki-oeffentliche-verwaltung/index.html                           24.35 kB │ gzip:   7.43 kB
+dist/es/guia-reglamento-ia/index.html                                   24.44 kB │ gzip:   6.82 kB
+dist/de/verbotene-ki-praktiken/index.html                               24.50 kB │ gzip:   7.75 kB
+dist/nl/lesactiviteiten/index.html                                      24.50 kB │ gzip:   7.13 kB
+dist/pt/praticas-ia-proibidas/index.html                                24.54 kB │ gzip:   7.47 kB
+dist/nl/ai-systemen-hoog-risico/index.html                              24.56 kB │ gzip:   7.15 kB
+dist/de/unterrichtsaktivitaeten/index.html                              24.60 kB │ gzip:   7.44 kB
+dist/pt/guia-regulamento-ia/index.html                                  24.60 kB │ gzip:   6.84 kB
+dist/es/practicas-ia-prohibidas/index.html                              24.64 kB │ gzip:   7.46 kB
+dist/pratiche-vietate-ai-act/index.html                                 24.68 kB │ gzip:   7.50 kB
+dist/pt/sistemas-ia-risco-elevado/index.html                            24.71 kB │ gzip:   7.30 kB
+dist/de/hochrisiko-ki-systeme/index.html                                24.72 kB │ gzip:   7.55 kB
+dist/es/sistemas-ia-alto-riesgo/index.html                              24.72 kB │ gzip:   7.22 kB
+dist/nl/aanbieder-gebruiksverantwoordelijke/index.html                  24.79 kB │ gzip:   7.19 kB
+dist/en/research-and-methodology/index.html                             24.80 kB │ gzip:   7.19 kB
+dist/de/anbieter-betreiber-ki-verordnung/index.html                     24.82 kB │ gzip:   7.70 kB
+dist/fr/categories-de-risque-ai-act/index.html                          24.84 kB │ gzip:   7.32 kB
+dist/pt/prestador-responsavel-implantacao/index.html                    24.84 kB │ gzip:   7.35 kB
+dist/pt/atividades-pedagogicas/index.html                               24.86 kB │ gzip:   7.20 kB
+dist/es/proveedor-responsable-despliegue-ia/index.html                  24.96 kB │ gzip:   7.29 kB
+dist/es/actividades-didacticas/index.html                               25.03 kB │ gzip:   7.19 kB
+dist/en/ai-act-and-gdpr/index.html                                      25.31 kB │ gzip:   7.19 kB
+dist/fr/guide-ai-act/index.html                                         25.35 kB │ gzip:   7.13 kB
+dist/fr/systemes-ia-a-haut-risque/index.html                            25.36 kB │ gzip:   7.58 kB
+dist/assets/sfx_can_proceed-BRmORUm3.mp3                                25.38 kB
+dist/assets/sfx_cite_evidence-CvOl1tph.mp3                              25.38 kB
+dist/assets/sfx_error_contestable-Blh_gAZV.mp3                          25.38 kB
+dist/assets/sfx_register_decision-Bsosn0BT.mp3                          25.38 kB
+dist/assets/sfx_stamp_conforme-CzdwhpWF.mp3                             25.38 kB
+dist/ricerca-e-metodologia/index.html                                   25.47 kB │ gzip:   7.64 kB
+dist/fr/pratiques-interdites-ai-act/index.html                          25.58 kB │ gzip:   7.77 kB
+dist/fr/recherche-methodologie/index.html                               25.65 kB │ gzip:   7.60 kB
+dist/fr/ai-act-entreprises/index.html                                   25.71 kB │ gzip:   7.29 kB
+dist/en/ai-act-penalties/index.html                                     25.82 kB │ gzip:   7.72 kB
+dist/ai-act-e-gdpr/index.html                                           25.83 kB │ gzip:   7.53 kB
+dist/de/forschung-methodik/index.html                                   25.88 kB │ gzip:   7.95 kB
+dist/en/education/index.html                                            25.96 kB │ gzip:   6.62 kB
+dist/educazione/index.html                                              25.96 kB │ gzip:   6.83 kB
+dist/pt/investigacao-metodologia/index.html                             26.11 kB │ gzip:   7.79 kB
+dist/es/investigacion-metodologia/index.html                            26.12 kB │ gzip:   7.64 kB
+dist/nl/onderzoek-en-methodologie/index.html                            26.12 kB │ gzip:   7.59 kB
+dist/en/ai-act-for-business/index.html                                  26.19 kB │ gzip:   7.61 kB
+dist/sanzioni-ai-act/index.html                                         26.41 kB │ gzip:   8.06 kB
+dist/ai-act-per-le-aziende/index.html                                   26.43 kB │ gzip:   7.78 kB
+dist/pt/regulamento-ia-rgpd/index.html                                  26.54 kB │ gzip:   7.81 kB
+dist/en/glossary/index.html                                             26.63 kB │ gzip:   6.27 kB
+dist/es/reglamento-ia-rgpd/index.html                                   26.65 kB │ gzip:   7.76 kB
+dist/en/ai-act-for-teachers/index.html                                  26.71 kB │ gzip:   7.63 kB
+dist/de/ki-verordnung-dsgvo/index.html                                  26.83 kB │ gzip:   7.93 kB
+dist/fr/pour-les-formateurs/index.html                                  26.84 kB │ gzip:   7.77 kB
+dist/ai-act-per-docenti/index.html                                      27.01 kB │ gzip:   7.95 kB
+dist/nl/onderwijs/index.html                                            27.10 kB │ gzip:   7.02 kB
+dist/nl/ai-verordening-avg/index.html                                   27.15 kB │ gzip:   7.69 kB
+dist/nl/sancties-ai-verordening/index.html                              27.29 kB │ gzip:   8.18 kB
+dist/de/bildung/index.html                                              27.30 kB │ gzip:   7.30 kB
+dist/pt/educacao/index.html                                             27.39 kB │ gzip:   7.14 kB
+dist/glossario/index.html                                               27.41 kB │ gzip:   6.48 kB
+dist/fr/ai-act-et-rgpd/index.html                                       27.41 kB │ gzip:   7.88 kB
+dist/en/for-educators/index.html                                        27.45 kB │ gzip:   7.49 kB
+dist/es/sanciones-reglamento-ia/index.html                              27.46 kB │ gzip:   8.28 kB
+dist/es/educacion/index.html                                            27.48 kB │ gzip:   7.06 kB
+dist/pt/sancoes-regulamento-ia/index.html                               27.49 kB │ gzip:   8.39 kB
+dist/pt/regulamento-ia-empresas/index.html                              27.60 kB │ gzip:   8.17 kB
+dist/de/ki-verordnung-sanktionen/index.html                             27.67 kB │ gzip:   8.64 kB
+dist/es/reglamento-ia-empresas/index.html                               27.67 kB │ gzip:   8.10 kB
+dist/fr/sanctions-ai-act/index.html                                     27.78 kB │ gzip:   8.21 kB
+dist/nl/ai-verordening-bedrijven/index.html                             27.88 kB │ gzip:   8.09 kB
+dist/de/ki-verordnung-unternehmen/index.html                            27.92 kB │ gzip:   8.39 kB
+dist/per-docenti/index.html                                             27.95 kB │ gzip:   7.87 kB
+dist/nl/ai-verordening-voor-docenten/index.html                         28.24 kB │ gzip:   8.16 kB
+dist/nl/begrippenlijst/index.html                                       28.26 kB │ gzip:   6.57 kB
+dist/fr/education/index.html                                            28.27 kB │ gzip:   7.41 kB
+dist/es/reglamento-ia-para-docentes/index.html                          28.28 kB │ gzip:   8.20 kB
+dist/pt/regulamento-ia-para-docentes/index.html                         28.36 kB │ gzip:   8.20 kB
+dist/pt/glossario-ia/index.html                                         28.44 kB │ gzip:   6.69 kB
+dist/de/ki-verordnung-fuer-lehrkraefte/index.html                       28.49 kB │ gzip:   8.56 kB
+dist/de/ki-verordnung-glossar/index.html                                28.69 kB │ gzip:   6.97 kB
+dist/es/glosario-ia/index.html                                          28.75 kB │ gzip:   6.66 kB
+dist/pt/para-formadores/index.html                                      29.15 kB │ gzip:   8.15 kB
+dist/es/para-formadores/index.html                                      29.21 kB │ gzip:   8.09 kB
+dist/nl/voor-opleiders/index.html                                       29.26 kB │ gzip:   8.01 kB
+dist/de/fuer-lehrende/index.html                                        29.36 kB │ gzip:   8.50 kB
+dist/fr/glossaire/index.html                                            29.57 kB │ gzip:   6.94 kB
+dist/fr/ai-act-pour-enseignants/index.html                              29.62 kB │ gzip:   8.69 kB
+dist/en/press-kit/index.html                                            31.87 kB │ gzip:   8.74 kB
+dist/press-kit/index.html                                               32.70 kB │ gzip:   9.01 kB
+dist/fr/dossier-de-presse/index.html                                    33.32 kB │ gzip:   9.12 kB
+dist/de/pressemappe/index.html                                          33.42 kB │ gzip:   9.73 kB
+dist/nl/persmap/index.html                                              33.46 kB │ gzip:   9.34 kB
+dist/pt/kit-de-imprensa/index.html                                      33.56 kB │ gzip:   9.51 kB
+dist/es/kit-de-prensa/index.html                                        33.70 kB │ gzip:   9.50 kB
+dist/assets/sfx_glitch_opacity-DsVm276P.mp3                             36.90 kB
+dist/assets/sfx_open_legal_archive-C1iUL9z3.mp3                         36.90 kB
+dist/en/index.html                                                      44.43 kB │ gzip:  10.65 kB
+dist/index.html                                                         45.17 kB │ gzip:  10.97 kB
+dist/pt/index.html                                                      46.53 kB │ gzip:  11.55 kB
+dist/nl/index.html                                                      46.71 kB │ gzip:  11.67 kB
+dist/es/index.html                                                      46.73 kB │ gzip:  11.47 kB
+dist/de/index.html                                                      46.84 kB │ gzip:  11.84 kB
+dist/fr/index.html                                                      47.71 kB │ gzip:  12.02 kB
+dist/assets/sfx_open_case-CGhM0zbt.mp3                                  49.58 kB
+dist/assets/music_archive_loop-CvcZYz5r.mp3                          1,457.35 kB
+dist/assets/music_civic_interface-V1xlbgYz.mp3                       1,457.35 kB
+dist/assets/music_classroom_discussion-DmMxv6g3.mp3                  1,457.35 kB
+dist/assets/music_debrief_report-DguBhQBD.mp3                        1,457.35 kB
+dist/assets/music_decision_audit-BVaVWX5-.mp3                        1,457.35 kB
+dist/assets/music_high_tension_incident-BK0nXZLa.mp3                 1,457.35 kB
+dist/assets/music_menu_directive-Du4_pct3.mp3                        1,457.35 kB
+dist/assets/play-CNxGRx4i.css                                           12.99 kB │ gzip:   3.40 kB
+dist/assets/nav-FMgfxJub.css                                            26.64 kB │ gzip:   6.32 kB
+dist/assets/modulepreload-polyfill-P2Xu9kJm.js                           0.67 kB │ gzip:   0.38 kB
+dist/assets/nav-DET68Wk8.js                                              1.27 kB │ gzip:   0.57 kB
+dist/assets/press-carousel-jS_J8DWL.js                                   2.15 kB │ gzip:   1.05 kB
+dist/assets/lucide-s17cczpi.js                                           2.41 kB │ gzip:   1.27 kB
+dist/assets/play-Du-Hp-lh.js                                         2,434.14 kB │ gzip: 703.49 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 1600 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.95s
+copy-notices: THIRD_PARTY_LICENSES.md -> dist/THIRD_PARTY_LICENSES.md
+copy-notices: LICENSE -> dist/LICENSE
+copy-notices: CREDITS.md -> dist/CREDITS.md
+copy-notices: LICENSES/GPL-3.0.txt -> dist/LICENSES/GPL-3.0.txt
+copy-notices: favicon.svg -> dist/favicon.svg
+ESITO build = 0
+===== verify-dist =====
+
+> no-ai-act@5.4.0 verify:dist
+> node scripts/ci/verify-dist.mjs
+
+--- verify-dist ---
+node   : v22.23.5
+sha    : 0a2280e348243ee5e6cef96bd1c7f0ee56f4f813
+files  : 426
+  ✓ dist/favicon.svg
+  ✓ dist/index.html
+  ✓ dist/en/index.html
+  ✓ dist/play/index.html
+  ✓ dist/robots.txt
+  ✓ dist/sitemap.xml
+  ✓ dist/sitemap-it.xml
+  ✓ dist/sitemap-en.xml
+  ✓ dist/sitemap-fr.xml
+  sitemap children: 37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL = 259
+  pagine dell'inventario nel dist: 259/259
+  obsolete-claim scan: clean
+  standards-mode HTML with metadata in head: 261/261
+  mojibake-free HTML: 261/261
+  external-form-free files: 281/281
+
+PASS — dist is complete and deploy-ready.
+ESITO verify-dist = 0
+===== smoke-core =====
+
+> no-ai-act@5.4.0 smoke:all
+> node scripts/smoke/run-all.mjs
+
+smoke:all: group core (9/15 catalog entries)
+
+smoke:all → gameplay-smoke.mjs
+  transizione INIZIA → briefing: 1702 ms (limite 3500 ms, canvas 2880x1620)
+gameplay smoke — PASS
+  external hosts: []
+  console errors: 0
+  ✓ boot, one case to debrief, internal read-more, no gameplay network; touch flow is covered by smoke:mobile-ux
+
+smoke:all → keyboard-smoke.mjs
+keyboard smoke — PASS
+  external hosts: []
+  console errors: 0
+  ✓ full case keyboard-only: map → case → evidence → decision (+confidence) → report → consequence, reading layer synced, outcome announced
+
+smoke:all → draft-smoke.mjs
+draft smoke — PASS
+  console errors: 0
+  ✓ reperti e scelte sopravvivono a un ricaricamento, la ripresa cade sul passo giusto,
+    sopravvive al cambio lingua, e la firma la cancella senza farla tornare
+
+smoke:all → privacy-smoke.mjs
+privacy smoke — PASS
+  richieste esterne totali: 0 []
+  richieste all'uscita    : 0 (nessuna)
+  con corpo               : 0
+  ✓ un caso giocato e firmato non produce alcuna richiesta con dati di gioco,
+    né durante la partita né all'uscita dalla pagina
+
+smoke:all → audio-smoke.mjs
+audio smoke — PASS
+  temi renderizzati: 15/15
+    city               rms 0.1681  picco 0.532  impronta 0.1586/0.1740/0.1920/0.1441|7
+    case_scoring       rms 0.1648  picco 0.492  impronta 0.1397/0.1594/0.2144/0.1333|6
+    case_lavoro        rms 0.0562  picco 0.107  impronta 0.0561/0.0562/0.0562/0.0561|8
+    case_media         rms 0.0532  picco 0.178  impronta 0.0561/0.0542/0.0486/0.0536|42
+    case_scuola        rms 0.0560  picco 0.128  impronta 0.0558/0.0559/0.0560/0.0562|31
+    case_ospedale      rms 0.0536  picco 0.089  impronta 0.0536/0.0535/0.0536/0.0536|5
+    case_biometria     rms 0.1795  picco 0.449  impronta 0.1780/0.1513/0.1930/0.1926|6
+    case_credito       rms 0.1651  picco 0.357  impronta 0.1618/0.1629/0.1659/0.1697|3
+    case_chatbot       rms 0.1709  picco 0.279  impronta 0.1708/0.1708/0.1710/0.1708|9
+    case_procurement   rms 0.1747  picco 0.459  impronta 0.1512/0.1225/0.1825/0.2256|6
+    case_edtech        rms 0.0547  picco 0.109  impronta 0.0547/0.0546/0.0547/0.0546|20
+    case_gpai          rms 0.0569  picco 0.198  impronta 0.0394/0.0510/0.0642/0.0683|38
+    case_predpol       rms 0.1661  picco 0.277  impronta 0.1661/0.1661/0.1661/0.1661|4
+    case_frodi         rms 0.1680  picco 0.334  impronta 0.1675/0.1688/0.1675/0.1681|4
+    case_bias          rms 0.1698  picco 0.373  impronta 0.1695/0.1694/0.1704/0.1701|7
+  livelli: 0.0532 … 0.1795 (3.4× di scarto, limite 4×)
+  ✓ ogni tema si costruisce, suona, non satura, si spegne, sta dentro la stessa fascia
+    di volume degli altri e non somiglia a nessuno
+
+smoke:all → action-layer-smoke.mjs
+action layer smoke — PASS
+  pulsanti esposti sul titolo: ["NUOVA PARTITA","DOCENTI E CLASSE","RISORSE","IMPOSTAZIONI"]
+  ✓ ogni pulsante disegnato è un pulsante vero, allineato al suo riquadro
+  ✓ con un pannello aperto il TAB non esce su ciò che sta dietro
+  ✓ un INVIO su un pulsante a fuoco compie una sola azione
+
+smoke:all → inspector-desk-smoke.mjs
+inspector desk smoke — PASS
+  screenshots: /home/user/-NO-AI-ACT/scripts/smoke/out/inspector-desk
+  ✓ confronto disponibile in reperti e decisione, focus modale isolato, zero errori console
+
+smoke:all → analytics-smoke.mjs
+it: actual UI, signatures, tutorial, review and offline counters PASS
+en: actual UI, signatures, tutorial, review and offline counters PASS
+fr: actual UI, signatures, tutorial, review and offline counters PASS
+analytics smoke PASS: IT/EN/FR, offline, DNT, zero telemetry requests
+
+smoke:all → usage-notice-smoke.mjs
+PASS 390px: auto-hide, reclaimed game space, shield, close, Escape and focus
+PASS 1280px: auto-hide, reclaimed game space, shield, close, Escape and focus
+
+smoke:all: group core PASSED
+ESITO smoke-core = 0
+===== smoke-visual =====
+
+> no-ai-act@5.4.0 smoke:all
+> node scripts/smoke/run-all.mjs
+
+smoke:all: group visual (1/15 catalog entries)
+
+smoke:all → visual-language-smoke.mjs
+  it-720 (1280×720 @1x, it, movimento pieno)
+  it-1080 (1920×1080 @1x, it, movimento pieno)
+  it-hidpi (1920×1080 @2x, it, movimento pieno)
+  it-ridotto (1920×1080 @1x, it, movimento ridotto)
+  en-1080 (1920×1080 @1x, en, movimento pieno)
+  en-ridotto (1280×720 @1x, en, movimento ridotto)
+  fr-1080 (1920×1080 @1x, fr, movimento pieno)
+  fr-ridotto (1280×720 @1x, fr, movimento ridotto)
+  de-1080 (1920×1080 @1x, de, movimento pieno)
+  es-1080 (1920×1080 @1x, es, movimento pieno)
+  pt-1080 (1920×1080 @1x, pt, movimento pieno)
+  nl-1080 (1920×1080 @1x, nl, movimento pieno)
+
+visual language smoke — PASS
+  12 giri, immagini in /home/user/-NO-AI-ACT/scripts/smoke/out/visual
+
+smoke:all: group visual PASSED
+ESITO smoke-visual = 0
+===== smoke-final-routes =====
+
+> no-ai-act@5.4.0 smoke:final-routes
+> node scripts/smoke/final-routes-smoke.mjs
+
+Final routes PASS: 259 exact built public routes, languages/canonical and 10 social assets via local HTTP.
+ESITO smoke-final-routes = 0
+FINITO
