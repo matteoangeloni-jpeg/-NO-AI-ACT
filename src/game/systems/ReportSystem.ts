@@ -110,14 +110,11 @@ export function showsSecondaryErrors(difficulty: DifficultyMode): boolean {
  * le due voci non sono due soggetti, sono la stessa posizione giuridica, con
  * obblighi aggiuntivi per gli organismi di diritto pubblico.
  *
- * LIMITE DI QUESTA CITAZIONE. Il 29 dicembre 2026 eur-lex.europa.eu non era
- * raggiungibile da questa sessione (il proxy ha rifiutato la connessione con
- * 403), quindi la formulazione NON è stata riletta sul testo ufficiale: resta
- * da confermare da una persona sulla versione consolidata citata in
- * docs/v5/LEGAL_LEARNING_MATRIX.md. La modifica va però nella direzione
- * prudente — accetta una risposta in più invece di contarne una in meno — e
- * nessuna soluzione è stata cambiata, quindi una conferma mancata non
- * trasforma una risposta giusta in sbagliata.
+ * CITAZIONE VERIFICATA. Il 29 dicembre 2026 la formulazione è stata riletta
+ * sul testo consolidato 02024R1689-20260727 su EUR-Lex e corrisponde parola
+ * per parola, in tutte e sette le lingue pubblicate. (EUR-Lex non è leggibile
+ * con curl da queste sessioni: il WAF risponde 202 con una challenge
+ * JavaScript, quindi va letto dal browser.)
  *
  * COSA CAMBIA. Nessuna soluzione è stata toccata: restano gli stessi soggetti
  * attesi fascicolo per fascicolo. A cambiare è il confronto, che ora riconosce
