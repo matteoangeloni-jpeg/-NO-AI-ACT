@@ -92,14 +92,38 @@ const DRAWN_SRC = `${boundsToPageSrc}
 `;
 
 /** Pulsanti del documento raggiungibili adesso. */
-const exposed = () => page.evaluate(() => [...document.querySelectorAll('#action-layer .action-btn')]
-  .filter((b) => !b.hidden)
-  .map((b) => {
-    const r = b.getBoundingClientRect();
-    return { label: b.textContent ?? '', rect: { x: r.x, y: r.y, w: r.width, h: r.height }, disabled: b.disabled };
-  }));
+const EXPOSED_SRC = `
+  const exposedButtons = () => [...document.querySelectorAll('#action-layer .action-btn')]
+    .filter((b) => !b.hidden)
+    .map((b) => {
+      const r = b.getBoundingClientRect();
+      return { label: b.textContent ?? '', rect: { x: r.x, y: r.y, w: r.width, h: r.height }, disabled: b.disabled };
+    });
+`;
 
-const drawn = () => page.evaluate(`(() => { ${DRAWN_SRC} return drawnButtons(); })()`);
+/**
+ * LE DUE MISURE VANNO PRESE INSIEME, NELLO STESSO ISTANTE.
+ *
+ * Il riquadro disegnato si ricava dal canvas (`getBoundingClientRect`), quello
+ * del pulsante accessibile dal documento: due letture della stessa pagina.
+ * Finché erano due `page.evaluate` in fila, bastava che la pagina si
+ * rimpaginasse in mezzo perché il confronto misurasse due momenti diversi — e
+ * la pagina si rimpagina da sé: l'avviso d'uso si richiude dopo 8 secondi
+ * (`src/game/ui/usageNotice.ts`) e il gioco si riprende lo spazio della barra,
+ * alta 53 px. Il 29 dicembre 2026 la CI ha segnato tutti e cinque i pulsanti
+ * del pannello «nuova partita» come disallineati di **esattamente 53 px**, con
+ * larghezze e altezze identiche: non un difetto di allineamento, ma due
+ * fotografie scattate a cavallo del richiudersi della barra.
+ *
+ * Ora le due raccolte girano dentro un'unica `evaluate`, quindi condividono una
+ * sola rimpaginazione. Il controllo non è stato allentato: la tolleranza resta
+ * quella, e un disallineamento vero continua a far fallire lo smoke.
+ */
+const misura = () => page.evaluate(`(() => { ${DRAWN_SRC} ${EXPOSED_SRC} return { d: drawnButtons(), e: exposedButtons() }; })()`);
+
+const exposed = async () => (await misura()).e;
+
+const drawn = async () => (await misura()).d;
 
 async function waitScene(key, timeout = 20000) {
   await page.waitForFunction((k) => window.game?.scene.getScenes(true).some((s) => s.scene.key === k), key, { timeout })
@@ -108,7 +132,7 @@ async function waitScene(key, timeout = 20000) {
 
 /** 1. ESPOSIZIONE: disegnato in cima ⊆ esposto, stessa etichetta, stesso posto. */
 async function checkExposure(where) {
-  const [d, e] = [await drawn(), await exposed()];
+  const { d, e } = await misura();
   const top = d.length ? Math.max(...d.map((b) => b.depth)) : 0;
   const front = d.filter((b) => b.depth >= top);
   for (const b of front) {
@@ -131,7 +155,7 @@ async function checkExposure(where) {
 async function waitForExposureAlignment(timeout = 10000) {
   const deadline = Date.now() + timeout;
   while (Date.now() < deadline) {
-    const [d, e] = [await drawn(), await exposed()];
+    const { d, e } = await misura();
     const top = d.length ? Math.max(...d.map((button) => button.depth)) : 0;
     const front = d.filter((button) => button.depth >= top);
     const aligned = front.length > 0 && front.every((button) => {
