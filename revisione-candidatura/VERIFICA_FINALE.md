@@ -71,7 +71,15 @@ Il dizionario editoriale portoghese era inoltre in variante brasiliana su 37 pag
 
 ## 3. Che cosa resta aperto
 
-**(da compilare alla chiusura della batteria di verifica)**
+Elenco completo, con gravità e motivo, in `RELEASE_CANDIDATE.md` § 4. In breve:
+
+* **gli indicatori della città sono uniformi** per tutti i quattordici fascicoli (rilievo Deliyannis, confermato nei dati): cambiarli è una modifica al punteggio e ai finali, rinviata per scelta;
+* **la terminologia non è stata riletta su EUR-Lex**, che la rete di questa sessione rifiuta: serve una verifica umana;
+* **nessuna revisione madrelingua** di tedesco, spagnolo, portoghese e olandese;
+* **mobile e tastiera** sono provati su tre lingue su sette;
+* **«Come funziona» non elenca le quattro modalità** (lo fa il press kit);
+* **nessuna pagina 404 personalizzata**;
+* **nessuna misura di efficacia didattica**, come il sito stesso dichiara.
 
 ---
 

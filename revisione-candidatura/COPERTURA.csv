@@ -1,386 +1,386 @@
 id,lingua,scenario,ambiente,esito,prova,ultimo_controllo
-AX-031/2032,it,fascicolo case_scoring,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-047/2032,it,fascicolo case_lavoro,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-052/2032,it,fascicolo case_media,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-063/2032,it,fascicolo case_scuola,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-071/2032,it,fascicolo case_ospedale,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-088/2032,it,fascicolo case_biometria,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-102/2032,it,fascicolo case_credito,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-115/2032,it,fascicolo case_chatbot,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-121/2032,it,fascicolo case_procurement,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-128/2032,it,fascicolo case_edtech,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-134/2032,it,fascicolo case_gpai,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-141/2032,it,fascicolo case_predpol,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-152/2032,it,fascicolo case_frodi,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-163/2032,it,fascicolo case_bias,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-031/2032,en,fascicolo case_scoring,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-047/2032,en,fascicolo case_lavoro,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-052/2032,en,fascicolo case_media,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-063/2032,en,fascicolo case_scuola,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-071/2032,en,fascicolo case_ospedale,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-088/2032,en,fascicolo case_biometria,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-102/2032,en,fascicolo case_credito,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-115/2032,en,fascicolo case_chatbot,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-121/2032,en,fascicolo case_procurement,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-128/2032,en,fascicolo case_edtech,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-134/2032,en,fascicolo case_gpai,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-141/2032,en,fascicolo case_predpol,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-152/2032,en,fascicolo case_frodi,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-163/2032,en,fascicolo case_bias,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-031/2032,fr,fascicolo case_scoring,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-047/2032,fr,fascicolo case_lavoro,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-052/2032,fr,fascicolo case_media,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-063/2032,fr,fascicolo case_scuola,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-071/2032,fr,fascicolo case_ospedale,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-088/2032,fr,fascicolo case_biometria,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-102/2032,fr,fascicolo case_credito,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-115/2032,fr,fascicolo case_chatbot,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-121/2032,fr,fascicolo case_procurement,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-128/2032,fr,fascicolo case_edtech,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-134/2032,fr,fascicolo case_gpai,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-141/2032,fr,fascicolo case_predpol,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-152/2032,fr,fascicolo case_frodi,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-163/2032,fr,fascicolo case_bias,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-031/2032,de,fascicolo case_scoring,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-047/2032,de,fascicolo case_lavoro,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-052/2032,de,fascicolo case_media,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-063/2032,de,fascicolo case_scuola,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-071/2032,de,fascicolo case_ospedale,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-088/2032,de,fascicolo case_biometria,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-102/2032,de,fascicolo case_credito,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-115/2032,de,fascicolo case_chatbot,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-121/2032,de,fascicolo case_procurement,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-128/2032,de,fascicolo case_edtech,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-134/2032,de,fascicolo case_gpai,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-141/2032,de,fascicolo case_predpol,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-152/2032,de,fascicolo case_frodi,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-163/2032,de,fascicolo case_bias,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-031/2032,es,fascicolo case_scoring,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-047/2032,es,fascicolo case_lavoro,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-052/2032,es,fascicolo case_media,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-063/2032,es,fascicolo case_scuola,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-071/2032,es,fascicolo case_ospedale,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-088/2032,es,fascicolo case_biometria,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-102/2032,es,fascicolo case_credito,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-115/2032,es,fascicolo case_chatbot,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-121/2032,es,fascicolo case_procurement,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-128/2032,es,fascicolo case_edtech,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-134/2032,es,fascicolo case_gpai,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-141/2032,es,fascicolo case_predpol,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-152/2032,es,fascicolo case_frodi,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-163/2032,es,fascicolo case_bias,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-031/2032,pt,fascicolo case_scoring,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-047/2032,pt,fascicolo case_lavoro,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-052/2032,pt,fascicolo case_media,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-063/2032,pt,fascicolo case_scuola,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-071/2032,pt,fascicolo case_ospedale,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-088/2032,pt,fascicolo case_biometria,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-102/2032,pt,fascicolo case_credito,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-115/2032,pt,fascicolo case_chatbot,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-121/2032,pt,fascicolo case_procurement,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-128/2032,pt,fascicolo case_edtech,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-134/2032,pt,fascicolo case_gpai,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-141/2032,pt,fascicolo case_predpol,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-152/2032,pt,fascicolo case_frodi,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-163/2032,pt,fascicolo case_bias,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-031/2032,nl,fascicolo case_scoring,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-047/2032,nl,fascicolo case_lavoro,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-052/2032,nl,fascicolo case_media,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-063/2032,nl,fascicolo case_scuola,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-071/2032,nl,fascicolo case_ospedale,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-088/2032,nl,fascicolo case_biometria,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-102/2032,nl,fascicolo case_credito,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-115/2032,nl,fascicolo case_chatbot,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-121/2032,nl,fascicolo case_procurement,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-128/2032,nl,fascicolo case_edtech,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-134/2032,nl,fascicolo case_gpai,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-141/2032,nl,fascicolo case_predpol,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-152/2032,nl,fascicolo case_frodi,Chromium headless · server di sviluppo,non eseguito,—,—
-AX-163/2032,nl,fascicolo case_bias,Chromium headless · server di sviluppo,non eseguito,—,—
-turno,it,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-libera,it,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-sorpresa,it,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-ripasso,it,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-turno,en,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-libera,en,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-sorpresa,en,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-ripasso,en,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-turno,fr,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-libera,fr,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-sorpresa,fr,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-ripasso,fr,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-turno,de,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-libera,de,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-sorpresa,de,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-ripasso,de,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-turno,es,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-libera,es,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-sorpresa,es,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-ripasso,es,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-turno,pt,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-libera,pt,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-sorpresa,pt,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-ripasso,pt,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-turno,nl,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-libera,nl,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-sorpresa,nl,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-ripasso,nl,percorso completo fino al rapporto,Chromium headless · server di sviluppo,non eseguito,—,—
-/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/come-funziona/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/how-it-works/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/comment-ca-marche/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/so-funktioniert-es/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/como-funciona/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/como-funciona/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/zo-werkt-het/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/per-docenti/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/for-educators/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/pour-les-formateurs/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/fuer-lehrende/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/para-formadores/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/para-formadores/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/voor-opleiders/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/ai-act-serious-game/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/ai-act-serious-game/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/serious-game-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/serious-game-ki-verordnung/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/juego-serio-reglamento-ia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/jogo-serio-regulamento-ia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/serious-game-ai-verordening/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/privacy-by-design/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/privacy-by-design/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/protection-des-donnees-des-la-conception/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/datenschutz/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/privacidad/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/privacidade/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/privacy-door-ontwerp/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/educazione/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/education/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/education/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/bildung/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/educacion/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/educacao/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/onderwijs/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/ai-act-per-docenti/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/ai-act-for-teachers/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/ai-act-pour-enseignants/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ki-verordnung-fuer-lehrkraefte/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/reglamento-ia-para-docentes/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/regulamento-ia-para-docentes/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/ai-verordening-voor-docenten/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/alfabetizzazione-ai/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/ai-literacy/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/maitrise-de-l-ia/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ki-kompetenz/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/alfabetizacion-ia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/literacia-ia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/ai-geletterdheid/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/guida-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/eu-ai-act-guide/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/guide-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ki-verordnung-leitfaden/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/guia-reglamento-ia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/guia-regulamento-ia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/gids-ai-verordening/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/categorie-rischio-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/ai-act-risk-categories/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/categories-de-risque-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ki-risikokategorien/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/categorias-riesgo-ia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/categorias-risco-ia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/risicocategorieen-ai/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pratiche-vietate-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/prohibited-ai-practices/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/pratiques-interdites-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/verbotene-ki-praktiken/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/practicas-ia-prohibidas/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/praticas-ia-proibidas/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/verboden-ai-praktijken/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/sistemi-ai-ad-alto-rischio/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/high-risk-ai-systems/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/systemes-ia-a-haut-risque/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/hochrisiko-ki-systeme/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/sistemas-ia-alto-riesgo/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/sistemas-ia-risco-elevado/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/ai-systemen-hoog-risico/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/obblighi-trasparenza-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/transparency-obligations/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/obligations-de-transparence/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ki-transparenzpflichten/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/obligaciones-transparencia-ia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/obrigacoes-transparencia-ia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/transparantieverplichtingen/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/ai-generativa-e-gpai/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/general-purpose-ai/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/ia-a-usage-general/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ki-modelle-allgemeiner-verwendungszweck/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/modelos-ia-uso-general/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/modelos-ia-finalidade-geral/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/ai-modellen-algemene-doeleinden/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/provider-deployer-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/provider-deployer-ai-act/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/fournisseur-deployeur-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/anbieter-betreiber-ki-verordnung/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/proveedor-responsable-despliegue-ia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/prestador-responsavel-implantacao/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/aanbieder-gebruiksverantwoordelijke/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/ai-act-pubblica-amministrazione/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/ai-act-public-administration/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/ai-act-administration-publique/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ki-oeffentliche-verwaltung/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/ia-administracion-publica/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/ia-administracao-publica/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/ai-overheid/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/ai-act-per-le-aziende/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/ai-act-for-business/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/ai-act-entreprises/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ki-verordnung-unternehmen/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/reglamento-ia-empresas/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/regulamento-ia-empresas/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/ai-verordening-bedrijven/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/sanzioni-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/ai-act-penalties/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/sanctions-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ki-verordnung-sanktionen/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/sanciones-reglamento-ia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/sancoes-regulamento-ia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/sancties-ai-verordening/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/ai-act-e-gdpr/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/ai-act-and-gdpr/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/ai-act-et-rgpd/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ki-verordnung-dsgvo/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/reglamento-ia-rgpd/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/regulamento-ia-rgpd/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/ai-verordening-avg/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fria-ai-act-valutazione-diritti-fondamentali/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/fria-ai-act-fundamental-rights-impact-assessment/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/analyse-impact-droits-fondamentaux-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/grundrechte-folgenabschaetzung-ki/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/evaluacion-impacto-derechos-fundamentales-ia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/avaliacao-impacto-direitos-fundamentais-ia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/grondrechteneffectbeoordeling-ai/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/apprendimento-privacy-consapevole/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/privacy-conscious-learning/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/apprentissage-respectueux-vie-privee/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/datenschutzbewusstes-lernen/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/aprendizaje-respetuoso-privacidad/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/aprendizagem-respeitadora-privacidade/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/privacybewust-leren/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/serious-game-regolazione-ai/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/serious-games-for-ai-regulation/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/serious-games-reglementation-ia/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/serious-games-ki-regulierung/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/juegos-serios-regulacion-ia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/jogos-serios-regulacao-ia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/serious-games-ai-regulering/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/attivita-didattiche/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/classroom-activities/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/activites-pedagogiques/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/unterrichtsaktivitaeten/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/actividades-didacticas/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/atividades-pedagogicas/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/lesactiviteiten/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/lezione-introduzione-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/lesson-plan-introduction-to-the-ai-act/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/seance-introduction-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/unterrichtsplan-ki-einstieg/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/plan-clase-introduccion-ia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/plano-aula-introducao-ia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/lesplan-inleiding-ai/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/glossario/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/glossary/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/glossaire/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ki-verordnung-glossar/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/glosario-ia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/glossario-ia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/begrippenlijst/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/come-citare/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/how-to-cite/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/comment-citer/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/richtig-zitieren/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/como-citar/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/como-citar/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/citeren/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/ricerca-e-metodologia/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/research-and-methodology/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/recherche-methodologie/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/forschung-methodik/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/investigacion-metodologia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/investigacao-metodologia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/onderzoek-en-methodologie/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/matteo-angeloni/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/matteo-angeloni/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/matteo-angeloni/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/matteo-angeloni/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/matteo-angeloni/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/matteo-angeloni/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/matteo-angeloni/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/press-kit/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/press-kit/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/dossier-de-presse/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/pressemappe/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/kit-de-prensa/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/kit-de-imprensa/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/persmap/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/tempi-applicazione-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/ai-act-application-timeline/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/calendrier-application-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ki-verordnung-zeitplan/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/calendario-reglamento-ia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/calendario-regulamento-ia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/tijdlijn-ai-verordening/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/deepfake-e-trasparenza/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/deepfakes-and-transparency/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/hypertrucages-transparence/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/deepfakes-transparenz/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/deepfakes-transparencia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/deepfakes-transparencia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/deepfakes-en-transparantie/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/ai-nel-lavoro-e-selezione/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/ai-in-recruitment-and-employment/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/ia-recrutement-emploi/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ki-personalauswahl/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/ia-seleccion-personal/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/ia-recrutamento/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/ai-werving-en-werk/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/laboratorio-ai-act-in-classe/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/ai-act-classroom-lab/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/atelier-ai-act-en-classe/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/ai-act-unterrichtseinheit/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/taller-ai-act-aula/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/atividade-ai-act-sala-aula/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/ai-lesworkshop/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/cittadinanza-digitale-regolazione-ia/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/digital-citizenship-ai-regulation/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/citoyennete-numerique-reglementation-ia/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/digitale-buergerschaft-ki-regulierung/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/ciudadania-digital-regulacion-ia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/cidadania-digital-regulacao-ia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/digitaal-burgerschap-ai-regulering/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/lezione-approccio-rischio/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/lesson-plan-risk-based-approach/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/seance-approche-par-les-risques/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/unterrichtsplan-risiko/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/plan-clase-riesgo/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/plano-aula-risco/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/lesplan-risicobenadering/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/lezione-trasparenza-utenti/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/lesson-plan-transparency-and-users/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/seance-transparence-utilisateurs/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/unterrichtsplan-transparenz/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/plan-clase-transparencia/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/plano-aula-transparencia/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/lesplan-transparantie/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/faq/,it,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/en/faq/,en,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/fr/faq/,fr,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/de/faq/,de,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/es/preguntas-frecuentes/,es,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/pt/perguntas-frequentes/,pt,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
-/nl/veelgestelde-vragen/,nl,pagina pubblica,build locale (dist) + audit statici,non eseguito,— | —,—
+AX-031/2032,it,fascicolo case_scoring,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_scoring: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-047/2032,it,fascicolo case_lavoro,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_lavoro: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-052/2032,it,fascicolo case_media,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_media: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-063/2032,it,fascicolo case_scuola,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_scuola: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-071/2032,it,fascicolo case_ospedale,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_ospedale: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-088/2032,it,fascicolo case_biometria,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_biometria: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-102/2032,it,fascicolo case_credito,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_credito: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-115/2032,it,fascicolo case_chatbot,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_chatbot: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-121/2032,it,fascicolo case_procurement,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_procurement: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-128/2032,it,fascicolo case_edtech,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_edtech: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-134/2032,it,fascicolo case_gpai,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_gpai: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-141/2032,it,fascicolo case_predpol,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_predpol: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-152/2032,it,fascicolo case_frodi,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_frodi: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-163/2032,it,fascicolo case_bias,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC it case_bias: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-031/2032,en,fascicolo case_scoring,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_scoring: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-047/2032,en,fascicolo case_lavoro,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_lavoro: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-052/2032,en,fascicolo case_media,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_media: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-063/2032,en,fascicolo case_scuola,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_scuola: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-071/2032,en,fascicolo case_ospedale,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_ospedale: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-088/2032,en,fascicolo case_biometria,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_biometria: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-102/2032,en,fascicolo case_credito,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_credito: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-115/2032,en,fascicolo case_chatbot,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_chatbot: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-121/2032,en,fascicolo case_procurement,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_procurement: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-128/2032,en,fascicolo case_edtech,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_edtech: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-134/2032,en,fascicolo case_gpai,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_gpai: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-141/2032,en,fascicolo case_predpol,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_predpol: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-152/2032,en,fascicolo case_frodi,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_frodi: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-163/2032,en,fascicolo case_bias,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC en case_bias: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-031/2032,fr,fascicolo case_scoring,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_scoring: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-047/2032,fr,fascicolo case_lavoro,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_lavoro: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-052/2032,fr,fascicolo case_media,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_media: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-063/2032,fr,fascicolo case_scuola,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_scuola: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-071/2032,fr,fascicolo case_ospedale,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_ospedale: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-088/2032,fr,fascicolo case_biometria,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_biometria: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-102/2032,fr,fascicolo case_credito,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_credito: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-115/2032,fr,fascicolo case_chatbot,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_chatbot: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-121/2032,fr,fascicolo case_procurement,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_procurement: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-128/2032,fr,fascicolo case_edtech,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_edtech: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-134/2032,fr,fascicolo case_gpai,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_gpai: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-141/2032,fr,fascicolo case_predpol,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_predpol: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-152/2032,fr,fascicolo case_frodi,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_frodi: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-163/2032,fr,fascicolo case_bias,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC fr case_bias: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-031/2032,de,fascicolo case_scoring,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_scoring: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-047/2032,de,fascicolo case_lavoro,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_lavoro: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-052/2032,de,fascicolo case_media,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_media: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-063/2032,de,fascicolo case_scuola,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_scuola: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-071/2032,de,fascicolo case_ospedale,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_ospedale: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-088/2032,de,fascicolo case_biometria,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_biometria: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-102/2032,de,fascicolo case_credito,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_credito: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-115/2032,de,fascicolo case_chatbot,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_chatbot: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-121/2032,de,fascicolo case_procurement,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_procurement: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-128/2032,de,fascicolo case_edtech,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_edtech: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-134/2032,de,fascicolo case_gpai,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_gpai: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-141/2032,de,fascicolo case_predpol,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_predpol: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-152/2032,de,fascicolo case_frodi,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_frodi: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-163/2032,de,fascicolo case_bias,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC de case_bias: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-031/2032,es,fascicolo case_scoring,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_scoring: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-047/2032,es,fascicolo case_lavoro,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_lavoro: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-052/2032,es,fascicolo case_media,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_media: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-063/2032,es,fascicolo case_scuola,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_scuola: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-071/2032,es,fascicolo case_ospedale,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_ospedale: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-088/2032,es,fascicolo case_biometria,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_biometria: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-102/2032,es,fascicolo case_credito,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_credito: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-115/2032,es,fascicolo case_chatbot,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_chatbot: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-121/2032,es,fascicolo case_procurement,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_procurement: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-128/2032,es,fascicolo case_edtech,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_edtech: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-134/2032,es,fascicolo case_gpai,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_gpai: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-141/2032,es,fascicolo case_predpol,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_predpol: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-152/2032,es,fascicolo case_frodi,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_frodi: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-163/2032,es,fascicolo case_bias,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC es case_bias: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-031/2032,pt,fascicolo case_scoring,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_scoring: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-047/2032,pt,fascicolo case_lavoro,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_lavoro: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-052/2032,pt,fascicolo case_media,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_media: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-063/2032,pt,fascicolo case_scuola,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_scuola: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-071/2032,pt,fascicolo case_ospedale,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_ospedale: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-088/2032,pt,fascicolo case_biometria,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_biometria: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-102/2032,pt,fascicolo case_credito,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_credito: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-115/2032,pt,fascicolo case_chatbot,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_chatbot: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-121/2032,pt,fascicolo case_procurement,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_procurement: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-128/2032,pt,fascicolo case_edtech,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_edtech: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-134/2032,pt,fascicolo case_gpai,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_gpai: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-141/2032,pt,fascicolo case_predpol,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_predpol: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-152/2032,pt,fascicolo case_frodi,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_frodi: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-163/2032,pt,fascicolo case_bias,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC pt case_bias: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-031/2032,nl,fascicolo case_scoring,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_scoring: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-047/2032,nl,fascicolo case_lavoro,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_lavoro: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-052/2032,nl,fascicolo case_media,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_media: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-063/2032,nl,fascicolo case_scuola,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_scuola: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-071/2032,nl,fascicolo case_ospedale,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_ospedale: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-088/2032,nl,fascicolo case_biometria,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_biometria: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-102/2032,nl,fascicolo case_credito,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_credito: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-115/2032,nl,fascicolo case_chatbot,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_chatbot: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-121/2032,nl,fascicolo case_procurement,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_procurement: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-128/2032,nl,fascicolo case_edtech,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_edtech: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-134/2032,nl,fascicolo case_gpai,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_gpai: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-141/2032,nl,fascicolo case_predpol,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_predpol: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-152/2032,nl,fascicolo case_frodi,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_frodi: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+AX-163/2032,nl,fascicolo case_bias,Chromium headless · server di sviluppo,PASS,"verifica-completa.log: RC nl case_bias: signed, saved, debrief, consequence, norm PASS",2026-12-29 12:21
+turno,it,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA it/turno: PASS,2026-12-29 12:21
+libera,it,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA it/libera: PASS,2026-12-29 12:21
+sorpresa,it,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA it/sorpresa: PASS,2026-12-29 12:21
+ripasso,it,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA it/ripasso: PASS,2026-12-29 12:21
+turno,en,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA en/turno: PASS,2026-12-29 12:21
+libera,en,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA en/libera: PASS,2026-12-29 12:21
+sorpresa,en,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA en/sorpresa: PASS,2026-12-29 12:21
+ripasso,en,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA en/ripasso: PASS,2026-12-29 12:21
+turno,fr,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA fr/turno: PASS,2026-12-29 12:21
+libera,fr,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA fr/libera: PASS,2026-12-29 12:21
+sorpresa,fr,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA fr/sorpresa: PASS,2026-12-29 12:21
+ripasso,fr,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA fr/ripasso: PASS,2026-12-29 12:21
+turno,de,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA de/turno: PASS,2026-12-29 12:21
+libera,de,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA de/libera: PASS,2026-12-29 12:21
+sorpresa,de,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA de/sorpresa: PASS,2026-12-29 12:21
+ripasso,de,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA de/ripasso: PASS,2026-12-29 12:21
+turno,es,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA es/turno: PASS,2026-12-29 12:21
+libera,es,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA es/libera: PASS,2026-12-29 12:21
+sorpresa,es,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA es/sorpresa: PASS,2026-12-29 12:21
+ripasso,es,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA es/ripasso: PASS,2026-12-29 12:21
+turno,pt,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA pt/turno: PASS,2026-12-29 12:21
+libera,pt,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA pt/libera: PASS,2026-12-29 12:21
+sorpresa,pt,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA pt/sorpresa: PASS,2026-12-29 12:21
+ripasso,pt,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA pt/ripasso: PASS,2026-12-29 12:21
+turno,nl,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA nl/turno: PASS,2026-12-29 12:21
+libera,nl,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA nl/libera: PASS,2026-12-29 12:21
+sorpresa,nl,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA nl/sorpresa: PASS,2026-12-29 12:21
+ripasso,nl,percorso completo fino al rapporto,Chromium headless · server di sviluppo,PASS,verifica-completa.log: Final QA nl/ripasso: PASS,2026-12-29 12:21
+/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/come-funziona/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/how-it-works/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/comment-ca-marche/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/so-funktioniert-es/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/como-funciona/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/como-funciona/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/zo-werkt-het/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/per-docenti/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/for-educators/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/pour-les-formateurs/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/fuer-lehrende/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/para-formadores/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/para-formadores/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/voor-opleiders/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/ai-act-serious-game/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/ai-act-serious-game/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/serious-game-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/serious-game-ki-verordnung/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/juego-serio-reglamento-ia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/jogo-serio-regulamento-ia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/serious-game-ai-verordening/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/privacy-by-design/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/privacy-by-design/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/protection-des-donnees-des-la-conception/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/datenschutz/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/privacidad/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/privacidade/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/privacy-door-ontwerp/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/educazione/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/education/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/education/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/bildung/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/educacion/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/educacao/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/onderwijs/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/ai-act-per-docenti/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/ai-act-for-teachers/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/ai-act-pour-enseignants/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ki-verordnung-fuer-lehrkraefte/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/reglamento-ia-para-docentes/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/regulamento-ia-para-docentes/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/ai-verordening-voor-docenten/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/alfabetizzazione-ai/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/ai-literacy/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/maitrise-de-l-ia/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ki-kompetenz/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/alfabetizacion-ia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/literacia-ia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/ai-geletterdheid/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/guida-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/eu-ai-act-guide/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/guide-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ki-verordnung-leitfaden/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/guia-reglamento-ia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/guia-regulamento-ia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/gids-ai-verordening/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/categorie-rischio-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/ai-act-risk-categories/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/categories-de-risque-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ki-risikokategorien/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/categorias-riesgo-ia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/categorias-risco-ia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/risicocategorieen-ai/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pratiche-vietate-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/prohibited-ai-practices/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/pratiques-interdites-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/verbotene-ki-praktiken/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/practicas-ia-prohibidas/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/praticas-ia-proibidas/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/verboden-ai-praktijken/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/sistemi-ai-ad-alto-rischio/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/high-risk-ai-systems/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/systemes-ia-a-haut-risque/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/hochrisiko-ki-systeme/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/sistemas-ia-alto-riesgo/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/sistemas-ia-risco-elevado/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/ai-systemen-hoog-risico/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/obblighi-trasparenza-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/transparency-obligations/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/obligations-de-transparence/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ki-transparenzpflichten/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/obligaciones-transparencia-ia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/obrigacoes-transparencia-ia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/transparantieverplichtingen/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/ai-generativa-e-gpai/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/general-purpose-ai/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/ia-a-usage-general/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ki-modelle-allgemeiner-verwendungszweck/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/modelos-ia-uso-general/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/modelos-ia-finalidade-geral/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/ai-modellen-algemene-doeleinden/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/provider-deployer-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/provider-deployer-ai-act/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/fournisseur-deployeur-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/anbieter-betreiber-ki-verordnung/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/proveedor-responsable-despliegue-ia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/prestador-responsavel-implantacao/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/aanbieder-gebruiksverantwoordelijke/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/ai-act-pubblica-amministrazione/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/ai-act-public-administration/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/ai-act-administration-publique/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ki-oeffentliche-verwaltung/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/ia-administracion-publica/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/ia-administracao-publica/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/ai-overheid/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/ai-act-per-le-aziende/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/ai-act-for-business/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/ai-act-entreprises/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ki-verordnung-unternehmen/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/reglamento-ia-empresas/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/regulamento-ia-empresas/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/ai-verordening-bedrijven/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/sanzioni-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/ai-act-penalties/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/sanctions-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ki-verordnung-sanktionen/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/sanciones-reglamento-ia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/sancoes-regulamento-ia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/sancties-ai-verordening/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/ai-act-e-gdpr/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/ai-act-and-gdpr/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/ai-act-et-rgpd/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ki-verordnung-dsgvo/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/reglamento-ia-rgpd/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/regulamento-ia-rgpd/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/ai-verordening-avg/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fria-ai-act-valutazione-diritti-fondamentali/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/fria-ai-act-fundamental-rights-impact-assessment/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/analyse-impact-droits-fondamentaux-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/grundrechte-folgenabschaetzung-ki/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/evaluacion-impacto-derechos-fundamentales-ia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/avaliacao-impacto-direitos-fundamentais-ia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/grondrechteneffectbeoordeling-ai/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/apprendimento-privacy-consapevole/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/privacy-conscious-learning/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/apprentissage-respectueux-vie-privee/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/datenschutzbewusstes-lernen/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/aprendizaje-respetuoso-privacidad/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/aprendizagem-respeitadora-privacidade/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/privacybewust-leren/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/serious-game-regolazione-ai/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/serious-games-for-ai-regulation/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/serious-games-reglementation-ia/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/serious-games-ki-regulierung/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/juegos-serios-regulacion-ia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/jogos-serios-regulacao-ia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/serious-games-ai-regulering/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/attivita-didattiche/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/classroom-activities/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/activites-pedagogiques/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/unterrichtsaktivitaeten/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/actividades-didacticas/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/atividades-pedagogicas/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/lesactiviteiten/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/lezione-introduzione-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/lesson-plan-introduction-to-the-ai-act/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/seance-introduction-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/unterrichtsplan-ki-einstieg/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/plan-clase-introduccion-ia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/plano-aula-introducao-ia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/lesplan-inleiding-ai/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/glossario/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/glossary/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/glossaire/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ki-verordnung-glossar/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/glosario-ia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/glossario-ia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/begrippenlijst/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/come-citare/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/how-to-cite/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/comment-citer/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/richtig-zitieren/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/como-citar/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/como-citar/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/citeren/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/ricerca-e-metodologia/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/research-and-methodology/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/recherche-methodologie/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/forschung-methodik/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/investigacion-metodologia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/investigacao-metodologia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/onderzoek-en-methodologie/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/matteo-angeloni/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/matteo-angeloni/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/matteo-angeloni/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/matteo-angeloni/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/matteo-angeloni/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/matteo-angeloni/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/matteo-angeloni/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/press-kit/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/press-kit/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/dossier-de-presse/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/pressemappe/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/kit-de-prensa/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/kit-de-imprensa/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/persmap/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/tempi-applicazione-ai-act/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/ai-act-application-timeline/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/calendrier-application-ai-act/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ki-verordnung-zeitplan/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/calendario-reglamento-ia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/calendario-regulamento-ia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/tijdlijn-ai-verordening/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/deepfake-e-trasparenza/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/deepfakes-and-transparency/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/hypertrucages-transparence/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/deepfakes-transparenz/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/deepfakes-transparencia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/deepfakes-transparencia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/deepfakes-en-transparantie/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/ai-nel-lavoro-e-selezione/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/ai-in-recruitment-and-employment/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/ia-recrutement-emploi/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ki-personalauswahl/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/ia-seleccion-personal/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/ia-recrutamento/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/ai-werving-en-werk/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/laboratorio-ai-act-in-classe/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/ai-act-classroom-lab/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/atelier-ai-act-en-classe/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/ai-act-unterrichtseinheit/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/taller-ai-act-aula/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/atividade-ai-act-sala-aula/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/ai-lesworkshop/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/cittadinanza-digitale-regolazione-ia/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/digital-citizenship-ai-regulation/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/citoyennete-numerique-reglementation-ia/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/digitale-buergerschaft-ki-regulierung/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/ciudadania-digital-regulacion-ia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/cidadania-digital-regulacao-ia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/digitaal-burgerschap-ai-regulering/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/lezione-approccio-rischio/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/lesson-plan-risk-based-approach/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/seance-approche-par-les-risques/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/unterrichtsplan-risiko/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/plan-clase-riesgo/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/plano-aula-risco/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/lesplan-risicobenadering/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/lezione-trasparenza-utenti/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/lesson-plan-transparency-and-users/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/seance-transparence-utilisateurs/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/unterrichtsplan-transparenz/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/plan-clase-transparencia/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/plano-aula-transparencia/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/lesplan-transparantie/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/faq/,it,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/en/faq/,en,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/fr/faq/,fr,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/de/faq/,de,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/es/preguntas-frecuentes/,es,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/pt/perguntas-frequentes/,pt,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
+/nl/veelgestelde-vragen/,nl,pagina pubblica,build locale (dist) + audit statici,PASS,"verifica-completa.log: --- SEO route audit: 259 routes (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL) -- | verifica-completa.log: ""errors"": [] | verifica-completa.log: ===",2026-12-29 12:21
