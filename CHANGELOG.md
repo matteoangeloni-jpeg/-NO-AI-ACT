@@ -31,6 +31,12 @@
 - Migrazione D1 `0010_learning_context_dimensions.sql`, da applicare **prima** di
   distribuire il client: come per la 0009, una dimensione assente dal vincolo
   `CHECK` fa fallire l'intera transazione di ingest.
+- `accessibilitySetting` esce dalle combinazioni dei contatori compositi: come
+  contatore marginale con soglia 10 resta un dato di prodotto, ma in tupla con
+  caso, codice d'errore, fase di uscita e durata diventava più identificante di
+  quanto la soglia giustifichi, e un'impostazione di accessibilità può rivelare
+  una condizione di salute (art. 9 GDPR). Il dato non si perde: continua a essere
+  contato per dimensione e la dashboard continua a mostrarlo.
 - Lo smoke della dashboard privata era rosso da prima di queste modifiche: due
   form con gli stessi nomi di campo rendevano ambiguo il selettore e lo fermavano
   prima delle sezioni. Ora passa, e copre anche i riquadri nuovi.

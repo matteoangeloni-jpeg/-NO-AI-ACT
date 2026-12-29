@@ -78,7 +78,21 @@ const CASE_PERFORMANCE_KEYS = ['caseId', 'result', 'durationBucket', 'hintUsed',
 const DECISION_EVIDENCE_KEYS = ['caseId', 'selectedClassification', 'referenceClassification', 'classificationMatch', 'selectedMeasure', 'selectedActor',
   'decisionQuality', 'reasoningQuality', 'evidenceQuality', 'viewedEvidenceBand', 'citedEvidenceBand', 'omittedRelevantBand',
   'contradictoryEvidenceRecognized', 'revisionOccurred', 'revisionCountBand', 'revisionDirection'] as const;
-const TECHNICAL_QUALITY_KEYS = ['caseId', 'errorCode', 'accessibilitySetting', 'abandonmentPhase', 'durationBucket'] as const;
+/**
+ * TEL-01 · `accessibilitySetting` è stato tolto da queste combinazioni.
+ *
+ * Un'impostazione di accessibilità può rivelare una condizione di salute, che è
+ * categoria particolare ex art. 9 GDPR. Come contatore marginale aggregato con
+ * soglia 10 resta un dato di prodotto; combinata in una tupla con il caso, il
+ * codice d'errore, la fase di uscita e la durata diventa più identificante di
+ * quanto la soglia da sola giustifichi. Il dato non si perde: `accessibility_used`
+ * continua a essere contato per dimensione, e la dashboard lo mostra.
+ *
+ * Per la stessa ragione `accessibility_used` non alimenta più il report
+ * composito: lasciarvelo con la chiave tolta avrebbe prodotto righe degeneri
+ * fatte del solo nome dell'evento.
+ */
+const TECHNICAL_QUALITY_KEYS = ['caseId', 'errorCode', 'abandonmentPhase', 'durationBucket'] as const;
 function closedDimensions(properties: Record<string, unknown>, keys: readonly string[]): Record<string, string | boolean> {
   const result: Record<string, string | boolean> = {};
   for (const key of keys) {
@@ -95,7 +109,7 @@ export function projectComposite(batch: Batch, day: string): CompositeCell[] {
     let keys: readonly string[] = [];
     if (cell.event === 'case_completed' || cell.event === 'case_abandoned') { report = 'case_performance'; keys = CASE_PERFORMANCE_KEYS; }
     else if (cell.event === 'case_quality_assessed' || cell.event === 'decision_revised') { report = 'decision_evidence'; keys = DECISION_EVIDENCE_KEYS; }
-    else if (cell.event === 'interface_error' || cell.event === 'accessibility_used') { report = 'technical_quality'; keys = TECHNICAL_QUALITY_KEYS; }
+    else if (cell.event === 'interface_error') { report = 'technical_quality'; keys = TECHNICAL_QUALITY_KEYS; }
     if (!report) continue;
     const dimensions = { event: cell.event, ...closedDimensions(cell.properties as unknown as Record<string, unknown>, keys) };
     const encoded = JSON.stringify(dimensions);
@@ -204,7 +218,7 @@ const EXPORT_FIELDS: Record<CompositeReport, readonly string[]> = {
   decision_evidence: ['event', 'caseId', 'selectedClassification', 'referenceClassification', 'classificationMatch', 'selectedMeasure', 'selectedActor',
     'decisionQuality', 'reasoningQuality', 'evidenceQuality', 'viewedEvidenceBand', 'citedEvidenceBand', 'omittedRelevantBand',
     'contradictoryEvidenceRecognized', 'revisionOccurred', 'revisionCountBand', 'revisionDirection'],
-  technical_quality: ['event', 'caseId', 'errorCode', 'accessibilitySetting', 'abandonmentPhase', 'durationBucket']
+  technical_quality: ['event', 'caseId', 'errorCode', 'abandonmentPhase', 'durationBucket']
 };
 function csvEscape(value: unknown): string {
   return '"' + String(value ?? '').replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""') + '"';

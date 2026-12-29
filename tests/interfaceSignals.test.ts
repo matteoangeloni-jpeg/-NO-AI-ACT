@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Analytics, type AnalyticsConfig } from '../src/game/systems/AnalyticsSystem';
-import { EVENT_CATALOG } from '../src/game/systems/analyticsSchema';
+import { ANALYTICS_GAME_VERSION, EVENT_CATALOG } from '../src/game/systems/analyticsSchema';
+import { compositeCsv, project, projectComposite } from '../analytics/aggregation';
 import { usagePayload, validateUsageBatch } from '../analytics/beta-usage';
 import { DIMENSIONS } from '../analytics/types';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -159,5 +160,33 @@ describe('dashboard, informativa e strumenti di analisi', () => {
     const scripts = ['scripts/analysis/attrito.py', 'scripts/analysis/profili.py'].map(read).join('\n');
     for (const banned of ['wrangler', 'D1_', 'CLOUDFLARE_API', 'fetch(']) expect(scripts).not.toContain(banned);
     expect(read('scripts/analysis/attrito.py')).toContain('non e\' calcolabile');
+  });
+});
+
+describe('accessibilità fuori dalle combinazioni compositi (art. 9)', () => {
+  const cella = (event: 'interface_error' | 'accessibility_used', extra: Record<string, unknown>) => ({
+    schemaVersion: 2 as const, gameVersion: ANALYTICS_GAME_VERSION, event,
+    properties: { language: 'it', mode: 'turno', phase: 'case', ...extra } as never, count: 3
+  });
+  it('accessibilitySetting non entra in nessuna tupla composita', () => {
+    const cells = [cella('accessibility_used', { accessibilitySetting: 'reading_layer', caseId: 'municipio' }),
+      cella('interface_error', { errorCode: 'render', caseId: 'municipio' })];
+    const composites = projectComposite({ batchId: crypto.randomUUID(), cells }, '2026-12-29');
+    // Un'impostazione di accessibilità può rivelare un dato di salute: come
+    // contatore marginale resta un dato di prodotto, combinata con caso, errore,
+    // fase e durata diventa più identificante di quanto la soglia giustifichi.
+    for (const composite of composites) {
+      expect(Object.keys(composite.dimensions)).not.toContain('accessibilitySetting');
+      expect(JSON.stringify(composite.dimensions)).not.toContain('reading_layer');
+    }
+    expect(composites.map(c => c.dimensions.event)).toEqual(['interface_error']);
+    expect(compositeCsv(composites, 'observed', 'technical_quality',
+      { from: '2026-12-01', to: '2026-12-29', dimension: 'all' })).not.toContain('accessibilitySetting');
+  });
+  it('il dato non si perde: resta un contatore marginale per dimensione', () => {
+    const cells = [cella('accessibility_used', { accessibilitySetting: 'reading_layer' })];
+    const rows = project({ batchId: crypto.randomUUID(), cells }, '2026-12-29');
+    const marginal = rows.find(r => r.dimension === 'accessibilitySetting');
+    expect(marginal).toMatchObject({ event: 'accessibility_used', value: 'reading_layer', count: 3 });
   });
 });
