@@ -115,7 +115,7 @@
         "statusDraft": "[HERVATTEN · {taken}/{total} keuzes]",
         "statusDraftEvidence": "[HERVATTEN · bewijsstukken geopend]",
         "statusClosed": "[DOSSIER GESLOTEN]",
-        "statusNonCompliant": "[GESLOTEN · NIET CONFORM]",
+        "statusClosedOutcome": "[GESLOTEN · {outcome}]",
         "statusSealed": "[DOSSIER VERZEGELD]",
         "sealedToast": "Het dossier is verzegeld. Toegang geweigerd.",
         "alreadyClosedToast": "{code}: dossier is al gesloten.",

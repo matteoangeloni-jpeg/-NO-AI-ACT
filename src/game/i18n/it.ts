@@ -78,7 +78,7 @@ export const it = {
       statusDraft: '[ RIPRENDI · {taken}/{total} decisioni ]',
       statusDraftEvidence: '[ RIPRENDI · reperti aperti ]',
       statusClosed: '[ CASO CHIUSO ]',
-      statusNonCompliant: '[ CHIUSO — NON CONFORME ]',
+      statusClosedOutcome: '[ CHIUSO — {outcome} ]',
       statusSealed: '[ FASCICOLO SOTTO SEQUESTRO ]',
       sealedToast: 'Fascicolo sotto sequestro. Autorizzazione di accesso negata.',
       alreadyClosedToast: '{code}: fascicolo già chiuso.',

@@ -115,7 +115,7 @@
         "statusDraft": "[ FORTSETZEN · {taken}/{total} Entscheidungen ]",
         "statusDraftEvidence": "[ FORTSETZEN · Beweisstücke geöffnet ]",
         "statusClosed": "[ FALL ABGESCHLOSSEN ]",
-        "statusNonCompliant": "[ ABGESCHLOSSEN — NICHT KONFORM ]",
+        "statusClosedOutcome": "[ ABGESCHLOSSEN — {outcome} ]",
         "statusSealed": "[ AKTE BESCHLAGNAHMT ]",
         "sealedToast": "Akte beschlagnahmt. Zugangsberechtigung verweigert.",
         "alreadyClosedToast": "{code}: Akte bereits abgeschlossen.",

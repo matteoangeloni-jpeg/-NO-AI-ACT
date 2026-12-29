@@ -115,7 +115,7 @@
         "statusDraft": "[ REANUDAR · {taken}/{total} decisiones ]",
         "statusDraftEvidence": "[ REANUDAR · pruebas abiertas ]",
         "statusClosed": "[ CASO CERRADO ]",
-        "statusNonCompliant": "[ CERRADO — NO CONFORME ]",
+        "statusClosedOutcome": "[ CERRADO — {outcome} ]",
         "statusSealed": "[ EXPEDIENTE INCAUTADO ]",
         "sealedToast": "Expediente incautado. Acceso denegado.",
         "alreadyClosedToast": "{code}: expediente ya cerrado.",

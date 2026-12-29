@@ -79,7 +79,7 @@ export const en: Locale = {
       statusDraft: '[ RESUME · {taken}/{total} decisions ]',
       statusDraftEvidence: '[ RESUME · exhibits opened ]',
       statusClosed: '[ CASE CLOSED ]',
-      statusNonCompliant: '[ CLOSED — NON-COMPLIANT ]',
+      statusClosedOutcome: '[ CLOSED — {outcome} ]',
       statusSealed: '[ CASE FILE IMPOUNDED ]',
       sealedToast: 'Case file impounded. Access authorization denied.',
       alreadyClosedToast: '{code}: case file already closed.',

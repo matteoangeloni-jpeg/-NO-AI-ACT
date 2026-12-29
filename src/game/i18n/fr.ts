@@ -91,7 +91,7 @@ export const fr = {
       statusDraft: '[ REPRENDRE · {taken}/{total} décisions ]',
       statusDraftEvidence: '[ REPRENDRE · pièces ouvertes ]',
       statusClosed: '[ DOSSIER CLOS ]',
-      statusNonCompliant: '[ CLOS — NON CONFORME ]',
+      statusClosedOutcome: '[ CLOS — {outcome} ]',
       statusSealed: '[ DOSSIER SOUS SCELLÉS ]',
       sealedToast: "Dossier sous scellés. Autorisation d'accès refusée.",
       alreadyClosedToast: '{code} : dossier déjà clos.',

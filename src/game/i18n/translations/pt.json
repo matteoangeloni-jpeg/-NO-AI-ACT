@@ -115,7 +115,7 @@
         "statusDraft": "[ RETOMAR · {taken}/{total} decisões ]",
         "statusDraftEvidence": "[ RETOMAR · provas abertas ]",
         "statusClosed": "[ CASO CONCLUÍDO ]",
-        "statusNonCompliant": "[ CONCLUÍDO — NÃO CONFORME ]",
+        "statusClosedOutcome": "[ CONCLUÍDO — {outcome} ]",
         "statusSealed": "[ PROCESSO APREENDIDO ]",
         "sealedToast": "Processo apreendido. Acesso recusado.",
         "alreadyClosedToast": "{code}: processo já concluído.",

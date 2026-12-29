@@ -1,0 +1,58 @@
+[
+ {
+  "fileCode": "AX-031/2032",
+  "id": "case_scoring"
+ },
+ {
+  "fileCode": "AX-047/2032",
+  "id": "case_lavoro"
+ },
+ {
+  "fileCode": "AX-052/2032",
+  "id": "case_media"
+ },
+ {
+  "fileCode": "AX-063/2032",
+  "id": "case_scuola"
+ },
+ {
+  "fileCode": "AX-071/2032",
+  "id": "case_ospedale"
+ },
+ {
+  "fileCode": "AX-088/2032",
+  "id": "case_biometria"
+ },
+ {
+  "fileCode": "AX-102/2032",
+  "id": "case_credito"
+ },
+ {
+  "fileCode": "AX-115/2032",
+  "id": "case_chatbot"
+ },
+ {
+  "fileCode": "AX-121/2032",
+  "id": "case_procurement"
+ },
+ {
+  "fileCode": "AX-128/2032",
+  "id": "case_edtech"
+ },
+ {
+  "fileCode": "AX-134/2032",
+  "id": "case_gpai"
+ },
+ {
+  "fileCode": "AX-141/2032",
+  "id": "case_predpol"
+ },
+ {
+  "fileCode": "AX-152/2032",
+  "id": "case_frodi"
+ },
+ {
+  "fileCode": "AX-163/2032",
+  "id": "case_bias"
+ }
+]
