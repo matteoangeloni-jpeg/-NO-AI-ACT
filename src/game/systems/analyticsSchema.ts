@@ -106,7 +106,11 @@ export const EVENT_CATALOG: Readonly<Record<AnalyticsEvent, Rule>> = Object.free
     'citedEvidenceBand', 'omittedRelevantBand', 'contradictoryEvidenceRecognized', 'revisionOccurred',
     'revisionCountBand', 'revisionDirection'], [], 'case'),
   decision_revised: rule(['caseId', 'revisionCountBand', 'revisionDirection'], [], 'case'),
-  accessibility_used: rule(['accessibilitySetting'], [], 'session'),
+  // TEL-01 · v5.5 — una sessione può attivare più di un'impostazione di
+  // accessibilità. Con `once: 'session'` solo la prima veniva contata e le
+  // altre finivano fra i duplicati. La deduplicazione per singola
+  // impostazione è in `Analytics.accessibilityUsed()`, non qui.
+  accessibility_used: rule(['accessibilitySetting'], [], 'action'),
   interface_error: rule(['errorCode'], ['caseId'], 'action'),
   session_completed: rule(['durationBucket'], [], 'session'),
   evidence_opened: rule(['caseId']), evidence_cited: rule(['caseId']),

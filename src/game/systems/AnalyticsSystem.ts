@@ -26,6 +26,8 @@ export type AnalyticsTransport = (url: string, body: Record<string, unknown>) =>
 const { cells: MAX_CELLS, count: MAX_COUNT } = ANALYTICS_LIMITS;
 /** Celle accumulate oltre le quali vale la pena consegnare a un cambio di fase. */
 const FLUSH_ON_PHASE_CELLS = 8;
+/** Codici che si contano una sola volta per sessione, per non alimentarsi da soli. */
+const ERROR_ONCE_PER_SESSION: readonly string[] = ['analytics_transport'];
 const BETA_USAGE_ENDPOINT = LEGACY_USAGE_ENDPOINT;
 const PUBLIC_USAGE_ENDPOINT = PRODUCTION_USAGE_ENDPOINT;
 function endpoint(config: AnalyticsConfig): string | undefined {
@@ -82,6 +84,10 @@ export class Analytics {
   private enabled: boolean;
   private readonly cells = new Map<string, AnalyticsAggregate>();
   private readonly documentOnce = new Set<AnalyticsEvent>();
+  /** Un'impostazione di accessibilità conta una volta per sessione, non a ogni tocco. */
+  private readonly accessibilityOnce = new Set<string>();
+  /** Codici di errore che non devono ripetersi nella stessa sessione. */
+  private readonly errorOnce = new Set<string>();
   private readonly sessionOnce = new Set<AnalyticsEvent>();
   private session: { started: number; context: AnalyticsContext } | null = null;
   private attempt: Attempt | null = null;
@@ -118,6 +124,7 @@ export class Analytics {
     this.generation++;
     this.pendingUsage = null;
     this.cells.clear(); this.documentOnce.clear(); this.sessionOnce.clear(); this.lastSelection.clear();
+    this.accessibilityOnce.clear(); this.errorOnce.clear();
     this.session = null; this.attempt = null;
   }
   snapshot(): AnalyticsAggregate[] { return [...this.cells.values()].map(c => ({ ...c, properties: { ...c.properties } })); }
@@ -138,6 +145,32 @@ export class Analytics {
     return batch;
   }
 
+  /**
+   * TEL-01 · v5.5 — `accessibility_used` esisteva nello schema, nell'allowlist
+   * di produzione, nel report composito e aveva già il suo riquadro nella
+   * dashboard, ma nessuno in `src/` lo emetteva: la sezione tecnica non poteva
+   * mostrare nulla. Una impostazione conta una volta per sessione, così
+   * accendere e spegnere non gonfia il contatore.
+   */
+  accessibilityUsed(setting: NonNullable<AnalyticsProperties['accessibilitySetting']>): void {
+    if (!this.isEnabled() || this.accessibilityOnce.has(setting)) return;
+    this.accessibilityOnce.add(setting);
+    this.track('accessibility_used', { accessibilitySetting: setting });
+  }
+  /**
+   * Stessa storia per `interface_error`. `analytics_transport` è limitato a una
+   * volta per sessione: segnalarlo a ogni tentativo fallito significherebbe
+   * aggiungere una cella proprio mentre le celle non riescono a partire.
+   */
+  interfaceError(code: NonNullable<AnalyticsProperties['errorCode']>, caseId?: string): void {
+    if (!this.isEnabled()) return;
+    if (ERROR_ONCE_PER_SESSION.includes(code)) {
+      if (this.errorOnce.has(code)) return;
+      this.errorOnce.add(code);
+    }
+    this.track('interface_error', { errorCode: code, ...(caseId ? { caseId } : {}) });
+  }
+
   startSession(kind: 'new' | 'resume'): void {
     if (!this.isEnabled()) return;
     const event = kind === 'new' ? 'game_started' : 'game_resumed';
@@ -147,6 +180,7 @@ export class Analytics {
     }
     this.endSession(true);
     this.sessionOnce.clear(); this.lastSelection.clear(); this.attempt = null;
+    this.accessibilityOnce.clear(); this.errorOnce.clear();
     this.session = { started: this.now(), context: this.context() };
     this.track(event);
   }
@@ -294,7 +328,11 @@ export class Analytics {
             this.pendingUsage = null;
           }
           return true;
-        } catch { this.diagnostics.transportErrors++; return false; }
+        } catch {
+          this.diagnostics.transportErrors++;
+          this.interfaceError('analytics_transport');
+          return false;
+        }
       }
       for (const cell of this.snapshot()) {
         if (!this.isEnabled() || this.generation !== generation) break;

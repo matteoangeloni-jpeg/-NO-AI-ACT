@@ -5,6 +5,18 @@ import { DEFAULT_GAME_MODE } from '../data/gameModes';
 import { saveStorageKey } from './saveNamespace';
 
 /**
+ * TEL-01 · v5.5 — i fallimenti dello storage erano silenziosi e
+ * `interface_error` non veniva emesso da nessuno. Il collegamento è un sink
+ * iniettato da `main.ts`, non un import di AnalyticsSystem: la persistenza non
+ * deve dipendere dalla telemetria, né trascinarla nei test che la usano.
+ */
+let storageFailureReporter: (() => void) | undefined;
+export function onStorageFailure(report: () => void): void { storageFailureReporter = report; }
+function reportStorageFailure(): void {
+  try { storageFailureReporter?.(); } catch { /* la telemetria non può interrompere il salvataggio */ }
+}
+
+/**
  * Persistenza locale (schema v2, mission §10.8).
  *
  * Chiave corrente: `no-ai-act-save-v2`. I salvataggi 1.x (chiave
@@ -115,6 +127,7 @@ export const SaveSystem = {
       return defaultSave();
     } catch {
       // JSON corrotto o storage inaccessibile: recovery sui default, senza wipe
+      reportStorageFailure();
       return defaultSave();
     }
   },
@@ -124,6 +137,7 @@ export const SaveSystem = {
       localStorage.setItem(saveStorageKey(KEY), JSON.stringify(data));
     } catch {
       // storage pieno o non disponibile: il gioco continua senza persistenza
+      reportStorageFailure();
     }
   },
 

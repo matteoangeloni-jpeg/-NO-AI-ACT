@@ -71,7 +71,12 @@ describe('minimal voluntary beta collection', () => {
     const ids: unknown[] = []; let fail = true;
     const a = new Analytics(config, (_url, body) => { ids.push(body.batchId); if (fail) { fail = false; throw new Error('network'); } });
     a.enable(); play(a); expect(await a.flush()).toBe(false); expect(await a.flush()).toBe(true);
-    expect(ids).toHaveLength(2); expect(ids[0]).toBe(ids[1]); expect(a.snapshot()).toEqual([]);
+    expect(ids).toHaveLength(2); expect(ids[0]).toBe(ids[1]);
+    // TEL-01 · v5.5 — il primo tentativo fallito lascia dietro di sé una sola
+    // cella `interface_error: analytics_transport`, non ancora consegnata.
+    // È la traccia del guasto, ed è il motivo per cui quel codice è limitato a
+    // una volta per sessione: altrimenti si alimenterebbe da solo.
+    expect(a.snapshot().map(cell => cell.properties.errorCode)).toEqual(['analytics_transport']);
   });
   it('preserves concurrent increments and abandons retries before receipt expiry', async () => {
     let now = 0; let fail = true;
