@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'parse5';
-import { publicRoutes } from '../../src/site/route-inventory.mjs';
+import { publicRoutes, languageCode } from '../../src/site/route-inventory.mjs';
 
 const base = process.env.BASE ?? 'http://localhost:4212';
 assert(['localhost', '127.0.0.1'].includes(new URL(base).hostname), 'Local preview only');
@@ -29,7 +29,14 @@ for (const { lang, dir } of routes) {
     for (const child of n.childNodes ?? []) visit(child);
   };
   visit(parse(html));
-  assert.equal(language, lang, path);
+  // Q01: il confronto era `language === lang`, cioè il codice della CARTELLA.
+  // Vale per sei lingue su sette e non per il portoghese: la cartella è `pt`,
+  // come il parametro del gioco, mentre il documento dichiara `pt-PT`, che è
+  // ciò che i metadati prevedono. La fonte unica di quella differenza è
+  // `languageCode(lang)` in src/site/route-inventory.mjs, la stessa che usano
+  // i generatori: finché il controllo guardava la cartella, estendere lo script
+  // alle sette lingue lo faceva fallire sul portoghese corretto.
+  assert.equal(language, languageCode(lang), path);
   assert.equal(canonical, cfg.site + (dir ? `${dir}/` : ''), path);
   assert(social, `${path}: social image`);
   const url = new URL(social, cfg.site);
