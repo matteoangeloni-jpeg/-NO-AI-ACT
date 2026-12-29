@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Analytics, resolveProvider, type AnalyticsConfig } from '../src/game/systems/AnalyticsSystem';
-import { validateUsageBatch } from '../analytics/beta-usage';
+import { USAGE_PROPERTY_KEYS, validateUsageBatch } from '../analytics/beta-usage';
 import { handle } from '../analytics/worker';
 import type { Env } from '../analytics/types';
 
@@ -36,13 +36,35 @@ describe('minimal voluntary beta collection', () => {
     a.enable(); play(a); expect(a.snapshot().length).toBeGreaterThan(0);
     a.disable(); await a.flush(); expect(a.snapshot()).toEqual([]); expect(calls).toEqual([]);
   });
-  it('ships only aggregate usage, never outcomes, selected answers or durations', async () => {
+  // TEL-01 · v5.5 — la guardia precedente vietava esito, durata e aiuto negli
+  // aggregati. Quel divieto era la causa dei `n.d.` nella dashboard, non una
+  // garanzia di privacy: sono categorie chiuse senza identificatori. La guardia
+  // ora asserisce il contratto nuovo, e resta rossa se tornano le chiavi vietate.
+  it('ships outcomes, durations and bands as closed aggregate categories', async () => {
     const calls: unknown[] = []; const a = new Analytics(config, (_url, body) => { calls.push(body); });
     a.enable(); play(a); await a.flush();
     expect(calls).toHaveLength(1); expect(validateUsageBatch(calls[0])).toBe(true);
+    const cells = (calls[0] as { cells: { event: string; properties: Record<string, unknown> }[] }).cells;
+    const completed = cells.find(cell => cell.event === 'usage_case_completed');
+    expect(completed?.properties).toMatchObject({ caseId: 'case_scoring', result: 'wrong',
+      durationBucket: 'under_1m', hintUsed: false });
+    expect(cells.find(cell => cell.event === 'report_signed')?.properties.result).toBe('wrong');
+    expect(a.snapshot()).toEqual([]);
+  });
+  it('never ships free text, identifiers, evidence indices or exact timings', async () => {
+    const calls: unknown[] = []; const a = new Analytics(config, (_url, body) => { calls.push(body); });
+    a.enable(); play(a);
+    a.track('hint_requested', { caseId: 'case_scoring' });
+    a.evidenceAction('case_scoring', 0, true, true);
+    await a.flush();
+    const cells = (calls[0] as { cells: { event: string; properties: Record<string, unknown> }[] }).cells;
+    for (const cell of cells) {
+      for (const key of Object.keys(cell.properties)) expect(USAGE_PROPERTY_KEYS).toContain(key);
+      for (const value of Object.values(cell.properties)) expect(typeof value).not.toBe('number');
+    }
     const payload = JSON.stringify(calls[0]);
-    expect(payload).toContain('usage_case_completed');
-    for (const denied of ['wrong', 'result', 'hintUsed', 'durationBucket', 'report_signed', 'email', 'sessionId', 'ipAddress']) expect(payload).not.toContain(denied);
+    for (const denied of ['email', 'sessionId', 'attemptId', 'ipAddress', 'userAgent', 'writing',
+      'activeMs', 'elapsedMs', 'evidenceIndex', 'hypothesis']) expect(payload).not.toContain(denied);
     expect(a.snapshot()).toEqual([]);
   });
   it('retries the same batch ID after an ambiguous network error', async () => {

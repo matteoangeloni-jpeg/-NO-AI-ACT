@@ -13,6 +13,14 @@ export const ANALYTICS_GAME_VERSION = packageMetadata.version;
 export const ANALYTICS_GAME_VERSIONS = Object.freeze([...new Set(['4.0-candidate', '4.0.0', '5.0.0', '5.0.1', '5.1.0', '5.2.0', '5.2.1', '5.2.2', '5.3.0', '5.3.1', ANALYTICS_GAME_VERSION])]);
 export const TUTORIAL_VERSION = 'investigation-v1' as const;
 export const ANALYTICS_LIMITS = Object.freeze({ cells: 512, count: 1_000_000 });
+/**
+ * TEL-01 · v5.5 — i limiti di un singolo lotto verso il collector, unica fonte
+ * di verità condivisa fra client e `analytics/aggregation.ts`. Il client ne
+ * riempiva solo 10 celle su 32: con il catalogo allargato una sessione varia
+ * non riusciva a consegnare tutto. `total` è il vincolo che lega le due cose —
+ * 32 celle sature supererebbero il conteggio massimo del lotto.
+ */
+export const USAGE_BATCH = Object.freeze({ cells: 32, count: 100, total: 1000 });
 export const LANGUAGES = Object.freeze([...PLAYABLE_LANGUAGES] as LanguageCode[]);
 export const MODES = Object.freeze(['turno', 'libera', 'sorpresa', 'ripasso'] as const);
 export const PHASES = Object.freeze(['menu', 'briefing', 'map', 'case', 'evidence', 'incident', 'decision', 'report',
@@ -83,9 +91,11 @@ type Rule = { readonly required: readonly AllowedProperty[]; readonly optional: 
 const rule = (required: readonly AllowedProperty[] = [], optional: readonly AllowedProperty[] = [], once: Rule['once'] = 'action'): Rule => Object.freeze({ required: Object.freeze([...required]), optional: Object.freeze([...optional]), once });
 export const EVENT_CATALOG: Readonly<Record<AnalyticsEvent, Rule>> = Object.freeze({
   game_opened: rule([], [], 'document'),
-  usage_case_completed: rule(['caseId'], [], 'case'),
-  usage_case_left: rule(['caseId'], [], 'case'),
-  usage_session_completed: rule([], [], 'session'),
+  // TEL-01 · v5.5 — l'adapter aggregato conserva di nuovo esito, durata e aiuto.
+  // Restano opzionali perché i client 5.4 e precedenti inviano ancora la forma ridotta.
+  usage_case_completed: rule(['caseId'], ['result', 'durationBucket', 'hintUsed'], 'case'),
+  usage_case_left: rule(['caseId'], ['durationBucket', 'hintUsed', 'abandonmentPhase'], 'case'),
+  usage_session_completed: rule([], ['durationBucket'], 'session'),
   game_started: rule([], [], 'session'), game_resumed: rule([], [], 'session'),
   game_session_ended: rule(['durationBucket'], [], 'session'),
   language_selected: rule(), mode_selected: rule(), case_started: rule(['caseId'], [], 'case'),

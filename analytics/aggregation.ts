@@ -1,8 +1,9 @@
-import { ANALYTICS_GAME_VERSIONS, validateAggregate, type AnalyticsAggregate } from '../src/game/systems/analyticsSchema';
+import { ANALYTICS_GAME_VERSIONS, USAGE_BATCH, validateAggregate, type AnalyticsAggregate } from '../src/game/systems/analyticsSchema';
 import { DIMENSIONS, type Cell, type CompositeCell, type CompositeReport, type Database, type Dimension } from './types';
 import { DEVICE_DIMENSIONS, validDeviceValue, type DeviceProfile } from './device';
 
-export const LIMITS = Object.freeze({ bytes: 32768, cells: 32, cellCount: 100, batchCount: 1000, dailyCount: 100000, retentionDays: 90, threshold: 10 });
+export const LIMITS = Object.freeze({ bytes: 32768, cells: USAGE_BATCH.cells, cellCount: USAGE_BATCH.count,
+  batchCount: USAGE_BATCH.total, dailyCount: 100000, retentionDays: 90, threshold: 10 });
 export interface Batch { batchId: string; cells: AnalyticsAggregate[] }
 export class DailyQuotaExceeded extends Error {
   constructor() { super('daily_quota_exceeded'); this.name = 'DailyQuotaExceeded'; }

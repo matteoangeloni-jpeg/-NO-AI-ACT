@@ -1,4 +1,4 @@
-import { ANALYTICS_SCHEMA_VERSION, ANALYTICS_GAME_VERSION, ANALYTICS_LIMITS, EVENT_CATALOG, TUTORIAL_VERSION,
+import { ANALYTICS_SCHEMA_VERSION, ANALYTICS_GAME_VERSION, ANALYTICS_LIMITS, EVENT_CATALOG, TUTORIAL_VERSION, USAGE_BATCH,
   sanitizeProperties, validatePayload, durationBucket, isCaseId, isEvidenceIndex,
   type AnalyticsContext, type AnalyticsPhase, type AnalyticsPayload, type AnalyticsAggregate,
   type AnalyticsProperties, type AnalyticsEvent, type AnalyticsResult } from './analyticsSchema';
@@ -24,6 +24,8 @@ export interface AnalyticsConfig {
 }
 export type AnalyticsTransport = (url: string, body: Record<string, unknown>) => void | Promise<void>;
 const { cells: MAX_CELLS, count: MAX_COUNT } = ANALYTICS_LIMITS;
+/** Celle accumulate oltre le quali vale la pena consegnare a un cambio di fase. */
+const FLUSH_ON_PHASE_CELLS = 8;
 const BETA_USAGE_ENDPOINT = LEGACY_USAGE_ENDPOINT;
 const PUBLIC_USAGE_ENDPOINT = PRODUCTION_USAGE_ENDPOINT;
 function endpoint(config: AnalyticsConfig): string | undefined {
@@ -119,6 +121,22 @@ export class Analytics {
     this.session = null; this.attempt = null;
   }
   snapshot(): AnalyticsAggregate[] { return [...this.cells.values()].map(c => ({ ...c, properties: { ...c.properties } })); }
+  /**
+   * Riempie un lotto fino a entrambi i limiti del collector: al massimo
+   * `USAGE_BATCH.cells` celle e `USAGE_BATCH.total` osservazioni. Fermarsi solo
+   * al numero di celle farebbe scartare dal server l'intero lotto quando le
+   * celle sono quasi sature; fermarsi a dieci, come prima, lasciava indietro
+   * il resto della sessione.
+   */
+  private usageBatch(): AnalyticsAggregate[] {
+    const batch: AnalyticsAggregate[] = [];
+    let total = 0;
+    for (const cell of this.snapshot()) {
+      if (batch.length >= USAGE_BATCH.cells || total + cell.count > USAGE_BATCH.total) break;
+      batch.push(cell); total += cell.count;
+    }
+    return batch;
+  }
 
   startSession(kind: 'new' | 'resume'): void {
     if (!this.isEnabled()) return;
@@ -181,6 +199,11 @@ export class Analytics {
     this.hasPage = true;
     this.phase = next;
     this.track('pageview');
+    // Consegna anche al cambio di fase, non solo ogni dieci secondi e alla
+    // chiusura: riduce la finestra di perdita senza archiviare nulla sul
+    // dispositivo (vedi la riga «Nessun tracking in localStorage…» di
+    // docs/ANALYTICS.md). La soglia evita una richiesta per ogni schermata.
+    if (this.cells.size >= FLUSH_ON_PHASE_CELLS) void this.flush();
   }
   private abandonCase(): void {
     if (!this.attempt || this.attempt.completed) return;
@@ -229,7 +252,7 @@ export class Analytics {
     const key = JSON.stringify(stored);
     const cell = this.cells.get(key);
     if (!cell && this.cells.size >= MAX_CELLS) { this.diagnostics.droppedCells++; return; }
-    const maxCount = this.provider === 'first-party' ? 100 : MAX_COUNT;
+    const maxCount = this.provider === 'first-party' ? USAGE_BATCH.count : MAX_COUNT;
     if (cell && cell.count >= maxCount) { this.diagnostics.droppedCounts++; return; }
     if (cell) cell.count = Math.min(maxCount, cell.count + 1);
     else this.cells.set(key, { ...stored, count: 1 });
@@ -253,7 +276,7 @@ export class Analytics {
           this.pendingUsage = null; this.cells.clear(); return false;
         }
         if (!this.pendingUsage) {
-          const cells = this.snapshot().slice(0, 10);
+          const cells = this.usageBatch();
           if (!cells.length) return true;
           this.pendingUsage = { batchId: crypto.randomUUID(), cells };
           this.pendingUsageCreated = this.now();
