@@ -36,7 +36,7 @@ const normAction = async (p, key) => activate(p, await p.evaluate(async k => (aw
 const sign = async (p, quality) => {
   await scene(p, 'Case');
   const data = await p.evaluate(() => window.game.scene.getScene('Case').caseData);
-  await activate(p, /ESAMINA I REPERTI|EXAMINE.*EXHIBITS|EXAMINER LES PIÈCES/);
+  await activate(p, await p.evaluate(async () => (await import('/src/game/i18n/index.ts')).L().ui.case.examineButton));
   await scene(p, 'Evidence');
   await prepareEvidenceWithKeyboard(p, { citeIndices: data.relevantClues, settleMs: 60 });
   await p.keyboard.press('Enter');
@@ -88,10 +88,10 @@ try {
       }, { language, mode, reviewSave });
       const p = await context.newPage(); current = p; p.on('pageerror', e => errors.push(String(e)));
       await p.goto(`${base}/play/?lang=${language}`); await scene(p, 'Title');
-      await activate(p, /NUOVA PARTITA|NEW GAME|NOUVELLE PARTIE/);
+      await activate(p, await p.evaluate(async () => (await import('/src/game/i18n/index.ts')).L().ui.menu.newGame));
       const preview = (await state(p)).plan;
       const original = await p.evaluate(() => localStorage.getItem('no-ai-act-save-v2'));
-      await activate(p, /^(INIZIA|START|COMMENCER)/);
+      await activate(p, await p.evaluate(async () => (await import('/src/game/i18n/index.ts')).L().ui.newGamePanel.start));
       await p.waitForFunction(() => ['Case', 'CityMap', 'Briefing'].some(k => window.game.scene.isActive(k)), undefined, { timeout: 60000 });
       const started = await state(p);
       if (mode === 'sorpresa') {

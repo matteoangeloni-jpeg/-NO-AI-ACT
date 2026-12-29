@@ -108,9 +108,16 @@ export function showsSecondaryErrors(difficulty: DifficultyMode): boolean {
  * organismo che utilizza un sistema di IA sotto la propria autorità». Un'
  * autorità pubblica che usa il sistema è quindi un deployer per definizione:
  * le due voci non sono due soggetti, sono la stessa posizione giuridica, con
- * obblighi aggiuntivi per gli organismi di diritto pubblico. Versione
- * consolidata EUR-Lex del 27 luglio 2026, la stessa citata in
- * docs/v5/LEGAL_LEARNING_MATRIX.md; controllo del 29 dicembre 2026.
+ * obblighi aggiuntivi per gli organismi di diritto pubblico.
+ *
+ * LIMITE DI QUESTA CITAZIONE. Il 29 dicembre 2026 eur-lex.europa.eu non era
+ * raggiungibile da questa sessione (il proxy ha rifiutato la connessione con
+ * 403), quindi la formulazione NON è stata riletta sul testo ufficiale: resta
+ * da confermare da una persona sulla versione consolidata citata in
+ * docs/v5/LEGAL_LEARNING_MATRIX.md. La modifica va però nella direzione
+ * prudente — accetta una risposta in più invece di contarne una in meno — e
+ * nessuna soluzione è stata cambiata, quindi una conferma mancata non
+ * trasforma una risposta giusta in sbagliata.
  *
  * COSA CAMBIA. Nessuna soluzione è stata toccata: restano gli stessi soggetti
  * attesi fascicolo per fascicolo. A cambiare è il confronto, che ora riconosce

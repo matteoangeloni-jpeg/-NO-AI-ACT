@@ -18,8 +18,12 @@ import type { ResponsibleSubject } from '../src/game/data/types';
  * FONDAMENTO. Regolamento (UE) 2024/1689, art. 3, punto 4: il deployer è anche
  * «un'autorità pubblica, un'agenzia o un altro organismo che utilizza un
  * sistema di IA sotto la propria autorità». Versione consolidata EUR-Lex del
- * 27 luglio 2026 (la stessa citata in docs/v5/LEGAL_LEARNING_MATRIX.md);
- * controllo del 29 dicembre 2026.
+ * 27 luglio 2026 (la stessa citata in docs/v5/LEGAL_LEARNING_MATRIX.md).
+ *
+ * Il 29 dicembre 2026 eur-lex.europa.eu non era raggiungibile da questa
+ * sessione, quindi la citazione non è stata riletta sulla fonte: va confermata
+ * da una persona. La modifica resta prudente — accetta una risposta in più,
+ * non ne conta una in meno — e nessuna soluzione è cambiata.
  *
  * COSA GARANTISCE. Che nessuna soluzione sia cambiata e che le due voci siano
  * trattate come lo stesso soggetto in tutti e quattordici i fascicoli.
