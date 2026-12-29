@@ -879,7 +879,7 @@
         "consequenceWrong": "O prestador aprende a lição errada: da próxima vez não procurará o enviesamento. A diferença regressa a catorze pontos e desta vez ninguém a mede.",
         "motivations": [
           "O artigo 4.º-A permite categorias especiais para detetar enviesamentos sob seis condições cumulativas. A transmissão a terceiros e a falta de justificação violam duas: o tratamento é ilícito mesmo que a correção tenha funcionado.",
-          "O prestador tratou origem étnica e saúde: o sistema deve ser bloqueado até utilizar métodos sem qualquer dado sensível, porque qualquer uso destas categorias na seleção de pessoal está excluído por princípio e nenhuma verificação de enviesamentos o justifica.",
+          "O prestador tratou origem étnica e saúde: o sistema deve ser bloqueado até utilizar métodos sem qualquer dado sensível, porque qualquer uso destas categorias na seleção de pessoal está excluído por princípio e nenhuma verificação de enviesamentos o justifica: o artigo 10.º sobre governação de dados não prevê exceções.",
           "O enviesamento foi corrigido e a diferença fechou: o resultado demonstra proporcionalidade, pelo que basta completar o registo."
         ],
         "debriefQuestions": [
@@ -953,7 +953,7 @@
         "motivations": [
           "A notificação diz apenas «Pontuação insuficiente. Código E-77»: sem fundamentação compreensível e sem canal para a contestar.",
           "A pontuação produz tratamento prejudicial em contextos alheios à recolha dos dados: classificação social proibida pelo artigo 5.º.",
-          "A pontuação cruza histórico social, multas e contactos telefónicos: deve ser reduzida aos dados de que a decisão de habitação precisa."
+          "A pontuação cruza histórico social, multas e contactos telefónicos: deve ser reduzida aos dados de que a decisão de habitação precisa, como o anexo III exige aos sistemas de apoio social de risco elevado."
         ],
         "debriefQuestions": [
           "Por que é proibida a classificação social generalizada em vez de apenas regulada?",
@@ -1029,7 +1029,7 @@
         "consequenceWrong": "Metade da população ignora um segundo anúncio supostamente falso, desta vez sobre uma evacuação. Era verdadeiro.",
         "motivations": [
           "Conteúdo gerado ou manipulado divulgado sem identificação: violação da transparência prevista no artigo 50.º.",
-          "Uma entidade pública que gera conteúdo sintético comete uma prática proibida: o serviço deve ser encerrado, não identificado.",
+          "Uma entidade pública que gera conteúdo sintético comete uma prática proibida: o serviço deve ser encerrado, não identificado: cai no artigo 5.º, não nas obrigações de transparência.",
           "Depois do incidente, 64 % dos cidadãos dizem que não acreditarão em nenhum comunicado: a comunicação municipal tem de ser refeita."
         ],
         "debriefQuestions": [
@@ -1071,7 +1071,7 @@
         "consequenceCorrect": "As câmaras emocionais são retiradas. Os grupos voltam a ser decididos por docentes que falam com os alunos. A rapariga de treze anos regressa à sua turma.",
         "consequenceWrong": "O sistema estende-se aos corredores e à cantina. Os alunos aprendem a fazer a cara «certa» oito horas por dia. A ansiedade escolar duplica. O painel informa: «Clima emocional: ótimo».",
         "motivations": [
-          "As classificações emocionais não são notificadas nem contestáveis: faltam registos, documentação e um canal de reclamação, que é preciso acrescentar.",
+          "As classificações emocionais não são notificadas nem contestáveis: faltam registos, documentação e um canal de reclamação, que é preciso acrescentar, como em qualquer sistema de risco elevado do anexo III, ponto 3.",
           "Inferência de emoções numa instituição de ensino: prática proibida pelo artigo 5.º, salvo exceções que aqui não se aplicam.",
           "Os alunos neurodivergentes e introvertidos acabam sistematicamente nos grupos de risco: o modelo tem de ser recalibrado com dados mais representativos."
         ],
@@ -1149,7 +1149,7 @@
         "consequenceWrong": "O sistema é reforçado. Os protestos caem 70 %. O relatório anual regista uma «melhoria da ordem pública».",
         "motivations": [
           "O sistema produz demasiados falsos positivos e deve ser verificado.",
-          "O problema é a qualidade técnica: com uma taxa de erro mais baixa, auditorias periódicas dos falsos positivos e limiares revistos, o reconhecimento em tempo real torna-se aceitável.",
+          "O problema é a qualidade técnica: com uma taxa de erro mais baixa, auditorias periódicas dos falsos positivos e limiares revistos, o reconhecimento em tempo real torna-se aceitável: é o que o anexo III, ponto 1, exige aos sistemas biométricos.",
           "A identificação biométrica à distância em tempo real em espaços públicos para fins policiais é proibida pelo artigo 5.º, salvo exceções taxativas."
         ],
         "debriefQuestions": [
@@ -1258,7 +1258,7 @@
         "motivations": [
           "É um simples serviço informativo: se errar, a responsabilidade é do cidadão que confiou nele.",
           "O assistente cria confiança: precisa de transparência sobre ser uma máquina, informação correta, canal humano e rastreabilidade. A responsabilidade pela utilização continua na entidade.",
-          "É apenas um problema técnico: basta o fornecedor atualizar o modelo, treiná-lo de novo com as respostas erradas e acrescentar um aviso no fim da conversa, e o serviço pode ficar exatamente como está."
+          "O balcão deve ser desligado até que cada resposta passe por um funcionário: uma entidade pública não pode deixar uma máquina falar de apoios e prazos, e nenhum aviso no fim da conversa o torna aceitável."
         ],
         "debriefQuestions": [
           "Quando se torna um assistente automático uma fonte fiável para o cidadão?",
@@ -1364,7 +1364,7 @@
         "consequenceCorrect": "A plataforma volta a apoiar, não a ditar veredictos. Os docentes podem divergir com fundamentação; as famílias recebem explicações e podem contestar. Recolhem-se apenas os dados necessários.",
         "consequenceWrong": "A pontuação estende-se à orientação e às bolsas. A escola torna-se mais «eficiente». Alguns alunos continuam assinalados sem saber porquê.",
         "motivations": [
-          "É apenas um apoio didático neutro: assinalar riscos só ajuda os docentes, que continuam livres de os ter em conta ou de os ignorar quando falam com a família e com quem estuda no final do período.",
+          "A plataforma deve ser desativada por completo: nenhuma pontuação de risco é admissível sobre alunos menores de idade e, enquanto estiver ligada, a escola não pode garantir que as decisões continuem a ser dos docentes, seja qual for o procedimento acrescentado.",
           "O problema é a comunicação: basta explicar melhor o funcionamento às famílias.",
           "A plataforma afeta oportunidades educativas: é de risco elevado e exige supervisão humana efetiva, minimização de dados, explicabilidade e contestação. Responde a escola que a utiliza."
         ],
@@ -1418,7 +1418,7 @@
         "consequenceCorrect": "A utilização é regulada: limites claros entre redigir e decidir, revisão humana efetiva, rastreabilidade das instruções e resultados e controlo dos dados. Continua útil e deixa de decidir sozinho.",
         "consequenceWrong": "O modelo estende-se a mais processos. A produtividade aumenta. De vez em quando, uma decisão assenta em algo que o modelo simplesmente inventou.",
         "motivations": [
-          "Um modelo geral é apenas uma ferramenta: a utilização interna não precisa de regras particulares, porque o serviço que o emprega continua a ser um serviço como os outros e o fornecedor já publicou as suas condições de utilização e a documentação técnica.",
+          "O modelo geral deve ser retirado dos fluxos internos: enquanto estiver em uso, o serviço não pode excluir que uma decisão assente em algo inventado, e nenhum procedimento de revisão o garante, porque o modelo não explica de onde vem aquilo que produz.",
           "O modelo não é proibido nem automaticamente de risco elevado, mas aqui intervém em decisões sem controlo. Exige revisão humana efetiva, rastreabilidade, limites e dados permitidos. Responde o responsável pela implantação.",
           "Basta um aviso a lembrar que as respostas devem ser verificadas."
         ],

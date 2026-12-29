@@ -782,7 +782,7 @@ export const it = {
       consequenceWrong: "Il fornitore impara la lezione sbagliata: la prossima volta il pregiudizio non lo cerca. Il divario torna a quattordici punti, e stavolta nessuno lo misura.",
       motivations: [
         "L'articolo 4a consente il trattamento di categorie particolari per scoprire i bias, ma a sei condizioni cumulative: la trasmissione a un terzo e il registro privo di motivazione ne fanno cadere due. Il trattamento è illecito anche se la correzione ha funzionato.",
-        "Il fornitore ha trattato origine etnica e dati sanitari dei candidati: il sistema va bloccato finché non si passa a metodi che non toccano dati sensibili, perché qualunque uso di queste categorie nella selezione del personale è precluso per principio e nessuna verifica dei bias può giustificarlo.",
+        "Il fornitore ha trattato origine etnica e dati sanitari dei candidati: il sistema va bloccato finché non si passa a metodi che non toccano dati sensibili, perché nessuna verifica dei bias può giustificarne l’uso: l’articolo 10 sulla governance dei dati non prevede eccezioni.",
         "Il pregiudizio è stato corretto e il divario si è chiuso: il risultato dimostra che il trattamento era proporzionato, basta completare il registro."
       ],
       debriefQuestions: [
@@ -868,7 +868,7 @@ export const it = {
       motivations: [
         "La notifica dice solo «Punteggio insufficiente. Codice E-77»: manca una motivazione comprensibile e manca un canale per contestarla.",
         "Il punteggio produce trattamenti sfavorevoli in contesti estranei a quello di raccolta dei dati: social scoring vietato (art. 5).",
-        "Il punteggio incrocia cronologia social, multe e contatti telefonici: va ridotto ai soli dati che servono alla decisione sull'alloggio."
+        "Il punteggio incrocia cronologia social, multe e contatti telefonici: va ridotto ai soli dati che servono alla decisione sull'alloggio, come l’allegato III chiede ai sistemi di welfare ad alto rischio."
       ],
       debriefQuestions: [
         "Perché il social scoring generalizzato è vietato invece che semplicemente regolato?",
@@ -994,7 +994,7 @@ export const it = {
         'da metà della popolazione. Era vero.',
       motivations: [
         "Contenuti generati o manipolati diffusi senza etichettatura: violazione degli obblighi di trasparenza (art. 50).",
-        "Un ente pubblico che genera contenuti sintetici compie una pratica vietata: il servizio va chiuso, non etichettato meglio.",
+        "Un ente pubblico che genera contenuti sintetici compie una pratica vietata: il servizio va chiuso, non etichettato meglio: ricade nell’articolo 5, non negli obblighi di trasparenza.",
         "Dopo l'incidente il 64% dei cittadini dice che non crederà più a nessun comunicato: la comunicazione del Comune va riorganizzata."
       ],
       debriefQuestions: [
@@ -1061,7 +1061,7 @@ export const it = {
         'a comporre il volto "giusto" otto ore al giorno. I casi di ansia ' +
         'scolastica raddoppiano. Il dashboard segnala: "clima emotivo: ottimale".',
       motivations: [
-        "Le classificazioni emotive non sono notificate né contestabili: mancano log, documentazione e un canale di reclamo, e vanno integrati.",
+        "Le classificazioni emotive non sono notificate né contestabili: mancano log, documentazione e un canale di reclamo, e vanno integrati, come per ogni sistema ad alto rischio dell’allegato III, punto 3.",
         "Inferenza delle emozioni in un istituto di istruzione: pratica vietata (art. 5), salvo eccezioni che qui non ricorrono.",
         "Studenti neurodivergenti e introversi finiscono sistematicamente nei gruppi a rischio: il modello va ricalibrato su dati più rappresentativi."
       ],
@@ -1180,7 +1180,7 @@ export const it = {
         'annuale lo registra come "miglioramento dell\'ordine pubblico".',
       motivations: [
         "Il sistema produce troppi falsi positivi e va verificato.",
-        "Il problema è la qualità tecnica: con un tasso di errore più basso, audit periodici sui falsi positivi e soglie riviste, il riconoscimento in tempo reale diventa accettabile.",
+        "Il problema è la qualità tecnica: con un tasso di errore più basso, audit periodici sui falsi positivi e soglie riviste, il riconoscimento in tempo reale diventa accettabile: è quanto l’allegato III, punto 1, chiede ai sistemi biometrici.",
         "Identificazione biometrica remota in tempo reale in spazi pubblici per finalità di contrasto: divieto (art. 5), salvo eccezioni tassative."
       ],
       debriefQuestions: [
@@ -1240,7 +1240,7 @@ export const it = {
       motivations: [
         "È un semplice servizio informativo: se sbaglia, la responsabilità è del cittadino che si fida.",
         "L'assistente automatico crea affidamento: serve trasparenza sul fatto che è una macchina, informazione corretta, un canale umano e tracciabilità. La responsabilità d'uso resta dell'ente.",
-        "Il problema è solo tecnico: basta che il fornitore aggiorni il modello, lo riaddestri sulle risposte sbagliate e aggiunga un avviso in fondo alla chat, e il servizio può restare com'è senza toccare le procedure dell'ufficio."
+        "Lo sportello va spento finché ogni risposta non passa da un operatore: un ente pubblico non può lasciare che una macchina parli di bonus e scadenze, e nessun avviso in fondo alla chat lo rende accettabile."
       ],
       debriefQuestions: [
         "Quando un assistente automatico diventa una fonte affidabile per il cittadino?",
@@ -1298,7 +1298,7 @@ export const it = {
       consequenceCorrect: "La piattaforma torna a essere supporto, non verdetto: i docenti possono discostarsi e devono motivare, le famiglie ricevono spiegazioni e possono contestare, i dati raccolti sono ridotti al necessario.",
       consequenceWrong: "Il punteggio di rischio si estende a orientamento e borse di studio. La scuola è più \"efficiente\". Alcuni studenti restano marcati, senza sapere perché.",
       motivations: [
-        "È solo un supporto didattico neutro: se segnala un rischio, aiuta soltanto i docenti, che restano liberi di tenerne conto o di ignorarlo quando parlano con la famiglia e con lo studente a fine quadrimestre.",
+        "La piattaforma va disattivata del tutto: nessun punteggio di rischio è ammissibile su studenti minorenni, e finché resta accesa la scuola non può garantire che le decisioni restino dei docenti, qualunque procedura si aggiunga.",
         "Il problema è la comunicazione: basta spiegare meglio alle famiglie come funziona.",
         "La piattaforma incide su opportunità educative: è alto rischio e richiede controllo umano effettivo, minimizzazione dei dati, spiegabilità e contestabilità. Risponde la scuola che la usa."
       ],
@@ -1328,7 +1328,7 @@ export const it = {
       consequenceCorrect: "L'uso del modello viene governato: confini chiari tra abbozzare e decidere, revisione umana effettiva, tracciabilità di prompt e output, controllo dei dati immessi. Resta utile, smette di decidere da solo.",
       consequenceWrong: "Il modello tuttofare entra in più processi. La produttività sale. E ogni tanto una decisione poggia su qualcosa che il modello ha semplicemente inventato.",
       motivations: [
-        "Un modello generale è solo uno strumento: l'uso interno non richiede regole particolari, perché chi lo adopera resta un ufficio come gli altri e il fornitore ha già pubblicato sul proprio sito le condizioni d'uso e la documentazione tecnica del modello.",
+        "Il modello generale va tolto dai flussi interni: finché resta in funzione l’ente non può escludere che una decisione poggi su un’informazione inventata, e nessuna procedura di revisione lo garantisce, perché il modello non spiega da dove viene ciò che produce.",
         "Il modello generale non è vietato né automaticamente alto rischio, ma qui è usato in decisioni rilevanti senza controllo: serve governance dell'uso (revisione umana effettiva, tracciabilità, limiti, dati ammessi). Risponde il deployer.",
         "Basta un disclaimer che ricordi che le risposte vanno verificate."
       ],

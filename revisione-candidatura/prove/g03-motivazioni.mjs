@@ -15,6 +15,26 @@ import { LOCALES, LANGUAGE_CODES } from '../../src/game/i18n/index.ts';
 import { motivationOrder } from '../../src/game/data/motivationOrder.ts';
 
 const lunghezza = (s) => s.normalize('NFC').replace(/\s+/g, ' ').trim().length;
+
+/**
+ * Due scorciatoie che non si vedono contando i caratteri.
+ *
+ * CITAZIONE. Se solo la motivazione attesa nomina una disposizione, «scegli
+ * quella che cita la legge» la individua senza leggerla: valeva in 35
+ * combinazioni su 98, cioè nei cinque fascicoli la cui motivazione attesa
+ * nomina l'articolo 5 o l'articolo 4a. Ora anche un'alternativa nomina la
+ * disposizione di CONTRASTO che la matrice legale del progetto associa al
+ * caso: la lettura resta sbagliata, ma a sbagliare è la norma, che è
+ * l'abilità in gioco.
+ *
+ * MINIMIZZAZIONE. Se entrambe le alternative leggono il caso al ribasso
+ * («è solo tecnico», «basta spiegare meglio») e l'attesa no, scartare le
+ * minimizzanti basta a trovarla: valeva in 12 combinazioni su 98. Ora in quei
+ * fascicoli una delle due alternative è una lettura di ECCESSO — spegnere
+ * tutto — che non minimizza nulla.
+ */
+export const CITAZIONE = /\bart\.|\barticolo\b|\bartikel\b|\bart[íi]culo\b|\bartigo\b|\barticle\b|allegato|annex|annexe|anhang|anexo|bijlage/i;
+export const MINIMIZZA = /\b(solo|soltanto|basta|normale|neutr|just|only|merely|nur|blo[ßs]|s[oó]lo|apenas|alleen|slechts|seulement|simple|semplice)\w*/i;
 const righe = [];
 for (const lang of LANGUAGE_CODES) {
   for (const caso of PLAYABLE_CASES) {
@@ -28,7 +48,10 @@ for (const lang of LANGUAGE_CODES) {
     // dal 29 dicembre 2026 il passo 4 presenta le motivazioni nell'ordine
     // derivato da motivationOrder (vedi quel file).
     const slot = motivationOrder(caso.id).indexOf(atteso);
+    const altre = voci.filter((_, k) => k !== atteso);
     righe.push({ lang, caso: caso.id, fileCode: caso.fileCode, lung, atteso, slot, rango, pariMerito,
+      soloAttesaCita: CITAZIONE.test(voci[atteso]) && !altre.some((x) => CITAZIONE.test(x)),
+      soloAltMinimizza: !MINIMIZZA.test(voci[atteso]) && altre.every((x) => MINIMIZZA.test(x)),
       piuLunga: !pariMerito && lung[atteso] === Math.max(...lung),
       piuCorta: !pariMerito && lung[atteso] === Math.min(...lung) });
   }
@@ -45,6 +68,8 @@ for (const pos of [0, 1, 2]) {
   console.log(`  (indice ${pos} nei dati, non mostrato) : ${percentuale(righe.filter((r) => r.atteso === pos).length)}`);
 }
 console.log(`Pari merito di lunghezza           : ${righe.filter((r) => r.pariMerito).length}`);
+console.log(`Scorciatoia «cita la norma»        : ${percentuale(righe.filter((r) => r.soloAttesaCita).length)}`);
+console.log(`Scorciatoia «scarta le minimizzanti»: ${percentuale(righe.filter((r) => r.soloAltMinimizza).length)}`);
 console.log('\nPer lingua (più lunga / più corta è quella attesa; il caso dà 4,67 su 14):');
 for (const lang of LANGUAGE_CODES) {
   const q = righe.filter((r) => r.lang === lang);

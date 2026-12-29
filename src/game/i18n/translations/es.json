@@ -879,7 +879,7 @@
         "consequenceWrong": "El proveedor aprende la lección equivocada: la próxima vez no buscará el sesgo. La diferencia vuelve a catorce puntos y esta vez nadie la mide.",
         "motivations": [
           "El artículo 4 bis permite tratar categorías especiales para detectar sesgos con seis condiciones acumulativas. La transmisión a terceros y la falta de justificación incumplen dos: el tratamiento es ilícito aunque la corrección funcionara.",
-          "El proveedor trató origen étnico y salud: debe bloquearse el sistema hasta utilizar métodos sin ningún dato sensible, porque cualquier uso de estas categorías en la selección de personal está excluido por principio y ninguna comprobación de sesgos puede justificarlo.",
+          "El proveedor trató origen étnico y salud: debe bloquearse el sistema hasta utilizar métodos sin ningún dato sensible, porque cualquier uso de estas categorías en la selección de personal está excluido por principio y ninguna comprobación de sesgos puede justificarlo: el artículo 10 sobre gobernanza de datos no prevé excepciones.",
           "Se corrigió el sesgo y se cerró la diferencia: el resultado demuestra proporcionalidad, así que basta completar el registro."
         ],
         "debriefQuestions": [
@@ -953,7 +953,7 @@
         "motivations": [
           "La notificación solo dice «Puntuación insuficiente. Código E-77»: ni una explicación comprensible ni un canal para impugnarla.",
           "La puntuación causa un trato perjudicial en contextos ajenos a la recogida de datos: puntuación social prohibida por el artículo 5.",
-          "La puntuación cruza historial social, multas y contactos telefónicos: debe reducirse a los datos que la decisión de vivienda necesita."
+          "La puntuación cruza historial social, multas y contactos telefónicos: debe reducirse a los datos que la decisión de vivienda necesita, como exige el anexo III a los sistemas de bienestar de alto riesgo."
         ],
         "debriefQuestions": [
           "¿Por qué se prohíbe la puntuación social generalizada en vez de limitarse a regularla?",
@@ -1029,7 +1029,7 @@
         "consequenceWrong": "La mitad de la población ignora un segundo anuncio supuestamente falso, esta vez sobre una evacuación. Era verdadero.",
         "motivations": [
           "Se difunde contenido generado o manipulado sin etiqueta: incumplimiento de transparencia según el artículo 50.",
-          "Una entidad pública que genera contenido sintético incurre en una práctica prohibida: el servicio debe cerrarse, no etiquetarse.",
+          "Una entidad pública que genera contenido sintético incurre en una práctica prohibida: el servicio debe cerrarse, no etiquetarse: entra en el artículo 5, no en las obligaciones de transparencia.",
           "Tras el incidente, el 64 % de la ciudadanía dice que ya no creerá ningún comunicado: la comunicación municipal debe rehacerse."
         ],
         "debriefQuestions": [
@@ -1071,7 +1071,7 @@
         "consequenceCorrect": "Se retiran las cámaras emocionales. Los grupos vuelven a decidirlos docentes que hablan con su alumnado. La chica de trece años regresa a su clase.",
         "consequenceWrong": "El sistema se extiende a pasillos y comedor. El alumnado aprende a poner la cara «correcta» ocho horas al día. La ansiedad escolar se duplica. El panel informa: «Clima emocional: óptimo».",
         "motivations": [
-          "Las clasificaciones emocionales no se notifican ni se pueden impugnar: faltan registros, documentación y un canal de reclamación, y hay que incorporarlos.",
+          "Las clasificaciones emocionales no se notifican ni se pueden impugnar: faltan registros, documentación y un canal de reclamación, y hay que incorporarlos, como en cualquier sistema de alto riesgo del anexo III, punto 3.",
           "Inferencia de emociones en un centro educativo: práctica prohibida según el artículo 5, salvo excepciones que aquí no se aplican.",
           "El alumnado neurodivergente e introvertido acaba sistemáticamente en los grupos de riesgo: el modelo debe recalibrarse con datos más representativos."
         ],
@@ -1149,7 +1149,7 @@
         "consequenceWrong": "Se amplía el sistema. Las protestas caen un 70 %. El informe anual lo registra como «mejora del orden público».",
         "motivations": [
           "El sistema produce demasiados falsos positivos y debe comprobarse.",
-          "El problema es la calidad técnica: con una tasa de error más baja, auditorías periódicas de los falsos positivos y umbrales revisados, el reconocimiento en tiempo real resulta aceptable.",
+          "El problema es la calidad técnica: con una tasa de error más baja, auditorías periódicas de los falsos positivos y umbrales revisados, el reconocimiento en tiempo real resulta aceptable: es lo que el anexo III, punto 1, pide a los sistemas biométricos.",
           "La identificación biométrica remota en tiempo real en espacios públicos con fines policiales está prohibida por el artículo 5, salvo excepciones exhaustivas."
         ],
         "debriefQuestions": [
@@ -1258,7 +1258,7 @@
         "motivations": [
           "Es un simple servicio informativo: si falla, responde el ciudadano que confió en él.",
           "El asistente genera confianza: necesita transparencia sobre ser una máquina, información correcta, canal humano y trazabilidad. La responsabilidad del uso corresponde a la entidad.",
-          "Es un problema técnico: basta con que el proveedor actualice el modelo, lo reentrene con las respuestas erróneas y añada un aviso al pie del chat, y el servicio puede seguir exactamente igual."
+          "La ventanilla debe cerrarse hasta que cada respuesta pase por una persona: una administración no puede dejar que una máquina hable de ayudas y plazos, y ningún aviso al pie del chat lo hace aceptable."
         ],
         "debriefQuestions": [
           "¿Cuándo se convierte un asistente automático en una fuente fiable para la ciudadanía?",
@@ -1364,7 +1364,7 @@
         "consequenceCorrect": "La plataforma vuelve a apoyar, no a dictar veredictos. El profesorado puede apartarse justificadamente; las familias reciben explicaciones y pueden recurrir. Se recogen solo los datos necesarios.",
         "consequenceWrong": "La puntuación se extiende a orientación y becas. La escuela es más «eficiente». Parte del alumnado sigue señalado sin saber por qué.",
         "motivations": [
-          "Es solo un apoyo docente neutral: señalar riesgos únicamente ayuda al profesorado, que sigue siendo libre de tenerlos en cuenta o de pasarlos por alto al hablar con la familia y con el alumnado al final del trimestre.",
+          "La plataforma debe desactivarse por completo: ninguna puntuación de riesgo es admisible sobre alumnado menor de edad, y mientras siga encendida la escuela no puede garantizar que las decisiones sigan siendo del profesorado, se añada el procedimiento que se añada.",
           "El problema es de comunicación: basta explicar mejor el funcionamiento a las familias.",
           "La plataforma afecta a oportunidades educativas: es de alto riesgo y exige supervisión humana efectiva, minimización de datos, explicabilidad y recurso. Responde la escuela que la usa."
         ],
@@ -1418,7 +1418,7 @@
         "consequenceCorrect": "Se regula el uso: límites claros entre redactar y decidir, revisión humana efectiva, trazabilidad de instrucciones y salidas y control de datos. Sigue siendo útil y deja de decidir solo.",
         "consequenceWrong": "El modelo se extiende a más procesos. Aumenta la productividad. De vez en cuando, una decisión se basa en algo que el modelo simplemente inventó.",
         "motivations": [
-          "Un modelo general es solo una herramienta: su uso interno no necesita reglas particulares, porque la oficina que lo emplea sigue siendo una oficina como las demás y el proveedor ya ha publicado sus condiciones de uso y su documentación técnica.",
+          "El modelo general debe retirarse de los flujos internos: mientras siga en uso, la oficina no puede descartar que una decisión se apoye en algo inventado, y ningún procedimiento de revisión lo garantiza, porque el modelo no explica de dónde viene lo que produce.",
           "El modelo no está prohibido ni es automáticamente de alto riesgo, pero aquí interviene en decisiones sin control. Necesita revisión humana efectiva, trazabilidad, límites y datos permitidos. Responde quien lo despliega.",
           "Basta un aviso que recuerde comprobar las respuestas."
         ],

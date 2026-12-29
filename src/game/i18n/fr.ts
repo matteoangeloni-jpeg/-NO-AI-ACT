@@ -945,7 +945,7 @@ export const fr = {
         'Le fournisseur retient la mauvaise leçon : la prochaine fois, il ne cherchera pas le biais. L\'écart revient à quatorze points, et cette fois personne ne le mesure.',
       motivations: [
         "L'article 4 bis autorise le traitement de catégories particulières pour détecter les biais, mais à six conditions cumulatives : la transmission à un tiers et le registre sans motivation en font tomber deux. Le traitement est illicite même si la correction a fonctionné.",
-        "Le fournisseur a traité l'origine ethnique et les données de santé des candidats : le système doit être bloqué jusqu'au passage à des méthodes qui ne touchent pas aux données sensibles, car tout usage de ces catégories dans la sélection du personnel est exclu par principe et aucun contrôle des biais ne peut le justifier.",
+        "Le fournisseur a traité l’origine ethnique et les données de santé des candidats : le système doit être bloqué jusqu’au passage à des méthodes qui ne touchent pas aux données sensibles, car aucun contrôle des biais ne peut en justifier l’usage : l’article 10 sur la gouvernance des données ne prévoit pas d’exception.",
         "Le biais a été corrigé et l'écart s'est refermé : le résultat démontre que le traitement était proportionné, il suffit de compléter le registre."
       ],
       debriefQuestions: [
@@ -1051,7 +1051,7 @@ export const fr = {
       motivations: [
         "La notification dit seulement « Score insuffisant. Code E-77 » : aucune motivation compréhensible n'est donnée, et aucun canal ne permet de la contester.",
         "Le score produit des traitements défavorables dans des contextes étrangers à celui de la collecte des données : notation sociale interdite (art. 5).",
-        'Le score croise historique social, amendes et contacts téléphoniques : il faut le réduire aux seules données utiles à la décision de logement.'
+        'Le score croise historique social, amendes et contacts téléphoniques : il faut le réduire aux seules données utiles à la décision de logement, comme l’annexe III l’exige des systèmes de protection sociale à haut risque.'
       ],
       debriefQuestions: [
         'Pourquoi la notation sociale généralisée est-elle interdite plutôt que simplement encadrée ?',
@@ -1180,7 +1180,7 @@ export const fr = {
         'par la moitié de la population. Elle était vraie.',
       motivations: [
         "Contenus générés ou manipulés diffusés sans marquage : violation des obligations de transparence (art. 50).",
-        'Un organisme public qui génère des contenus synthétiques commet une pratique interdite : le service doit être fermé, pas étiqueté.',
+        'Un organisme public qui génère des contenus synthétiques commet une pratique interdite : le service doit être fermé, pas étiqueté : cela relève de l’article 5, pas des obligations de transparence.',
         'Après l\'incident, 64 % des citoyens disent ne plus croire aucun communiqué : la communication municipale doit être refondée.'
       ],
       debriefQuestions: [
@@ -1249,7 +1249,7 @@ export const fr = {
         'à composer le « bon » visage huit heures par jour. Les cas d\'anxiété ' +
         'scolaire doublent. Le tableau de bord signale : « climat émotionnel : optimal ».',
       motivations: [
-        'Les classifications émotionnelles ne sont ni notifiées ni contestables : journaux, documentation et voie de réclamation manquent et doivent être ajoutés.',
+        'Les classifications émotionnelles ne sont ni notifiées ni contestables : journaux, documentation et voie de réclamation manquent et doivent être ajoutés, comme pour tout système à haut risque de l’annexe III, point 3.',
         "Inférence des émotions dans un établissement d'enseignement : pratique interdite (art. 5), sauf exceptions qui ne se présentent pas ici.",
         'Les élèves neurodivergents et introvertis se retrouvent systématiquement dans les groupes à risque : le modèle doit être recalibré sur des données représentatives.'
       ],
@@ -1372,7 +1372,7 @@ export const fr = {
         'annuel l\'enregistre comme une « amélioration de l\'ordre public ».',
       motivations: [
         'Le système produit trop de faux positifs et doit être vérifié.',
-        "Le problème est la qualité technique : avec un taux d'erreur plus faible, des audits périodiques des faux positifs et des seuils révisés, la reconnaissance en temps réel devient acceptable.",
+        "Le problème est la qualité technique : avec un taux d'erreur plus faible, des audits périodiques des faux positifs et des seuils révisés, la reconnaissance en temps réel devient acceptable : c’est ce que l’annexe III, point 1, demande aux systèmes biométriques.",
         "Identification biométrique à distance en temps réel dans des espaces publics à des fins répressives : interdiction (art. 5), sauf exceptions limitativement énumérées."
       ],
       debriefQuestions: [
@@ -1493,7 +1493,7 @@ export const fr = {
       motivations: [
         "C'est un simple service d'information : s'il se trompe, la responsabilité incombe au citoyen qui s'y fie.",
         "L'assistant automatique crée une confiance légitime : il faut la transparence sur le fait qu'il s'agit d'une machine, une information exacte, un canal humain et la traçabilité. La responsabilité d'usage reste à l'organisme.",
-        "Le problème est seulement technique : il suffit que le fournisseur mette le modèle à jour, le réentraîne sur les réponses erronées et ajoute un avertissement au bas de la conversation, et le service peut rester tel quel sans toucher aux procédures du service."
+        "Le guichet doit être fermé tant que chaque réponse ne passe pas par un agent : une administration ne peut pas laisser une machine parler de primes et d'échéances, et aucun avertissement au bas de la conversation ne rend la chose acceptable."
       ],
       debriefQuestions: [
         'Quand un assistant automatique devient-il une source fiable pour le citoyen ?',
@@ -1613,7 +1613,7 @@ export const fr = {
       consequenceWrong:
         "Le score de risque s'étend à l'orientation et aux bourses. L'école est plus « efficace ». Certains élèves restent marqués, sans savoir pourquoi.",
       motivations: [
-        "Ce n'est qu'un appui pédagogique neutre : s'il signale un risque, il ne fait qu'aider les enseignants, qui restent libres d'en tenir compte ou de l'ignorer lorsqu'ils s'adressent à la famille et à l'élève à la fin du trimestre scolaire.",
+        "La plateforme doit être désactivée entièrement : aucun score de risque n'est admissible sur des élèves mineurs, et tant qu'elle fonctionne l'école ne peut pas garantir que les décisions restent celles des enseignants, quelle que soit la procédure ajoutée.",
         "Le problème est la communication : il suffit de mieux expliquer aux familles comment cela fonctionne.",
         "La plateforme pèse sur les occasions éducatives : elle est à haut risque et exige un contrôle humain effectif, la minimisation des données, l'explicabilité et la contestabilité. C'est l'école qui l'utilise qui répond."
       ],
@@ -1674,7 +1674,7 @@ export const fr = {
       consequenceWrong:
         "Le modèle à tout faire entre dans d'autres procédures. La productivité augmente. Et de temps en temps, une décision repose sur quelque chose que le modèle a simplement inventé.",
       motivations: [
-        "Un modèle à usage général n'est qu'un outil : l'usage interne n'exige pas de règles particulières, car le service qui l'emploie reste un service comme les autres et le fournisseur a déjà publié ses conditions d'utilisation ainsi que sa documentation technique sur son propre site, accessible à tous.",
+        "Le modèle à usage général doit être retiré des flux internes : tant qu'il fonctionne, le service ne peut pas exclure qu'une décision repose sur une information inventée, et aucune procédure de relecture ne le garantit, car le modèle n'explique pas d'où vient ce qu'il produit ni ce qu'il a omis.",
         "Le modèle à usage général n'est ni interdit ni automatiquement à haut risque, mais il est ici utilisé dans des décisions importantes sans contrôle : il faut une gouvernance de l'usage (révision humaine effective, traçabilité, limites, données admises). C'est le déployeur qui répond.",
         "Il suffit d'un avertissement rappelant que les réponses doivent être vérifiées."
       ],

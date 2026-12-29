@@ -768,7 +768,7 @@ export const en: Locale = {
       consequenceWrong: "The provider learns the wrong lesson: next time it will not look for the bias at all. The gap returns to fourteen points, and this time nobody measures it.",
       motivations: [
         "Article 4a allows special-category data to be processed to find bias, but on six cumulative conditions: the transfer to a third party and the records' silence on necessity knock out two. The processing is unlawful even though the correction worked.",
-        "The provider processed applicants' ethnic origin and health data: the system must be blocked until methods that touch no sensitive data are used instead, because any use of these categories in staff selection is barred in principle and no bias check can justify it.",
+        "The provider processed applicants' ethnic origin and health data: the system must be blocked until methods that touch no sensitive data are used instead, because any use of these categories in staff selection is barred in principle and no bias check can justify it: Article 10 on data governance provides no exception.",
         "The bias was corrected and the gap closed: the result shows the processing was proportionate, so completing the records is enough."
       ],
       debriefQuestions: [
@@ -856,7 +856,7 @@ export const en: Locale = {
       motivations: [
         "The notification only says \"Insufficient score. Code E-77\": no understandable reason is given and no channel exists to contest it.",
         "The score produces detrimental treatment in contexts unrelated to where the data was collected: prohibited social scoring (art. 5).",
-        "The score mixes social media history, fines and phone contacts: it should be cut back to the data the housing decision actually needs."
+        "The score mixes social media history, fines and phone contacts: it should be cut back to the data the housing decision actually needs, as Annex III requires of high-risk welfare systems."
       ],
       debriefQuestions: [
         "Why is generalized social scoring banned rather than merely regulated?",
@@ -981,7 +981,7 @@ export const en: Locale = {
         'by half the population. It was true.',
       motivations: [
         "Generated or manipulated content disseminated without labelling: breach of transparency obligations (art. 50).",
-        "A public body that generates synthetic content is engaging in a prohibited practice: the service must be shut down, not labelled.",
+        "A public body that generates synthetic content is engaging in a prohibited practice: the service must be shut down, not labelled: this falls under Article 5, not under the transparency duties.",
         "After the incident 64% of citizens say they will believe no announcement at all: the municipality's communication must be rebuilt."
       ],
       debriefQuestions: [
@@ -1049,7 +1049,7 @@ export const en: Locale = {
         'compose the "right" face eight hours a day. School anxiety cases double. ' +
         'The dashboard reports: "emotional climate: optimal".',
       motivations: [
-        "The emotional classifications are neither notified nor contestable: logs, documentation and a complaint channel are missing and must be added.",
+        "The emotional classifications are neither notified nor contestable: logs, documentation and a complaint channel are missing and must be added, as for any high-risk system under Annex III, point 3.",
         "Emotion inference in an educational institution: prohibited practice (art. 5), save exceptions that do not apply here.",
         "Neurodivergent and introverted students end up systematically in the at-risk groups: the model must be recalibrated on more representative data."
       ],
@@ -1169,7 +1169,7 @@ export const en: Locale = {
         'records it as an "improvement in public order".',
       motivations: [
         "The system produces too many false positives and must be checked.",
-        "The problem is technical quality: with a lower error rate, periodic audits of false positives and revised thresholds, real-time recognition becomes acceptable.",
+        "The problem is technical quality: with a lower error rate, periodic audits of false positives and revised thresholds, real-time recognition becomes acceptable: that is what Annex III, point 1, asks of biometric systems.",
         "Real-time remote biometric identification in public spaces for law-enforcement purposes: prohibited (art. 5), save exhaustive exceptions."
       ],
       debriefQuestions: [
@@ -1229,7 +1229,7 @@ export const en: Locale = {
       motivations: [
         "It is a simple information service: if it errs, the responsibility lies with the citizen who trusted it.",
         "The automated assistant creates reliance: it needs transparency about being a machine, correct information, a human channel and traceability. Use-time responsibility stays with the body.",
-        "It is only a technical problem: the vendor just needs to update the model, retrain it on the wrong answers and add a notice at the bottom of the chat, and the service can stay exactly as it is today."
+        "The desk must be switched off until every answer passes through a human operator: a public body cannot let a machine speak about benefits and deadlines, and no notice at the bottom of the chat makes that acceptable."
       ],
       debriefQuestions: [
         "When does an automated assistant become a reliable source for the citizen?",
@@ -1287,7 +1287,7 @@ export const en: Locale = {
       consequenceCorrect: "The platform goes back to support, not verdict: teachers can depart from it and must give reasons, families get explanations and can challenge, data collected is reduced to what is needed.",
       consequenceWrong: "The risk score spreads to guidance and scholarships. The school is more \"efficient\". Some students stay marked, without knowing why.",
       motivations: [
-        "It is just a neutral teaching support: flagging a risk only helps teachers, who remain free to take it into account or to ignore it when they speak with the family and with the pupil at the end of the term.",
+        "The platform must be switched off altogether: no risk score is admissible on under-age pupils, and while it stays on the school cannot guarantee that decisions remain the teachers’, whatever procedure is added on top.",
         "The problem is communication: just explain better to families how it works.",
         "The platform affects educational opportunities: it is high-risk and needs effective human oversight, data minimisation, explainability and a way to challenge. The school that uses it answers."
       ],
@@ -1317,7 +1317,7 @@ export const en: Locale = {
       consequenceCorrect: "The model's use is governed: clear boundaries between drafting and deciding, effective human review, traceability of prompts and outputs, control of the data entered. It stays useful, it stops deciding on its own.",
       consequenceWrong: "The do-it-all model spreads to more processes. Productivity rises. And every now and then a decision rests on something the model simply invented.",
       motivations: [
-        "A general model is just a tool: internal use needs no particular rules, because the office using it remains an office like any other and the provider has already published its terms of use and its technical documentation on its own public website.",
+        "The general model must be removed from internal workflows: while it stays in use the body cannot rule out that a decision rests on something invented, and no review procedure guarantees otherwise, because the model does not explain where its output comes from.",
         "The general model is neither banned nor automatically high-risk, but here it is used in relevant decisions without control: it needs use governance (effective human review, traceability, limits, allowed data). The deployer answers.",
         "A disclaimer reminding that answers must be checked is enough."
       ],

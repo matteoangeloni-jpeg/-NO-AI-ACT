@@ -5,6 +5,8 @@ import { LOCALES, LANGUAGE_CODES } from '../src/game/i18n';
 import type { Locale } from '../src/game/i18n';
 import { PLAYABLE_CASES } from '../src/game/data/cases';
 import { motivationOrder } from '../src/game/data/motivationOrder';
+// @ts-expect-error prova ripetibile in ESM: le due espressioni stanno lì, non qui.
+import { CITAZIONE, MINIMIZZA } from '../revisione-candidatura/prove/g03-motivazioni.mjs';
 
 /**
  * LA MOTIVAZIONE GIUSTA NON SI RICONOSCE DALLA FORMA (difetto G03).
@@ -69,6 +71,83 @@ describe('G03 · la motivazione attesa non si riconosce dalla lunghezza', () => 
       }
       expect(colpi, `${lang}: la più corta è quella attesa troppe volte`).toBeLessThanOrEqual(SOGLIA);
     }
+  });
+});
+
+describe('G03 · la motivazione attesa non si riconosce dal lessico', () => {
+  /**
+   * DUE SCORCIATOIE CHE NON SI VEDONO CONTANDO I CARATTERI.
+   *
+   * «Scegli quella che cita la legge»: in cinque fascicoli solo la motivazione
+   * attesa nominava una disposizione (art. 5, art. 4a) — 35 combinazioni su 98,
+   * e dove valeva era infallibile. Ora anche un'alternativa nomina la
+   * disposizione di contrasto che docs/v5/LEGAL_LEARNING_MATRIX.md associa al
+   * caso: l'allegato III dove l'attesa dice art. 5, l'art. 5 dove l'attesa dice
+   * art. 50, l'art. 10 dove l'attesa dice art. 4a. Sbagliare la norma giusta è
+   * esattamente l'errore che il gioco deve poter misurare.
+   *
+   * «Scarta quelle che minimizzano»: in AX-115, AX-128 e AX-134 entrambe le
+   * alternative leggevano il caso al ribasso. Ora una delle due è una lettura di
+   * eccesso — spegnere tutto — che il gioco già conosce come decisione parziale.
+   */
+  const motivazioniDi = (lang: (typeof LANGUAGE_CODES)[number], id: string): string[] =>
+    motivazioni(LOCALES[lang], id);
+
+  it('la citazione di una disposizione non individua la motivazione attesa', () => {
+    const colpi: string[] = [];
+    for (const lang of LANGUAGE_CODES) {
+      for (const caso of PLAYABLE_CASES) {
+        const m = motivazioniDi(lang, caso.id);
+        const attesa = m[caso.correctMotivation] ?? '';
+        const altre = m.filter((_: string, k: number) => k !== caso.correctMotivation);
+        if ((CITAZIONE as RegExp).test(attesa) && !altre.some((x: string) => (CITAZIONE as RegExp).test(x))) {
+          colpi.push(`${lang} ${caso.fileCode}`);
+        }
+      }
+    }
+    expect(colpi, `solo l’attesa cita una disposizione: ${colpi.join(', ')}`).toEqual([]);
+  });
+
+  it('scartare le letture minimizzanti non individua la motivazione attesa', () => {
+    const colpi: string[] = [];
+    for (const lang of LANGUAGE_CODES) {
+      for (const caso of PLAYABLE_CASES) {
+        const m = motivazioniDi(lang, caso.id);
+        const attesa = m[caso.correctMotivation] ?? '';
+        const altre = m.filter((_: string, k: number) => k !== caso.correctMotivation);
+        if (!(MINIMIZZA as RegExp).test(attesa) && altre.every((x: string) => (MINIMIZZA as RegExp).test(x))) {
+          colpi.push(`${lang} ${caso.fileCode}`);
+        }
+      }
+    }
+    expect(colpi, `entrambe le alternative minimizzano: ${colpi.join(', ')}`).toEqual([]);
+  });
+});
+
+describe('G03 · le motivazioni stanno nel bottone che le mostra', () => {
+  /**
+   * Riscrivere le alternative le ha fatte crescere, e il passo 4 le mostra in
+   * un bottone alto 92 px, largo 880, con il testo a 13,5 px e a capo a 800:
+   * quattro righe. Il 29 dicembre 2026 tre motivazioni di AX-163 sono arrivate
+   * a 360, 395 e 409 caratteri — cinque righe — e in olandese il blocco
+   * sarebbe uscito dal bottone, come era già successo nel rapporto (G10).
+   *
+   * 340 caratteri è il budget di quelle quattro righe. È una soglia
+   * conservativa su una stima: la misura vera la fa `smoke:all` gruppo
+   * `visual`, che confronta i riquadri disegnati in tutte e sette le lingue.
+   */
+  const BUDGET = 340;
+
+  it('nessuna motivazione supera il budget di quattro righe', () => {
+    const lunghe: string[] = [];
+    for (const lang of LANGUAGE_CODES) {
+      for (const caso of PLAYABLE_CASES) {
+        motivazioni(LOCALES[lang], caso.id).forEach((m: string, k: number) => {
+          if (m.length > BUDGET) lunghe.push(`${lang} ${caso.fileCode}[${k}]: ${m.length} caratteri`);
+        });
+      }
+    }
+    expect(lunghe, lunghe.join('\n')).toEqual([]);
   });
 });
 

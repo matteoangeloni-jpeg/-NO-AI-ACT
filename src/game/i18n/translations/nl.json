@@ -879,7 +879,7 @@
         "consequenceWrong": "De aanbieder leert de verkeerde les: de volgende keer zoekt hij helemaal niet naar bias. Het verschil keert terug naar veertien procentpunten en deze keer meet niemand het.",
         "motivations": [
           "Artikel 4 bis staat verwerking van bijzondere persoonsgegevens toe om bias op te sporen, maar onder zes cumulatieve voorwaarden. Doorgifte aan een derde partij en ontbrekende vastlegging van de noodzaak schenden er twee. De verwerking is onrechtmatig, ook als de correctie werkte.",
-          "De aanbieder verwerkte gegevens over etnische afkomst en gezondheid van sollicitanten. Het systeem moet worden geblokkeerd totdat uitsluitend methoden zonder gevoelige gegevens worden gebruikt, want elk gebruik van deze categorieën bij personeelsselectie is in beginsel uitgesloten en geen enkele controle op vooringenomenheid kan dat rechtvaardigen.",
+          "De aanbieder verwerkte gegevens over etnische afkomst en gezondheid van sollicitanten. Het systeem moet worden geblokkeerd totdat uitsluitend methoden zonder gevoelige gegevens worden gebruikt, want geen enkele controle op vooringenomenheid rechtvaardigt dat gebruik: artikel 10 over datagovernance voorziet geen uitzondering.",
           "De bias is gecorrigeerd en de kloof is verdwenen. Dat resultaat toont aan dat de verwerking evenredig was; het aanvullen van het register volstaat."
         ],
         "debriefQuestions": [
@@ -953,7 +953,7 @@
         "motivations": [
           "De kennisgeving zegt alleen «Score onvoldoende. Code E-77»: er wordt geen begrijpelijke motivering gegeven en er is geen kanaal om die aan te vechten.",
           "De score veroorzaakt nadelige behandeling in een context die losstaat van de verzameling van de gegevens. Dit is verboden sociale scoring, artikel 5.",
-          "De score mengt socialemediageschiedenis, boetes en telefooncontacten: hij moet worden beperkt tot de gegevens die het woningbesluit nodig heeft."
+          "De score mengt socialemediageschiedenis, boetes en telefooncontacten: hij moet worden beperkt tot de gegevens die het woningbesluit nodig heeft, zoals bijlage III van sociale systemen met een hoog risico verlangt."
         ],
         "debriefQuestions": [
           "Waarom wordt algemene sociale scoring verboden in plaats van alleen gereguleerd?",
@@ -1029,7 +1029,7 @@
         "consequenceWrong": "Een tweede misleidend vormgegeven aankondiging, deze keer over een evacuatie, wordt door de helft van de bevolking genegeerd. De inhoud was waar.",
         "motivations": [
           "Gegenereerde of gemanipuleerde inhoud wordt zonder aanduiding verspreid. Dat schendt de transparantieverplichtingen van artikel 50.",
-          "Een overheidsinstantie die synthetische inhoud maakt, pleegt een verboden praktijk: de dienst moet stoppen, niet beter worden gelabeld.",
+          "Een overheidsinstantie die synthetische inhoud maakt, pleegt een verboden praktijk: de dienst moet stoppen, niet beter worden gelabeld: dit valt onder artikel 5, niet onder de transparantieverplichtingen.",
           "Na het incident zegt 64% van de burgers geen enkel bericht meer te geloven: de communicatie van de gemeente moet opnieuw worden opgebouwd."
         ],
         "debriefQuestions": [
@@ -1071,7 +1071,7 @@
         "consequenceCorrect": "De emotiecamera’s worden verwijderd. Docenten bepalen groepen weer door met hun leerlingen te praten. Het meisje van dertien keert terug naar haar klas.",
         "consequenceWrong": "Het systeem wordt uitgebreid naar gangen en kantine. Leerlingen leren acht uur per dag het „juiste” gezicht op te zetten. Angstklachten op school verdubbelen. Het dashboard meldt: „Emotioneel klimaat: optimaal.”",
         "motivations": [
-          "De emotionele indelingen worden niet meegedeeld en zijn niet aanvechtbaar: logboeken, documentatie en een klachtenkanaal ontbreken en moeten erbij.",
+          "De emotionele indelingen worden niet meegedeeld en zijn niet aanvechtbaar: logboeken, documentatie en een klachtenkanaal ontbreken en moeten erbij, zoals bij elk systeem met een hoog risico uit bijlage III, punt 3.",
           "Emoties afleiden in een onderwijsinstelling is verboden, artikel 5. De uitzonderingen zijn hier niet van toepassing.",
           "Neurodivergente en introverte leerlingen belanden stelselmatig in de risicogroepen: het model moet opnieuw worden afgesteld op representatievere gegevens."
         ],
@@ -1149,7 +1149,7 @@
         "consequenceWrong": "Het systeem wordt uitgebreid. Het aantal demonstraties daalt met 70%. Het jaarverslag noemt dit een „verbetering van de openbare orde”.",
         "motivations": [
           "Het systeem geeft te veel fout-positieve resultaten en moet worden gecontroleerd.",
-          "Het probleem is de technische kwaliteit: met een lager foutpercentage, periodieke controles van de fout-positieve resultaten en bijgestelde drempelwaarden wordt herkenning in real time aanvaardbaar.",
+          "Het probleem is de technische kwaliteit: met een lager foutpercentage, periodieke controles van de fout-positieve resultaten en bijgestelde drempelwaarden wordt herkenning in real time aanvaardbaar: dat is wat bijlage III, punt 1, van biometrische systemen vraagt.",
           "Biometrische identificatie op afstand in real time, in voor het publiek toegankelijke ruimten en voor rechtshandhaving, is verboden volgens artikel 5, behoudens limitatieve uitzonderingen."
         ],
         "debriefQuestions": [
@@ -1258,7 +1258,7 @@
         "motivations": [
           "Het is een eenvoudige informatiedienst. Als die zich vergist, is de burger die erop vertrouwde verantwoordelijk.",
           "De automatische assistent wekt vertrouwen. Nodig zijn transparantie over de machine, juiste informatie, menselijk contact en traceerbaarheid. De instantie blijft verantwoordelijk voor het gebruik.",
-          "Dit is uitsluitend een technisch probleem. De leverancier hoeft alleen het model bij te werken, het opnieuw te trainen op de verkeerde antwoorden en een melding onder het chatvenster te zetten, dan kan de dienst precies zo blijven."
+          "Het loket moet dicht totdat elk antwoord via een medewerker gaat: een overheidsinstantie kan een machine niet over toeslagen en termijnen laten spreken, en geen enkele melding onder het chatvenster maakt dat aanvaardbaar."
         ],
         "debriefQuestions": [
           "Wanneer wordt een geautomatiseerde assistent een bron waarop de burger vertrouwt?",
@@ -1364,7 +1364,7 @@
         "consequenceCorrect": "Het platform wordt weer ondersteuning in plaats van een oordeel: docenten kunnen afwijken en moeten dat motiveren, gezinnen krijgen uitleg en kunnen bezwaar maken, en gegevensverzameling wordt tot het noodzakelijke beperkt.",
         "consequenceWrong": "De risicoscore verspreidt zich naar begeleiding en beurzen. De school wordt efficiënter. Sommige leerlingen blijven gemarkeerd zonder te weten waarom.",
         "motivations": [
-          "Het is slechts een neutraal leerhulpmiddel. Een risico signaleren helpt docenten alleen maar; zij blijven vrij om er rekening mee te houden of het te negeren wanneer zij aan het eind van het trimester met het gezin en met de leerling spreken.",
+          "Het platform moet volledig worden uitgezet: een risicoscore op minderjarige leerlingen is niet toelaatbaar, en zolang het aanstaat kan de school niet garanderen dat de beslissingen bij de docenten blijven, welke procedure er ook bij komt.",
           "Het probleem is communicatie. Een betere uitleg aan gezinnen over de werking volstaat.",
           "Het platform beïnvloedt onderwijskansen. Het heeft een hoog risico en vereist effectief menselijk toezicht, gegevensminimalisatie, uitleg en bezwaar. De school die het gebruikt, blijft verantwoordelijk."
         ],
@@ -1418,7 +1418,7 @@
         "consequenceCorrect": "Het modelgebruik krijgt regels: duidelijke grenzen tussen concepten schrijven en beslissen, effectieve menselijke beoordeling, traceerbare prompts en uitvoer, en controle van ingevoerde gegevens. Het blijft nuttig en stopt met zelfstandig beslissen.",
         "consequenceWrong": "Het model dat alles doet verspreidt zich naar meer processen. De productiviteit stijgt. Af en toe berust een beslissing op iets wat het model eenvoudigweg heeft verzonnen.",
         "motivations": [
-          "Een algemeen model is slechts een hulpmiddel. Voor intern gebruik zijn geen bijzondere regels nodig, want de dienst die het inzet blijft een dienst zoals alle andere, en de aanbieder heeft zijn gebruiksvoorwaarden en de technische documentatie al op de eigen website gepubliceerd, zodat de instantie daarop kan vertrouwen.",
+          "Het algemene model moet uit de interne processen worden gehaald: zolang het in gebruik is, kan de dienst niet uitsluiten dat een beslissing op iets verzonnens berust, en geen enkele controleprocedure waarborgt dat, omdat het model niet uitlegt waar zijn uitvoer vandaan komt en wat het heeft weggelaten.",
           "Het algemene model is niet verboden en niet automatisch hoog risico. Hier beïnvloedt het relevante beslissingen zonder controle. Nodig is gebruiksgovernance: effectieve menselijke beoordeling, traceerbaarheid, grenzen en toegestane gegevens. De gebruiksverantwoordelijke blijft verantwoordelijk.",
           "Een disclaimer dat antwoorden moeten worden gecontroleerd, is voldoende."
         ],
