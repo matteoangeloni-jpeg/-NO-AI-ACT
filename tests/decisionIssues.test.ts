@@ -34,8 +34,14 @@ describe('v0.5 — tassonomia delle fragilità decisionali', () => {
     expect(decisionIssues(r).primary).toBeNull();
   });
 
+  // G05: l'esempio era `subject: 'deployer'` su un fascicolo che attende
+  // «autorita». Le due voci descrivono lo stesso soggetto (art. 3, punto 4:
+  // il deployer può essere un'autorità pubblica), quindi quella non è più una
+  // risposta sbagliata e non può fare da esempio di errore. Il soggetto
+  // sbagliato qui è il responsabile umano designato, che in nessun fascicolo
+  // è il titolare degli obblighi.
   it('soggetto errato produce wrong_responsible_subject', () => {
-    const r = evaluateReport(input('case_scoring', { subject: 'deployer' }));
+    const r = evaluateReport(input('case_scoring', { subject: 'responsabile_umano' }));
     expect(r.outcome).toBe('contestabile');
     expect(decisionIssues(r).primary).toBe('wrong_responsible_subject');
   });
@@ -61,7 +67,7 @@ describe('v0.5 — tassonomia delle fragilità decisionali', () => {
   });
 
   it('le chiavi di analisi seguono esito e fragilità', () => {
-    const r = evaluateReport(input('case_scoring', { subject: 'deployer' }));
+    const r = evaluateReport(input('case_scoring', { subject: 'responsabile_umano' }));
     const keys = decisionAnalysisKeys(r);
     expect(keys.outcome).toBe('contestabile');
     expect(keys.issue).toBe('wrong_responsible_subject');
