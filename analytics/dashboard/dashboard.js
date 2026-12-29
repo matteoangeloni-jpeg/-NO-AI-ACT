@@ -52,7 +52,9 @@ function renderFirstRun(){
  for(const [name,event] of steps){
   const present=has(total,event),value=present?sum(total,event):null;
   body.push([name,present?fmt.format(value):'n.d.',value!==null&&previous!==null?ratio(value,previous):'n.d.']);
-  if(value!==null)previous=value;
+  // Un gradino assente azzera il confronto: tenere il valore precedente
+  // farebbe paragonare due gradini non adiacenti e il numero sembrerebbe vero.
+  previous=value;
  }
  table($('ftue-funnel'),['Gradino','Osservazioni','Passaggio dal gradino precedente'],body,'Un gradino n.d. interrompe il confronto invece di valere zero.');
  bars($('ftue-time'),byEvent('durationBucket','first_case_opened'));

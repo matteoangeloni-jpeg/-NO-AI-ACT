@@ -66,8 +66,13 @@ function installInterfaceSignals(): void {
   // Perdita del contesto WebGL: è il guasto di rendering che si può riconoscere
   // davvero, invece di dedurlo dal testo di un messaggio d'errore.
   document.addEventListener('webglcontextlost', () => AnalyticsSystem.interfaceError('render'), true);
-  if (StateManager.reducedMotion) AnalyticsSystem.accessibilityUsed('reduced_motion');
-  if (StateManager.textSpeed === 'instant') AnalyticsSystem.accessibilityUsed('instant_text');
+  // Le impostazioni persistenti si rileggono a ogni inizio sessione, non una
+  // volta all'avvio della pagina: una impostazione tenuta accesa vale in tutte
+  // le sessioni, e la deduplica per sessione resta l'unica regola.
+  AnalyticsSystem.setAccessibilityProbe(() => [
+    ...(StateManager.reducedMotion ? ['reduced_motion' as const] : []),
+    ...(StateManager.textSpeed === 'instant' ? ['instant_text' as const] : [])
+  ]);
   StateManager.on('reduced-motion-changed', (reduced: unknown) => {
     if (reduced === true) AnalyticsSystem.accessibilityUsed('reduced_motion');
   });
@@ -76,9 +81,11 @@ function installInterfaceSignals(): void {
   });
   document.getElementById('reading-toggle')?.addEventListener('click',
     () => AnalyticsSystem.accessibilityUsed('reading_layer'));
-  window.addEventListener('keydown', (event: KeyboardEvent) => {
-    if (event.key === 'Tab') AnalyticsSystem.accessibilityUsed('keyboard_navigation');
-  }, { passive: true });
+  // `keyboard_navigation` resta nel vocabolario ma senza emettitore: la prima
+  // versione contava ogni pressione di Tab, cioè la navigazione ordinaria da
+  // tastiera, e la faceva figurare come attivazione di un'impostazione di
+  // accessibilità. Il riquadro e l'informativa dicono «impostazioni»: meglio un
+  // valore non usato di un valore che conta un'altra cosa.
 }
 installInterfaceSignals();
 if (import.meta.env.DEV) {

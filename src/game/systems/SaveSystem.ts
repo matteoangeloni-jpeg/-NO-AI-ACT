@@ -11,9 +11,27 @@ import { saveStorageKey } from './saveNamespace';
  * deve dipendere dalla telemetria, né trascinarla nei test che la usano.
  */
 let storageFailureReporter: (() => void) | undefined;
-export function onStorageFailure(report: () => void): void { storageFailureReporter = report; }
+/**
+ * TEL-01 · `StateManager` si inizializza all'import, quindi `load()` gira prima
+ * che `main.ts` registri il destinatario: senza coda, un salvataggio corrotto o
+ * uno storage negato all'avvio — il momento in cui il guasto è più probabile —
+ * non sarebbe mai stato segnalato. I guasti arretrati si contano fino a otto e
+ * partono appena il destinatario esiste.
+ */
+let pendingStorageFailures = 0;
+const MAX_PENDING_FAILURES = 8;
+export function onStorageFailure(report: () => void): void {
+  storageFailureReporter = report;
+  const arretrati = pendingStorageFailures;
+  pendingStorageFailures = 0;
+  for (let i = 0; i < arretrati; i++) reportStorageFailure();
+}
 function reportStorageFailure(): void {
-  try { storageFailureReporter?.(); } catch { /* la telemetria non può interrompere il salvataggio */ }
+  if (!storageFailureReporter) {
+    pendingStorageFailures = Math.min(pendingStorageFailures + 1, MAX_PENDING_FAILURES);
+    return;
+  }
+  try { storageFailureReporter(); } catch { /* la telemetria non può interrompere il salvataggio */ }
 }
 
 /**

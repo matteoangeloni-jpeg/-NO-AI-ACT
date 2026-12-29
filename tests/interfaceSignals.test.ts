@@ -190,3 +190,93 @@ describe('accessibilità fuori dalle combinazioni compositi (art. 9)', () => {
     expect(marginal).toMatchObject({ event: 'accessibility_used', value: 'reading_layer', count: 3 });
   });
 });
+
+/**
+ * TEL-01 · guardie nate dalla revisione automatica della PR 144. Ognuna torna
+ * rossa se la correzione corrispondente viene annullata.
+ */
+describe('correzioni della revisione · PR 144', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const read = (relative: string) => readFileSync(resolve(root, relative), 'utf8');
+
+  it('il report composito dei casi accetta anche i nomi che usa la produzione', () => {
+    // `projectComposite` selezionava solo `case_completed`/`case_abandoned`,
+    // ma l'adapter rinomina in `usage_case_completed`/`usage_case_left`: il
+    // report `case_performance` restava vuoto proprio in produzione.
+    const cells = [{ schemaVersion: 2 as const, gameVersion: ANALYTICS_GAME_VERSION,
+      event: 'usage_case_completed' as const, count: 4,
+      properties: { language: 'it', mode: 'turno', phase: 'case', caseId: 'municipio',
+        result: 'correct', durationBucket: '5_to_15m', hintUsed: false } as never },
+      { schemaVersion: 2 as const, gameVersion: ANALYTICS_GAME_VERSION,
+        event: 'usage_case_left' as const, count: 2,
+        properties: { language: 'it', mode: 'turno', phase: 'case', caseId: 'municipio',
+          durationBucket: 'under_1m', hintUsed: false, abandonmentPhase: 'evidence' } as never }];
+    const composites = projectComposite({ batchId: crypto.randomUUID(), cells }, '2026-12-29');
+    expect(composites.map(c => c.report)).toEqual(['case_performance', 'case_performance']);
+    expect(composites[0].dimensions).toMatchObject({ caseId: 'municipio', result: 'correct' });
+  });
+
+  it('ricampiona le impostazioni persistenti a ogni sessione senza contarle due volte', () => {
+    const a = new Analytics(config, () => {});
+    a.setAccessibilityProbe(() => ['reduced_motion']);
+    a.startSession('new');
+    // Riaccendere l'impostazione nella stessa sessione non aggiunge niente…
+    a.accessibilityUsed('reduced_motion');
+    expect(a.snapshot().find(c => c.event === 'accessibility_used')?.count).toBe(1);
+    // …ma la sessione successiva la conta di nuovo, perché resta attiva.
+    a.page('title'); a.startSession('new');
+    expect(a.snapshot().find(c => c.event === 'accessibility_used')?.count).toBe(2);
+  });
+
+  it('Tab non conta più come attivazione di un\'impostazione di accessibilità', () => {
+    const main = read('src/main.ts');
+    expect(main).not.toContain("accessibilityUsed('keyboard_navigation')");
+    expect(main).not.toContain("event.key === 'Tab'");
+    expect(main).toContain('setAccessibilityProbe');
+  });
+
+  it('i guasti dello storage all\'avvio non si perdono prima del destinatario', async () => {
+    const save = await import('../src/game/systems/SaveSystem');
+    const original = globalThis.localStorage;
+    Object.defineProperty(globalThis, 'localStorage', { configurable: true,
+      value: { getItem() { throw new Error('storage negato'); }, setItem() { throw new Error('storage negato'); },
+        removeItem() {} } });
+    try {
+      save.SaveSystem.load();            // prima che main.ts registri il destinatario
+      const seen: number[] = [];
+      save.onStorageFailure(() => seen.push(1));
+      expect(seen).toHaveLength(1);      // il guasto arretrato arriva appena c'è chi ascolta
+      save.SaveSystem.load();
+      expect(seen).toHaveLength(2);
+    } finally {
+      Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: original });
+      save.onStorageFailure(() => {});
+    }
+  });
+
+  it('il ripasso dichiara il contesto didattico come ogni altra sessione', () => {
+    const title = read('src/game/scenes/TitleScene.ts');
+    const branch = title.slice(title.indexOf("plan.mode === 'ripasso'"));
+    const block = branch.slice(0, branch.indexOf('if (hasSave)'));
+    expect(block).toContain('sessionProfile');
+  });
+
+  it('un gradino assente interrompe l\'imbuto invece di saltarlo', () => {
+    // La didascalia dice «un gradino n.d. interrompe il confronto»: tenere il
+    // valore precedente paragonerebbe due gradini non adiacenti.
+    expect(read('analytics/dashboard/dashboard.js')).not.toContain('if(value!==null)previous=value');
+    expect(read('scripts/analysis/attrito.py')).not.toMatch(/if valore is not None:\s*\n\s*precedente = valore/);
+  });
+
+  it('la query sulla salute tecnica legge il codice, non il prefisso del caso', () => {
+    // `technicalError` vale `caso|codice` e `*|codice` per gli errori globali.
+    expect(read('analytics/analysis/queries.sql')).toContain("instr(value, '|')");
+  });
+
+  it('lo script dei profili non stampa l\'identificatore di sessione', () => {
+    const profili = read('scripts/analysis/profili.py');
+    expect(profili).not.toContain('"sessione":');
+    expect(profili).not.toContain('set_index("sessione")');
+    expect(profili).toContain('np.unique(grezzi, axis=0)');
+  });
+});

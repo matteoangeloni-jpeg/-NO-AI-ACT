@@ -89,8 +89,9 @@ def imbuto(dati: pd.DataFrame) -> None:
     for nome, evento in gradini:
         valore = somma(dati, "all", evento)
         print(f"  {nome:<20} {nd(valore):>8}   passaggio dal gradino precedente: {rapporto(valore, precedente)}")
-        if valore is not None:
-            precedente = valore
+        # Un gradino assente azzera il confronto, come nella dashboard: due
+        # gradini non adiacenti non si paragonano.
+        precedente = valore
 
 
 def main() -> None:

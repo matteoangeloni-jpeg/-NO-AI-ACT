@@ -15,7 +15,7 @@
   casi completati, scartava esito, durata e uso degli aiuti. La dashboard mostrava
   perciò `n.d.` su aiuti, errori di citazione, esiti, decisioni inviate, durate e
   sull'intera sezione didattica — per costruzione, non per assenza di giocatori.
-  Ora ne invia ventisette, sempre come conteggi aggregati di vocabolari chiusi,
+  Ora l'adapter mappa trenta nomi di evento, sempre come conteggi aggregati di vocabolari chiusi,
   con la stessa soglia 10, la stessa finestra di 90 giorni e nessun identificatore.
 - `interface_error` e `accessibility_used` erano nello schema, nell'allowlist e
   nella dashboard ma nessuno li emetteva: ora sono collegati ai fallimenti dello
@@ -25,6 +25,15 @@
   fra le dimensioni aggregate, su un solo evento per non moltiplicare le celle.
   Nuovi segnali di primo utilizzo e di attrito: tempo fino al primo caso,
   abbandoni immediati senza alcuna azione, schermate chiuse sotto i tre secondi.
+- Report composito `case_performance`: selezionava solo i nomi canonici degli
+  eventi di caso, mentre in produzione l'adapter li rinomina, e restava perciò
+  vuoto proprio dove il gioco gira. Ora accetta entrambi i nomi.
+- Imbuto di primo utilizzo: un gradino senza conteggio pubblicabile azzera il
+  confronto invece di far paragonare due gradini non adiacenti (dashboard e
+  `attrito.py`). I guasti dello storage all'avvio, prima che `main.ts` registri
+  il destinatario, non si perdono più. Il ripasso dichiara il contesto didattico
+  come ogni altra sessione. Le impostazioni di accessibilità si rileggono a ogni
+  inizio sessione, e la pressione di Tab non conta più come loro attivazione.
 - Dashboard privata: sezioni «Primo utilizzo» e «Attrito». Sette interrogazioni
   SQL salvate e due script di analisi che leggono gli export già scaricati, senza
   collegarsi al database. Informativa statistiche: dichiarate le categorie contate.

@@ -113,9 +113,12 @@ ORDER BY tipo, sessioni DESC;
 --    Prima della v5.5 queste due righe erano sempre vuote: gli eventi
 --    esistevano nello schema ma nessuno li emetteva.
 -- ---------------------------------------------------------------------------
-SELECT 'errore tecnico' AS tipo, value AS codice, SUM(count) AS episodi FROM counters WHERE dimension = 'technicalError'       GROUP BY value
+--    `technicalError` vale `caso|codice`, e `*|codice` per gli errori globali
+--    che non hanno un caso: qui si legge solo il codice, altrimenti lo stesso
+--    errore comparirebbe spezzato su tante righe quante sono le schermate.
+SELECT 'errore tecnico' AS tipo, substr(value, instr(value, '|') + 1) AS codice, SUM(count) AS episodi FROM counters WHERE dimension = 'technicalError'       GROUP BY codice
 UNION ALL
-SELECT 'accessibilita',          value,           SUM(count)            FROM counters WHERE dimension = 'accessibilitySetting' GROUP BY value
+SELECT 'accessibilita',          value,                                         SUM(count)            FROM counters WHERE dimension = 'accessibilitySetting' GROUP BY value
 ORDER BY tipo, episodi DESC;
 
 -- ---------------------------------------------------------------------------

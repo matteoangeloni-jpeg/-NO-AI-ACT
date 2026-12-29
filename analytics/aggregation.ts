@@ -74,6 +74,7 @@ export function projectDevice(batch: Batch, day: string, profile: DeviceProfile)
   }
   return [...cells.values()];
 }
+const CASE_OUTCOME_EVENTS: readonly string[] = ['case_completed', 'case_abandoned', 'usage_case_completed', 'usage_case_left'];
 const CASE_PERFORMANCE_KEYS = ['caseId', 'result', 'durationBucket', 'hintUsed', 'abandonmentPhase'] as const;
 const DECISION_EVIDENCE_KEYS = ['caseId', 'selectedClassification', 'referenceClassification', 'classificationMatch', 'selectedMeasure', 'selectedActor',
   'decisionQuality', 'reasoningQuality', 'evidenceQuality', 'viewedEvidenceBand', 'citedEvidenceBand', 'omittedRelevantBand',
@@ -107,7 +108,11 @@ export function projectComposite(batch: Batch, day: string): CompositeCell[] {
     if (cell.schemaVersion !== 2) continue;
     let report: CompositeReport | undefined;
     let keys: readonly string[] = [];
-    if (cell.event === 'case_completed' || cell.event === 'case_abandoned') { report = 'case_performance'; keys = CASE_PERFORMANCE_KEYS; }
+    // TEL-01 · in produzione l'adapter rinomina i due eventi di caso
+    // (`usage_case_completed`, `usage_case_left`): selezionare solo i nomi
+    // canonici lasciava il report `case_performance` vuoto proprio dove il
+    // gioco gira davvero. I nomi canonici restano per la beta e per il seed.
+    if (CASE_OUTCOME_EVENTS.includes(cell.event)) { report = 'case_performance'; keys = CASE_PERFORMANCE_KEYS; }
     else if (cell.event === 'case_quality_assessed' || cell.event === 'decision_revised') { report = 'decision_evidence'; keys = DECISION_EVIDENCE_KEYS; }
     else if (cell.event === 'interface_error') { report = 'technical_quality'; keys = TECHNICAL_QUALITY_KEYS; }
     if (!report) continue;

@@ -90,6 +90,16 @@ export class Analytics {
   private readonly documentOnce = new Set<AnalyticsEvent>();
   /** Un'impostazione di accessibilità conta una volta per sessione, non a ogni tocco. */
   private readonly accessibilityOnce = new Set<string>();
+  /**
+   * TEL-01 · le impostazioni attive si rileggono all'inizio di ogni sessione.
+   * Campionarle una volta sola all'avvio della pagina contava la prima sessione
+   * e nessuna delle successive, e lasciava la cella dell'avvio fuori dalla
+   * deduplica, così riaccendere l'impostazione la contava due volte.
+   */
+  private accessibilityProbe?: () => readonly NonNullable<AnalyticsProperties['accessibilitySetting']>[];
+  setAccessibilityProbe(probe: () => readonly NonNullable<AnalyticsProperties['accessibilitySetting']>[]): void {
+    this.accessibilityProbe = probe;
+  }
   /** Codici di errore che non devono ripetersi nella stessa sessione. */
   private readonly errorOnce = new Set<string>();
   private readonly sessionOnce = new Set<AnalyticsEvent>();
@@ -201,6 +211,7 @@ export class Analytics {
     this.accessibilityOnce.clear(); this.errorOnce.clear();
     this.session = { started: this.now(), context: this.context() };
     this.track(event);
+    for (const setting of this.accessibilityProbe?.() ?? []) this.accessibilityUsed(setting);
   }
   endSession(observedNavigation = false): void {
     if (!this.isEnabled() || !this.session) return;

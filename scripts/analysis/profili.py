@@ -15,6 +15,8 @@ LIMITI, da riportare insieme a qualunque risultato:
     presentato come tale;
   - con poche decine di sessioni il raggruppamento non e' affidabile. E'
     esplorativo: suggerisce dove guardare, non dimostra che quei gruppi esistano;
+  - l'identificatore di sessione non compare nell'output: le righe sono
+    numerate dall'ordine di lettura;
   - i nomi dei gruppi li mette chi legge, non questo script. Qui i gruppi sono
     numerati e descritti dalle loro medie, perche' chiamarne uno «metodico»
     sarebbe un'interpretazione travestita da risultato;
@@ -41,8 +43,11 @@ def vettore(contenuto: dict, origine: str) -> dict | None:
     tipi = Counter(str(e.get("event_type")) for e in eventi if isinstance(e, dict))
     attivo = sum(float(e.get("properties", {}).get("activeMs", 0) or 0)
                  for e in eventi if isinstance(e, dict) and e.get("event_type") == "heartbeat")
-    return {"sessione": str(sessione.get("id", origine)),
-            "reperti_aperti": tipi["evidence_opened"], "reperti_citati": tipi["evidence_cited"],
+    # L'identificatore della sessione resta fuori dalla tabella: l'output
+    # finisce in appunti e presentazioni, e un id accanto al profilo di gioco
+    # di quella sessione la rende ritrovabile nel registro. Qui le righe sono
+    # numerate dalla lettura, e il numero non riporta a nulla.
+    return {"reperti_aperti": tipi["evidence_opened"], "reperti_citati": tipi["evidence_cited"],
             "confronti": tipi["evidence_compared"], "revisioni": tipi["hypothesis_revised"],
             "aiuti": tipi["hint_requested"], "minuti_attivi": round(attivo / 60000, 1),
             "casi_completati": tipi["case_completed"], "testi_salvati": tipi["writing_saved"]}
@@ -94,7 +99,8 @@ def main() -> None:
             righe.append(riga)
     if not righe:
         sys.exit("Nessuna sessione leggibile.")
-    tabella = pd.DataFrame(righe).set_index("sessione")
+    tabella = pd.DataFrame(righe)
+    tabella.index = pd.RangeIndex(1, len(tabella) + 1, name="riga")
     print(f"## {len(tabella)} sessioni consensuali lette\n")
     print(tabella.to_string())
     if len(tabella) < gruppi * 3:
@@ -102,6 +108,15 @@ def main() -> None:
               "perche' il raggruppamento dica qualcosa. Fermo qui di proposito.")
         return
     grezzi = tabella[CARATTERISTICHE].to_numpy(dtype=float)
+    # Con meno vettori distinti dei gruppi chiesti, k-means++ ripescherebbe lo
+    # stesso centro due volte e `argmin` assegnerebbe tutto al primo: lo script
+    # direbbe «quattro gruppi» mostrandone tre. Meglio dirlo.
+    distinti = len(np.unique(grezzi, axis=0))
+    if distinti < gruppi:
+        print(f"\nProfili distinti: {distinti}, meno dei {gruppi} gruppi chiesti. "
+              f"Procedo con {distinti} {'gruppo' if distinti == 1 else 'gruppi'} invece di "
+              "dichiararne piu' di quanti i dati ne contengano.")
+        gruppi = distinti
     scarto = grezzi.std(axis=0)
     normalizzati = (grezzi - grezzi.mean(axis=0)) / np.where(scarto > 0, scarto, 1)
     tabella["gruppo"] = kmeans(normalizzati, gruppi)

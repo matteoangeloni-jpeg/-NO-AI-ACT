@@ -76,7 +76,8 @@ eventi non venivano nemmeno contati in memoria: la dashboard privata mostrava
 di sessione e sull'intera sezione didattica — **per costruzione, non per assenza
 di giocatori.**
 
-Dalla v5.5 l'adapter riammette ventisette eventi e, sui casi, `result`,
+Dalla v5.5 l'adapter mappa **trenta nomi di evento** (dodici che c'erano già e
+diciotto riammessi o nuovi) e, sui casi, `result`,
 `durationBucket` e `hintUsed`. Restano conteggi aggregati di vocabolari chiusi,
 con la stessa soglia 10 e la stessa finestra di 90 giorni: nessun
 identificatore, nessun testo libero, nessuna lettura e nessuna archiviazione sul
