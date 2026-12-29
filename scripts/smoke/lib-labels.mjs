@@ -31,17 +31,24 @@ export function readLabels(paths) {
   const code = `import { LOCALES } from './src/game/i18n/index.ts';
 const paths = ${JSON.stringify(paths)};
 const read = (dictionary, path) => path.split('.').reduce((node, key) => node?.[key], dictionary);
+// Un percorso inesistente vale null, non undefined: JSON.stringify lascia
+// cadere undefined e la chiave sparirebbe invece di farsi notare qui sotto.
 console.log(JSON.stringify(Object.fromEntries(Object.entries(LOCALES).map(([language, dictionary]) =>
-  [language, Object.fromEntries(Object.entries(paths).map(([name, path]) => [name, read(dictionary, path)]))]))));`;
+  [language, Object.fromEntries(Object.entries(paths).map(([name, path]) => {
+    const value = read(dictionary, path);
+    return [name, typeof value === 'string' ? value : null];
+  }))]))));`;
   const labels = JSON.parse(execFileSync(process.execPath,
     ['--import', 'tsx', '--input-type=module', '-e', code], { cwd: root, encoding: 'utf8' }));
   const missingLanguages = PLAYABLE_LANGUAGES.filter(language => !labels[language]);
   if (missingLanguages.length) {
     throw new Error(`Dizionari non letti per: ${missingLanguages.join(', ')}`);
   }
+  // Si controlla ogni nome CHIESTO, non quelli tornati: una chiave assente
+  // nel risultato è esattamente il caso che deve fallire.
   const missingLabels = PLAYABLE_LANGUAGES.flatMap(language =>
-    Object.entries(labels[language]).filter(([, value]) => typeof value !== 'string' || !value)
-      .map(([name]) => `${language}.${name} (${paths[name]})`));
+    Object.keys(paths).filter(name => typeof labels[language][name] !== 'string' || !labels[language][name])
+      .map(name => `${language}.${name} (${paths[name]})`));
   if (missingLabels.length) {
     throw new Error(`Etichette assenti nei dizionari: ${missingLabels.join(', ')}`);
   }

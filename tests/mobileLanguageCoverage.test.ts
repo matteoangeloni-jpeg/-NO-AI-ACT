@@ -50,6 +50,21 @@ describe('copertura mobile — sette lingue, etichette dai dizionari (R5/Q01)', 
     expect(smoke).not.toMatch(/\[\s*"it"\s*,\s*"en"\s*,\s*"fr"\s*\]/);
   });
 
+  it('non salta nessuna lingua dentro il corpo del ciclo', () => {
+    // Il ciclo giusto in testa non basta: basterebbe un `if (lang === 'de')
+    // continue` più sotto per riportare la copertura a tre lingue senza
+    // toccare la riga controllata qui sopra. L'unico salto ammesso è quello
+    // dichiarato dalle variabili d'ambiente (ONLY, QUICK), che il gate non usa.
+    const offending = smoke.split('\n')
+      .filter(line => /'(it|en|fr|de|es|pt|nl)'/.test(line) && !line.includes('process.env'));
+    expect(offending, offending.join('\n')).toEqual([]);
+    const skips = smoke.split('\n').filter(line => /\bcontinue;/.test(line));
+    expect(skips.length).toBe(3);
+    for (const skip of skips.slice(0, 2)) expect(skip).toContain('process.env');
+    // Il terzo salto è il ramo desktop, che non dipende dalla lingua.
+    expect(skips[2]).toContain('desktop:true');
+  });
+
   it('non contiene più etichette tradotte in chiaro', () => {
     for (const label of ['NUOVA PARTITA', 'NEW GAME', 'NOUVELLE PARTIE', 'ESAMINA I REPERTI',
       'INVESTIGATION GUIDE', 'POURSUIVRE SANS GUIDE', 'RIPASSA GLI ERRORI', 'REVIEW ERRORS']) {

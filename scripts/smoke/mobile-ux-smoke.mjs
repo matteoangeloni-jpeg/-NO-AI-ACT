@@ -204,7 +204,7 @@ try {
   }
   assert.deepEqual(errors,[]);
   const resultName = process.env.QUICK ? `results-quick-${reducedMotion ? 'reduced' : 'full'}` : process.env.ONLY ? `results-${process.env.ONLY}` : 'results';
-  writeFileSync(`${out}/${resultName}.json`,JSON.stringify({results,errors,reducedMotion,languages:[...PLAYABLE_LANGUAGES]},null,2));
+  writeFileSync(`${out}/${resultName}.json`,JSON.stringify({results,errors,reducedMotion,languages:[...new Set(results.map(r => r.lang))]},null,2));
 } catch (error) {
   console.error('Page exceptions:', JSON.stringify(errors));
   throw error;
