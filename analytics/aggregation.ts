@@ -1,5 +1,6 @@
 import { ANALYTICS_GAME_VERSIONS, validateAggregate, type AnalyticsAggregate } from '../src/game/systems/analyticsSchema';
 import { DIMENSIONS, type Cell, type CompositeCell, type CompositeReport, type Database, type Dimension } from './types';
+import { DEVICE_DIMENSIONS, type DeviceProfile } from './device';
 
 export const LIMITS = Object.freeze({ bytes: 32768, cells: 32, cellCount: 100, batchCount: 1000, dailyCount: 100000, retentionDays: 90, threshold: 10 });
 export interface Batch { batchId: string; cells: AnalyticsAggregate[] }
@@ -50,6 +51,27 @@ export function project(batch: Batch, day: string): Cell[] {
   }
   return [...cells.values()];
 }
+/**
+ * DIS-01 · Le categorie di dispositivo valgono per la richiesta, non per la
+ * singola cella: ogni evento del lotto riceve una riga marginale per ciascuna
+ * dimensione, con lo stesso conteggio che ha nei contatori di utilizzo. Restano
+ * fuori dai report compositi apposta: lì le dimensioni stanno in una tupla, e
+ * una tupla con il dispositivo dentro sarebbe un passo verso l'impronta.
+ */
+export function projectDevice(batch: Batch, day: string, profile: DeviceProfile): Cell[] {
+  const cells = new Map<string, Cell>();
+  for (const c of batch.cells) {
+    for (const dimension of DEVICE_DIMENSIONS) {
+      const value = profile[dimension];
+      if (!value) continue;
+      const key = JSON.stringify([c.gameVersion, c.event, dimension, value]);
+      const existing = cells.get(key);
+      if (existing) existing.count += c.count;
+      else cells.set(key, { day, version: c.gameVersion, event: c.event, dimension, value, count: c.count });
+    }
+  }
+  return [...cells.values()];
+}
 const CASE_PERFORMANCE_KEYS = ['caseId', 'result', 'durationBucket', 'hintUsed', 'abandonmentPhase'] as const;
 const DECISION_EVIDENCE_KEYS = ['caseId', 'selectedClassification', 'referenceClassification', 'classificationMatch', 'selectedMeasure', 'selectedActor',
   'decisionQuality', 'reasoningQuality', 'evidenceQuality', 'viewedEvidenceBand', 'citedEvidenceBand', 'omittedRelevantBand',
@@ -87,11 +109,11 @@ async function receiptHash(id: string): Promise<string> {
   return [...new Uint8Array(hash)].map(n => n.toString(16).padStart(2, '0')).join('');
 }
 // All conditional writes and the receipt commit are in one D1 transaction.
-export async function ingest(db: Database, batch: Batch, now = Date.now()): Promise<void> {
+export async function ingest(db: Database, batch: Batch, now = Date.now(), profile?: DeviceProfile): Promise<void> {
   const day = new Date(now).toISOString().slice(0, 10);
   const hash = await receiptHash(batch.batchId);
   const total = batch.cells.reduce((n, c) => n + c.count, 0);
-  const rows = JSON.stringify(project(batch, day));
+  const rows = JSON.stringify([...project(batch, day), ...(profile ? projectDevice(batch, day, profile) : [])]);
   const compositeRows = JSON.stringify(projectComposite(batch, day));
   const quota = await db.prepare(`SELECT
       EXISTS(SELECT 1 FROM receipts WHERE hash=?) duplicate,

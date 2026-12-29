@@ -3,6 +3,7 @@ import { aggregateCountsCsv, compositeCsv, csv, DailyQuotaExceeded, ingest, LIMI
 import type { CompositeReport } from './types';
 import type { Env } from './types';
 import { validateUsageBatch } from './beta-usage';
+import { deviceProfile } from './device';
 import { handleJournalAdmin, handleJournalCollector, purgeJournal } from './journal-worker';
 
 const headers = {
@@ -55,7 +56,10 @@ export async function handle(request: Request, env: Env): Promise<Response> {
       try { body = await boundedJSON(request); } catch (e) { return response({ error: 'invalid_body' }, e instanceof Error && e.message === 'size' ? 413 : 400, cors); }
       if (!validateBatch(body)) return response({ error: 'invalid_payload' }, 400, cors);
       if (env.USAGE_ONLY === 'true' && !validateUsageBatch(body)) return response({ error: 'usage_only' }, 400, cors);
-      try { await ingest(env.DB, body); }
+      // DIS-01: le categorie di dispositivo si ricavano qui, dalle intestazioni
+      // della richiesta in corso, e solo quando l'interruttore e' acceso (cioe'
+      // dopo la migrazione 0009). Lo UA grezzo resta in memoria e non viene scritto.
+      try { await ingest(env.DB, body, Date.now(), env.DEVICE_PROFILE === 'true' ? deviceProfile(request) : undefined); }
       catch (error) {
         if (error instanceof DailyQuotaExceeded) return response({ error: 'daily_quota_exceeded' }, 429, { ...cors, 'Retry-After': '86400' });
         throw error;
