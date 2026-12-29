@@ -21,7 +21,15 @@ try{
   const source=await(await fetch(url+'/api/stats',{headers:auth})).json();const sum=e=>source.rows.filter(r=>r.event===e).reduce((n,r)=>n+r.count,0);
   const metrics=await page.locator('#overview-kpis .metric strong').allTextContents();
   assert.equal(Number(metrics[0].replace(/\./g,'')),sum('game_started'));assert.equal(Number(metrics[1].replace(/\./g,'')),sum('game_resumed'));
-  for(const id of ['overview','case-performance','decision-quality','educational-insights','devices','technical-quality'])assert.equal(await page.locator(`#${id}`).count(),1);
+  for(const id of ['overview','first-run','friction','case-performance','decision-quality','educational-insights','devices','technical-quality'])assert.equal(await page.locator(`#${id}`).count(),1);
+  // TEL-01: i due riquadri nuovi devono disegnarsi, e l'imbuto deve distinguere
+  // un gradino assente da uno a zero — il motivo per cui esistono.
+  assert.ok(await page.locator('#ftue-funnel table tbody tr').count()>0,'FTUE funnel empty');
+  assert.ok(await page.locator('#friction-table table tbody tr').count()>0,'friction table empty');
+  assert.match(await page.locator('#ftue-funnel').innerText(),/Aperture/,'FTUE funnel without steps');
+  for(const id of ['ftue-time','audience-profile','bounce-phase','difficulty-profile'])assert.ok(await page.locator(`#${id} .bar-row`).count()>0,`distribution missing: ${id}`);
+  // I due eventi che prima non emetteva nessuno devono arrivare fino al riquadro.
+  for(const id of ['technical-errors','accessibility-settings'])assert.ok(await page.locator(`#${id} .bar-row`).count()>0,`technical distribution missing: ${id}`);
   // DIS-01: la sezione dispositivi deve disegnare le quattro distribuzioni.
   for(const id of ['device-class','device-os','device-browser','device-country'])assert.ok(await page.locator(`#${id} .bar-row`).count()>0,`device distribution missing: ${id}`);
   assert.match(await page.locator('#device-kpis .metric strong').first().innerText(),/[0-9]/,'device KPI missing');
@@ -30,12 +38,16 @@ try{
   for(const viewport of [{width:360,height:800},{width:390,height:844},{width:768,height:1024},{width:1280,height:720},{width:1920,height:1080}]){
     await page.setViewportSize(viewport);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,`overflow ${viewport.width}`);
   }
-  const cases=await page.locator('select[name=caseId] option').allTextContents();assert.ok(cases.length>2);await page.locator('select[name=caseId]').selectOption({index:1});
+  const cases=await page.locator('#filters select[name=caseId] option').allTextContents();assert.ok(cases.length>2);await page.locator('#filters select[name=caseId]').selectOption({index:1});
   await page.locator('#filters button[type=submit]').click();await page.locator('#status').filter({hasText:'Aggiornato'}).waitFor();assert.ok(await page.locator('#evidence-quality .bar-row').count()>0);
   const csvURL=await page.locator('#export').getAttribute('href');const exported=await fetch(url+csvURL,{headers:auth});assert.equal(exported.status,200);assert.match(await exported.text(),/classification,day_utc,game_version/);
-  const from=await page.locator('input[name=from]').inputValue(),to=await page.locator('input[name=to]').inputValue();
+  // TEL-01 · la dashboard ha due form con gli stessi nomi di campo — i filtri
+  // del registro consensuale e quelli dello storico aggregato — e il selettore
+  // globale ne trovava due, fermando lo smoke qui prima di arrivare alle
+  // sezioni. Il campo va cercato dentro il form dei filtri aggregati.
+  const from=await page.locator('#filters input[name=from]').inputValue(),to=await page.locator('#filters input[name=to]').inputValue();
   const rich=await fetch(url+`/api/export/decision-evidence.csv?from=${from}&to=${to}`,{headers:auth});assert.equal(rich.status,200);assert.match(await rich.text(),/telemetry_schema_version/);
   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
-  await writeFile(new URL('results.json',output),JSON.stringify({classification:'synthetic',sections:5,viewports:5,externalRequests:0,schema:2},null,2));
-  console.log('Player Insights v2 PASS: login, five sections, filters, aggregate + scientific CSV, responsive layout and no external requests.');
+  await writeFile(new URL('results.json',output),JSON.stringify({classification:'synthetic',sections:8,viewports:5,externalRequests:0,schema:2},null,2));
+  console.log('Player Insights v2 PASS: login, eight sections (first run and friction included), filters, aggregate + scientific CSV, responsive layout and no external requests.');
 }finally{await browser?.close();server.kill();if(server.exitCode===null)await new Promise(r=>server.once('exit',r))}

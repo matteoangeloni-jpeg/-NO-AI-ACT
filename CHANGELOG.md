@@ -11,6 +11,29 @@
 - Migrazione D1 `0009_device_dimensions.sql` e interruttore `DEVICE_PROFILE`,
   spento finché la migrazione non è applicata. Informativa statistiche aggiornata
   nelle sette lingue.
+- Statistiche aggregate: l'adapter di produzione inviava 12 eventi su 34 e, per i
+  casi completati, scartava esito, durata e uso degli aiuti. La dashboard mostrava
+  perciò `n.d.` su aiuti, errori di citazione, esiti, decisioni inviate, durate e
+  sull'intera sezione didattica — per costruzione, non per assenza di giocatori.
+  Ora ne invia ventisette, sempre come conteggi aggregati di vocabolari chiusi,
+  con la stessa soglia 10, la stessa finestra di 90 giorni e nessun identificatore.
+- `interface_error` e `accessibility_used` erano nello schema, nell'allowlist e
+  nella dashboard ma nessuno li emetteva: ora sono collegati ai fallimenti dello
+  storage, agli errori non gestiti, alla perdita del contesto WebGL e alle quattro
+  impostazioni di accessibilità.
+- Contesto didattico (difficoltà, percorso, pubblico, budget di minuti dichiarato)
+  fra le dimensioni aggregate, su un solo evento per non moltiplicare le celle.
+  Nuovi segnali di primo utilizzo e di attrito: tempo fino al primo caso,
+  abbandoni immediati senza alcuna azione, schermate chiuse sotto i tre secondi.
+- Dashboard privata: sezioni «Primo utilizzo» e «Attrito». Sette interrogazioni
+  SQL salvate e due script di analisi che leggono gli export già scaricati, senza
+  collegarsi al database. Informativa statistiche: dichiarate le categorie contate.
+- Migrazione D1 `0010_learning_context_dimensions.sql`, da applicare **prima** di
+  distribuire il client: come per la 0009, una dimensione assente dal vincolo
+  `CHECK` fa fallire l'intera transazione di ingest.
+- Lo smoke della dashboard privata era rosso da prima di queste modifiche: due
+  form con gli stessi nomi di campo rendevano ambiguo il selettore e lo fermavano
+  prima delle sezioni. Ora passa, e copre anche i riquadri nuovi.
 
 ## [5.2.1] — 2026-11-22
 
