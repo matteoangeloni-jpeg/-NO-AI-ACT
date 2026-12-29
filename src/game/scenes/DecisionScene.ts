@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { getCase } from '../data/cases';
+import { motivationOrder } from '../data/motivationOrder';
 import type { CaseData, Classification, ConfidenceLevel, IncidentChoice, Measure, ResponsibleSubject } from '../data/types';
 import { evaluateReport } from '../systems/ReportSystem';
 import { AnalyticsSystem } from '../systems/AnalyticsSystem';
@@ -551,15 +552,18 @@ export class DecisionScene extends Phaser.Scene {
       this.nextStep(() => this.showSummaryStep());
     };
 
-    texts.motivations.forEach((motivation, i) => {
+    // L'ordine di presentazione non è quello dei dati: vedi motivationOrder.
+    const ordine = motivationOrder(this.caseData.id);
+    ordine.forEach((indiceDati, slot) => {
+      const motivation = texts.motivations[indiceDati] ?? '';
       // bottone largo con etichetta vuota: il testo multilinea è sovrapposto
-      new Button(this, cx, 230 + i * 110, '', () => pick(i), { width: 880, height: 92, fontSize: 13, accessibleLabel: `${i + 1}. ${motivation}` });
+      new Button(this, cx, 230 + slot * 110, '', () => pick(indiceDati), { width: 880, height: 92, fontSize: 13, accessibleLabel: `${slot + 1}. ${motivation}` });
       this.add
-        .text(cx - 410, 230 + i * 110, `${i + 1}. ${motivation}`, textStyle(13.5, COLOR_STR.paper, { wordWrap: { width: 800 }, lineSpacing: 5 }))
+        .text(cx - 410, 230 + slot * 110, `${slot + 1}. ${motivation}`, textStyle(13.5, COLOR_STR.paper, { wordWrap: { width: 800 }, lineSpacing: 5 }))
         .setOrigin(0, 0.5);
     });
     const back = (): void => this.stepBack(() => { this.subject = null; }, () => this.showSubjectStep());
-    this.bindNumberKeys(3, pick, back);
+    this.bindNumberKeys(3, (slot) => pick(ordine[slot] ?? 0), back);
     this.add.text(cx, GAME_HEIGHT - 80, L().ui.decision.keys3, textStyle(12, COLOR_STR.paperDim)).setOrigin(0.5);
     this.backBtn = this.addBackButton(L().ui.decision.stepBack, back);
   }

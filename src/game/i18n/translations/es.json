@@ -839,7 +839,7 @@
         "motivations": [
           "El sistema es impreciso y debe suspenderse hasta que el vendedor demuestre precisión suficiente en condiciones reales.",
           "Predecir el riesgo individual de delinquir solo mediante perfiles está prohibido. La precisión no legaliza lo que excluye el reglamento.",
-          "La policía puede utilizar cualquier apoyo: la decisión final sigue correspondiendo a un agente."
+          "La policía puede utilizar cualquier apoyo: la decisión final sigue correspondiendo a un agente, que firma la medida y responde personalmente de lo que dispone."
         ],
         "debriefQuestions": [
           "¿Por qué se prohíbe predecir delitos individuales mediante perfiles en vez de regularlo como alto riesgo?",
@@ -877,7 +877,7 @@
         "consequenceWrong": "El proveedor aprende la lección equivocada: la próxima vez no buscará el sesgo. La diferencia vuelve a catorce puntos y esta vez nadie la mide.",
         "motivations": [
           "El artículo 4 bis permite tratar categorías especiales para detectar sesgos con seis condiciones acumulativas. La transmisión a terceros y la falta de justificación incumplen dos: el tratamiento es ilícito aunque la corrección funcionara.",
-          "El proveedor trató origen étnico y salud: debe bloquearse el sistema hasta utilizar métodos sin ningún dato sensible.",
+          "El proveedor trató origen étnico y salud: debe bloquearse el sistema hasta utilizar métodos sin ningún dato sensible, porque cualquier uso de estas categorías en la selección de personal está excluido por principio y ninguna comprobación de sesgos puede justificarlo.",
           "Se corrigió el sesgo y se cerró la diferencia: el resultado demuestra proporcionalidad, así que basta completar el registro."
         ],
         "debriefQuestions": [
@@ -917,7 +917,7 @@
         "motivations": [
           "El sistema comete demasiados errores: debe suspenderse hasta mejorar su precisión.",
           "Decidir el acceso a prestaciones esenciales es de alto riesgo: exige supervisión humana antes de los efectos, auditoría y trazabilidad, no solo revisión tras recurrir.",
-          "La oficina debe poder combatir el fraude: quien nada oculta no tiene por qué temer otro control."
+          "La oficina debe poder combatir el fraude: quien nada oculta no tiene por qué temer otro control, y quien haya sido suspendido por error siempre puede presentar un recurso en el plazo de treinta días."
         ],
         "debriefQuestions": [
           "¿Por qué revisar solo tras un recurso no es supervisión efectiva? ¿Quién paga mientras tanto el error?",
@@ -1147,7 +1147,7 @@
         "consequenceWrong": "Se amplía el sistema. Las protestas caen un 70 %. El informe anual lo registra como «mejora del orden público».",
         "motivations": [
           "El sistema produce demasiados falsos positivos y debe comprobarse.",
-          "Debe mejorarse la precisión del reconocimiento para reducir errores.",
+          "El problema es la calidad técnica: con una tasa de error más baja, auditorías periódicas de los falsos positivos y umbrales revisados, el reconocimiento en tiempo real resulta aceptable.",
           "La identificación biométrica remota en tiempo real en espacios públicos con fines policiales está prohibida por el artículo 5, salvo excepciones exhaustivas."
         ],
         "debriefQuestions": [
@@ -1200,7 +1200,7 @@
         "consequenceCorrect": "La puntuación cívica se desactiva. Las prioridades vuelven a criterios pertinentes, motivados y recurribles. Reabre la oficina de reclamaciones: lenta, humana y verificable.",
         "consequenceWrong": "El crédito cívico se extiende a transporte y comedores. La eficiencia aumenta. Barrios enteros descienden al final de cada lista sin saber por qué.",
         "motivations": [
-          "Es una herramienta normal de eficiencia administrativa: optimiza colas y prioridades.",
+          "Es una herramienta normal de eficiencia administrativa: ordena las prioridades, reduce las colas en las ventanillas y deja igualmente en manos del personal la revisión de cada expediente.",
           "La puntuación agrega conducta social y datos irrelevantes para limitar servicios esenciales en contextos ajenos: entra en la prohibición de puntuación social.",
           "La ciudadanía no recibe explicaciones adecuadas sobre la puntuación."
         ],
@@ -1256,7 +1256,7 @@
         "motivations": [
           "Es un simple servicio informativo: si falla, responde el ciudadano que confió en él.",
           "El asistente genera confianza: necesita transparencia sobre ser una máquina, información correcta, canal humano y trazabilidad. La responsabilidad del uso corresponde a la entidad.",
-          "Es un problema técnico: basta con que el vendedor actualice el modelo."
+          "Es un problema técnico: basta con que el proveedor actualice el modelo, lo reentrene con las respuestas erróneas y añada un aviso al pie del chat, y el servicio puede seguir exactamente igual."
         ],
         "debriefQuestions": [
           "¿Cuándo se convierte un asistente automático en una fuente fiable para la ciudadanía?",
@@ -1309,7 +1309,7 @@
         "consequenceWrong": "El sistema se activa tal cual. Funciona hasta que falla. Cuando falla, nadie dentro de la entidad puede abrirlo, explicarlo o detenerlo.",
         "motivations": [
           "Compra opaca de un sistema de alto riesgo: faltan documentación, criterios de verificación, derechos de acceso y auditoría y responsabilidades. Responde la entidad que lo despliega.",
-          "La licitación es correcta: si el producto está certificado, la entidad no necesita pedir nada más.",
+          "La licitación es correcta: si el producto está certificado y el proveedor ganó con la puntuación más alta, la entidad no necesita pedir nada más; la documentación técnica es asunto del fabricante.",
           "Es un problema de transparencia con la ciudadanía: basta publicar los documentos de la licitación."
         ],
         "debriefQuestions": [
@@ -1362,7 +1362,7 @@
         "consequenceCorrect": "La plataforma vuelve a apoyar, no a dictar veredictos. El profesorado puede apartarse justificadamente; las familias reciben explicaciones y pueden recurrir. Se recogen solo los datos necesarios.",
         "consequenceWrong": "La puntuación se extiende a orientación y becas. La escuela es más «eficiente». Parte del alumnado sigue señalado sin saber por qué.",
         "motivations": [
-          "Es solo un apoyo docente neutral: señalar riesgos únicamente ayuda al profesorado.",
+          "Es solo un apoyo docente neutral: señalar riesgos únicamente ayuda al profesorado, que sigue siendo libre de tenerlos en cuenta o de pasarlos por alto al hablar con la familia y con el alumnado al final del trimestre.",
           "El problema es de comunicación: basta explicar mejor el funcionamiento a las familias.",
           "La plataforma afecta a oportunidades educativas: es de alto riesgo y exige supervisión humana efectiva, minimización de datos, explicabilidad y recurso. Responde la escuela que la usa."
         ],
@@ -1416,7 +1416,7 @@
         "consequenceCorrect": "Se regula el uso: límites claros entre redactar y decidir, revisión humana efectiva, trazabilidad de instrucciones y salidas y control de datos. Sigue siendo útil y deja de decidir solo.",
         "consequenceWrong": "El modelo se extiende a más procesos. Aumenta la productividad. De vez en cuando, una decisión se basa en algo que el modelo simplemente inventó.",
         "motivations": [
-          "Un modelo general es solo una herramienta: su uso interno no necesita reglas particulares.",
+          "Un modelo general es solo una herramienta: su uso interno no necesita reglas particulares, porque la oficina que lo emplea sigue siendo una oficina como las demás y el proveedor ya ha publicado sus condiciones de uso y su documentación técnica.",
           "El modelo no está prohibido ni es automáticamente de alto riesgo, pero aquí interviene en decisiones sin control. Necesita revisión humana efectiva, trazabilidad, límites y datos permitidos. Responde quien lo despliega.",
           "Basta un aviso que recuerde comprobar las respuestas."
         ],

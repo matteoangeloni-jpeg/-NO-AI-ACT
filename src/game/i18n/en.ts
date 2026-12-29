@@ -740,7 +740,7 @@ export const en: Locale = {
       motivations: [
         "The system is inaccurate and should be suspended until the vendor demonstrates adequate real-world accuracy.",
         "Predicting a person's risk of offending on profiling alone is a prohibited practice: accuracy does not legalise what the regulation rules out.",
-        "The police may use any support tool: the final decision still rests with a human officer."
+        "The police may use any support tool: the final decision still rests with a human officer, who signs the measure and answers personally for what is ordered."
       ],
       debriefQuestions: [
         "Why does the regulation ban individual crime prediction based on profiling instead of regulating it as high risk?",
@@ -765,7 +765,7 @@ export const en: Locale = {
       consequenceWrong: "The provider learns the wrong lesson: next time it will not look for the bias at all. The gap returns to fourteen points, and this time nobody measures it.",
       motivations: [
         "Article 4a allows special-category data to be processed to find bias, but on six cumulative conditions: the transfer to a third party and the records' silence on necessity knock out two. The processing is unlawful even though the correction worked.",
-        "The provider processed applicants' ethnic origin and health data: the system must be blocked until methods that touch no sensitive data are used instead.",
+        "The provider processed applicants' ethnic origin and health data: the system must be blocked until methods that touch no sensitive data are used instead, because any use of these categories in staff selection is barred in principle and no bias check can justify it.",
         "The bias was corrected and the gap closed: the result shows the processing was proportionate, so completing the records is enough."
       ],
       debriefQuestions: [
@@ -792,7 +792,7 @@ export const en: Locale = {
       motivations: [
         "The system makes too many errors: it should be suspended until accuracy improves.",
         "Deciding access to essential benefits is high risk: it needs effective human oversight before the effects, with audit and traceability — not a review only on appeal.",
-        "The office must be able to fight fraud: those with nothing to hide have nothing to fear from one more check."
+        "The office must be able to fight fraud: those with nothing to hide have nothing to fear from one more check, and anyone suspended by mistake can always lodge an appeal within thirty days."
       ],
       debriefQuestions: [
         "Why is human review \"only on appeal\" not effective oversight? Who pays the cost of the error in the meantime?",
@@ -1169,7 +1169,7 @@ export const en: Locale = {
         'records it as an "improvement in public order".',
       motivations: [
         "The system produces too many false positives and must be checked.",
-        "Recognition accuracy should be improved to reduce errors.",
+        "The problem is technical quality: with a lower error rate, periodic audits of false positives and revised thresholds, real-time recognition becomes acceptable.",
         "Real-time remote biometric identification in public spaces for law-enforcement purposes: prohibited (art. 5), save exhaustive exceptions."
       ],
       debriefQuestions: [
@@ -1197,7 +1197,7 @@ export const en: Locale = {
       consequenceCorrect: "The civic score is switched off. Priorities return to relevant, reasoned, appealable criteria. The complaints office reopens: slow, human, verifiable.",
       consequenceWrong: "Civic credit is extended to transport and canteens. Efficiency rises. Whole neighbourhoods slide to the bottom of every list, without knowing why.",
       motivations: [
-        "It is a normal administrative-efficiency tool: it optimizes queues and priorities.",
+        "It is a normal administrative-efficiency tool: it ranks priorities, shortens the queues at the counters and still leaves each case open to review by the official in charge.",
         "The score aggregates social behaviour and irrelevant data to limit access to essential services in unrelated contexts: it falls under the social-scoring ban.",
         "Citizens do not receive adequate explanations about the score."
       ],
@@ -1229,7 +1229,7 @@ export const en: Locale = {
       motivations: [
         "It is a simple information service: if it errs, the responsibility lies with the citizen who trusted it.",
         "The automated assistant creates reliance: it needs transparency about being a machine, correct information, a human channel and traceability. Use-time responsibility stays with the body.",
-        "It is only a technical problem: the vendor just needs to update the model."
+        "It is only a technical problem: the vendor just needs to update the model, retrain it on the wrong answers and add a notice at the bottom of the chat, and the service can stay exactly as it is today."
       ],
       debriefQuestions: [
         "When does an automated assistant become a reliable source for the citizen?",
@@ -1258,7 +1258,7 @@ export const en: Locale = {
       consequenceWrong: "The system goes live as is. It works, until it errs. And when it errs, no one inside the body can open it, explain it or stop it.",
       motivations: [
         "Opaque purchase of a high-risk system: documentation, verification criteria, access/audit rights and responsibilities are missing. Accountability stays with the body that deploys it.",
-        "The tender is in order: if the product is certified, the body need ask nothing more.",
+        "The tender is in order: if the product is certified and the vendor won on the highest score, the body need ask nothing more; the technical documentation remains the manufacturer's business, who obtained it from a notified body.",
         "It is a transparency issue toward citizens: just publish the tender documents."
       ],
       debriefQuestions: [
@@ -1287,7 +1287,7 @@ export const en: Locale = {
       consequenceCorrect: "The platform goes back to support, not verdict: teachers can depart from it and must give reasons, families get explanations and can challenge, data collected is reduced to what is needed.",
       consequenceWrong: "The risk score spreads to guidance and scholarships. The school is more \"efficient\". Some students stay marked, without knowing why.",
       motivations: [
-        "It is just a neutral teaching support: flagging a risk only helps teachers.",
+        "It is just a neutral teaching support: flagging a risk only helps teachers, who remain free to take it into account or to ignore it when they speak with the family and with the pupil at the end of the term.",
         "The problem is communication: just explain better to families how it works.",
         "The platform affects educational opportunities: it is high-risk and needs effective human oversight, data minimisation, explainability and a way to challenge. The school that uses it answers."
       ],
@@ -1317,7 +1317,7 @@ export const en: Locale = {
       consequenceCorrect: "The model's use is governed: clear boundaries between drafting and deciding, effective human review, traceability of prompts and outputs, control of the data entered. It stays useful, it stops deciding on its own.",
       consequenceWrong: "The do-it-all model spreads to more processes. Productivity rises. And every now and then a decision rests on something the model simply invented.",
       motivations: [
-        "A general model is just a tool: internal use needs no particular rules.",
+        "A general model is just a tool: internal use needs no particular rules, because the office using it remains an office like any other and the provider has already published its terms of use and its technical documentation on its own public website.",
         "The general model is neither banned nor automatically high-risk, but here it is used in relevant decisions without control: it needs use governance (effective human review, traceability, limits, allowed data). The deployer answers.",
         "A disclaimer reminding that answers must be checked is enough."
       ],

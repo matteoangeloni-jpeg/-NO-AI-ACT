@@ -839,7 +839,7 @@
         "motivations": [
           "Das System ist ungenau und sollte ausgesetzt werden, bis der Lieferant ausreichende Genauigkeit im Einsatz belegt.",
           "Die Vorhersage eines individuellen Straftatrisikos allein durch Profiling ist verboten. Genauigkeit macht das Verbotene nicht rechtmäßig.",
-          "Die Polizei darf jedes Hilfsmittel verwenden: Die endgültige Entscheidung trifft weiterhin ein Beamter."
+          "Die Polizei darf jedes Hilfsmittel verwenden: Die endgültige Entscheidung trifft weiterhin ein Beamter, der die Maßnahme unterschreibt und persönlich dafür einsteht."
         ],
         "debriefQuestions": [
           "Warum verbietet die Verordnung individuelle Kriminalitätsvorhersage durch Profiling, statt sie als hochriskant zu regeln?",
@@ -877,7 +877,7 @@
         "consequenceWrong": "Der Anbieter zieht die falsche Lehre: Beim nächsten Mal sucht er gar nicht erst nach Verzerrungen. Der Abstand steigt wieder auf vierzehn Punkte. Diesmal misst ihn niemand.",
         "motivations": [
           "Artikel 4a erlaubt besondere Daten zur Verzerrungssuche unter sechs kumulativen Bedingungen. Weitergabe und fehlende Notwendigkeitsbegründung verletzen zwei davon. Die Verarbeitung ist trotz erfolgreicher Korrektur rechtswidrig.",
-          "Der Anbieter verarbeitete Herkunfts- und Gesundheitsdaten. Das System muss gesperrt werden, bis ausschließlich Methoden ohne sensible Daten eingesetzt werden.",
+          "Der Anbieter verarbeitete Herkunfts- und Gesundheitsdaten. Das System muss gesperrt werden, bis ausschließlich Methoden ohne sensible Daten eingesetzt werden, denn jede Verwendung dieser Kategorien bei der Personalauswahl ist grundsätzlich ausgeschlossen.",
           "Die Verzerrung wurde korrigiert und der Abstand geschlossen. Das Ergebnis belegt die Verhältnismäßigkeit; das Verzeichnis zu ergänzen genügt."
         ],
         "debriefQuestions": [
@@ -917,7 +917,7 @@
         "motivations": [
           "Das System macht zu viele Fehler und sollte bis zur Verbesserung der Genauigkeit ausgesetzt werden.",
           "Entscheidungen über wesentliche Leistungen sind hochriskant. Sie brauchen wirksame menschliche Aufsicht vor den Auswirkungen, mit Audit und Rückverfolgbarkeit, nicht erst Prüfung nach Widerspruch.",
-          "Die Behörde muss Betrug bekämpfen können. Wer nichts verbirgt, hat von einer weiteren Prüfung nichts zu fürchten."
+          "Die Behörde muss Betrug bekämpfen können. Wer nichts verbirgt, hat von einer weiteren Prüfung nichts zu fürchten, und wer versehentlich gesperrt wurde, kann jederzeit innerhalb von dreißig Tagen Widerspruch einlegen."
         ],
         "debriefQuestions": [
           "Warum ist eine menschliche Prüfung erst nach Widerspruch keine wirksame Aufsicht? Wer trägt inzwischen die Fehlerkosten?",
@@ -1147,7 +1147,7 @@
         "consequenceWrong": "Das System wird aufgerüstet. Proteste gehen um 70 % zurück. Der Jahresbericht nennt es eine „Verbesserung der öffentlichen Ordnung“.",
         "motivations": [
           "Das System erzeugt zu viele falsche Treffer und muss geprüft werden.",
-          "Die Erkennungsgenauigkeit sollte verbessert werden, um Fehler zu verringern.",
+          "Das Problem ist die technische Qualität: Mit einer niedrigeren Fehlerquote, regelmäßigen Prüfungen der falschen Treffer und angepassten Schwellenwerten wird die Echtzeiterkennung vertretbar.",
           "Biometrische Fernidentifizierung in Echtzeit im öffentlichen Raum zu Strafverfolgungszwecken ist nach Artikel 5 verboten, außer in abschließend aufgeführten Fällen."
         ],
         "debriefQuestions": [
@@ -1200,7 +1200,7 @@
         "consequenceCorrect": "Der soziale Punktwert wird abgeschaltet. Prioritäten folgen wieder relevanten, begründeten, anfechtbaren Kriterien. Die Beschwerdestelle öffnet: langsam, menschlich, überprüfbar.",
         "consequenceWrong": "Der Bürgerkredit wird auf Verkehr und Kantinen ausgeweitet. Die Effizienz steigt. Ganze Viertel rutschen auf jeder Liste nach unten, ohne den Grund zu kennen.",
         "motivations": [
-          "Ein übliches Instrument der Verwaltungseffizienz: Es optimiert Wartezeiten und Prioritäten.",
+          "Ein übliches Instrument der Verwaltungseffizienz: Es ordnet Prioritäten, verkürzt die Wartezeiten an den Schaltern und überlässt die Prüfung des einzelnen Vorgangs weiterhin der zuständigen Person.",
           "Der Punktwert bündelt soziales Verhalten und sachfremde Daten, um wesentliche Dienste in anderen Kontexten zu begrenzen. Er fällt unter das Verbot sozialer Bewertung.",
           "Bürger erhalten keine angemessenen Erklärungen zum Punktwert."
         ],
@@ -1256,7 +1256,7 @@
         "motivations": [
           "Ein einfacher Informationsdienst: Irrt er sich, trägt der Bürger die Verantwortung für sein Vertrauen.",
           "Der Assistent erzeugt Vertrauen. Er braucht Maschinentransparenz, richtige Auskünfte, menschlichen Kontakt und Rückverfolgbarkeit. Die einsetzende Stelle bleibt verantwortlich.",
-          "Ein rein technisches Problem: Der Lieferant muss nur das Modell aktualisieren."
+          "Ein rein technisches Problem: Der Lieferant muss nur das Modell aktualisieren, es mit den falschen Antworten nachtrainieren und einen Hinweis unter das Chatfenster setzen, dann kann der Dienst genau so bleiben."
         ],
         "debriefQuestions": [
           "Wann wird ein automatischer Assistent für Bürger zu einer verlässlichen Quelle?",
@@ -1309,7 +1309,7 @@
         "consequenceWrong": "Das System geht unverändert in Betrieb. Es funktioniert, bis es sich irrt. Dann kann es in der Behörde niemand öffnen, erklären oder stoppen.",
         "motivations": [
           "Undurchsichtiger Kauf eines Hochrisikosystems: Dokumentation, Prüfkriterien, Zugangs- und Auditrechte sowie Verantwortung fehlen. Die einsetzende Behörde bleibt verantwortlich.",
-          "Die Vergabe ist ordnungsgemäß. Bei zertifizierten Produkten braucht die Behörde nichts weiter zu verlangen.",
+          "Die Vergabe ist ordnungsgemäß. Ist das Produkt zertifiziert und hat der Anbieter die höchste Punktzahl erreicht, braucht die Behörde nichts weiter zu verlangen; die technische Dokumentation bleibt Sache des Herstellers.",
           "Ein Transparenzproblem gegenüber Bürgern: Die Vergabeunterlagen zu veröffentlichen genügt."
         ],
         "debriefQuestions": [
@@ -1362,7 +1362,7 @@
         "consequenceCorrect": "Die Plattform hilft wieder, statt zu urteilen. Lehrkräfte dürfen begründet abweichen. Familien erhalten Erklärungen und können widersprechen. Gesammelt werden nur nötige Daten.",
         "consequenceWrong": "Der Risikowert erfasst nun Berufsberatung und Stipendien. Die Schule wird „effizienter“. Manche Schüler bleiben markiert, ohne zu wissen, warum.",
         "motivations": [
-          "Bloß eine neutrale Unterrichtshilfe: Risikohinweise helfen nur den Lehrkräften.",
+          "Bloß eine neutrale Unterrichtshilfe: Risikohinweise helfen nur den Lehrkräften, denen es weiterhin freisteht, sie zu berücksichtigen oder zu übergehen, wenn sie am Ende des Schulhalbjahres mit der Familie und mit den Lernenden sprechen.",
           "Ein Kommunikationsproblem: Den Familien die Funktionsweise besser zu erklären genügt.",
           "Die Plattform beeinflusst Bildungschancen. Sie ist hochriskant und braucht wirksame menschliche Aufsicht, Datenminimierung, Erklärbarkeit und einen Beschwerdeweg. Die einsetzende Schule trägt Verantwortung."
         ],
@@ -1416,7 +1416,7 @@
         "consequenceCorrect": "Die Nutzung wird geregelt: klare Trennung zwischen Entwerfen und Entscheiden, wirksame menschliche Prüfung, rückverfolgbare Ein- und Ausgaben und Datenkontrolle. Das Modell bleibt nützlich und entscheidet nicht mehr allein.",
         "consequenceWrong": "Das Allzweckmodell breitet sich auf weitere Abläufe aus. Die Produktivität steigt. Gelegentlich beruht eine Entscheidung auf etwas, das das Modell schlicht erfunden hat.",
         "motivations": [
-          "Ein allgemeines Modell ist nur ein Werkzeug. Interne Nutzung braucht keine besonderen Regeln.",
+          "Ein allgemeines Modell ist nur ein Werkzeug. Interne Nutzung braucht keine besonderen Regeln, denn die Stelle, die es einsetzt, bleibt eine Stelle wie jede andere, und der Anbieter hat seine Nutzungsbedingungen und die technische Dokumentation bereits auf der eigenen Website veröffentlicht.",
           "Das Modell ist weder verboten noch automatisch hochriskant. Hier beeinflusst es aber relevante Entscheidungen ohne Kontrolle. Sein Einsatz braucht wirksame menschliche Prüfung, Rückverfolgbarkeit, Grenzen und erlaubte Daten. Der Betreiber trägt Verantwortung.",
           "Ein Hinweis, dass Antworten geprüft werden müssen, genügt."
         ],

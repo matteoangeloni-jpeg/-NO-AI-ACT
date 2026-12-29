@@ -839,7 +839,7 @@
         "motivations": [
           "Het systeem is onnauwkeurig en moet worden opgeschort totdat de leverancier voldoende nauwkeurigheid in de praktijk aantoont.",
           "Het voorspellen van iemands risico op een strafbaar feit uitsluitend op basis van profilering is verboden. Nauwkeurigheid maakt niet rechtmatig wat de verordening verbiedt.",
-          "De politie mag elk ondersteunend instrument gebruiken: de uiteindelijke beslissing blijft bij een menselijke agent."
+          "De politie mag elk ondersteunend instrument gebruiken: de uiteindelijke beslissing blijft bij een menselijke agent, die de maatregel ondertekent en er persoonlijk voor instaat in zijn verslag."
         ],
         "debriefQuestions": [
           "Waarom verbiedt de verordening individuele criminaliteitsvoorspelling op basis van profilering in plaats van die als hoog risico te reguleren?",
@@ -877,7 +877,7 @@
         "consequenceWrong": "De aanbieder leert de verkeerde les: de volgende keer zoekt hij helemaal niet naar bias. Het verschil keert terug naar veertien procentpunten en deze keer meet niemand het.",
         "motivations": [
           "Artikel 4 bis staat verwerking van bijzondere persoonsgegevens toe om bias op te sporen, maar onder zes cumulatieve voorwaarden. Doorgifte aan een derde partij en ontbrekende vastlegging van de noodzaak schenden er twee. De verwerking is onrechtmatig, ook als de correctie werkte.",
-          "De aanbieder verwerkte gegevens over etnische afkomst en gezondheid van sollicitanten. Het systeem moet worden geblokkeerd totdat uitsluitend methoden zonder gevoelige gegevens worden gebruikt.",
+          "De aanbieder verwerkte gegevens over etnische afkomst en gezondheid van sollicitanten. Het systeem moet worden geblokkeerd totdat uitsluitend methoden zonder gevoelige gegevens worden gebruikt, want elk gebruik van deze categorieën bij personeelsselectie is in beginsel uitgesloten en geen enkele controle op vooringenomenheid kan dat rechtvaardigen.",
           "De bias is gecorrigeerd en de kloof is verdwenen. Dat resultaat toont aan dat de verwerking evenredig was; het aanvullen van het register volstaat."
         ],
         "debriefQuestions": [
@@ -917,7 +917,7 @@
         "motivations": [
           "Het systeem maakt te veel fouten en moet worden opgeschort totdat de nauwkeurigheid verbetert.",
           "Beslissen over essentiële uitkeringen is hoog risico. Effectief menselijk toezicht is nodig vóór de gevolgen, met audit en traceerbaarheid; alleen controle na bezwaar volstaat niet.",
-          "De dienst moet fraude kunnen bestrijden. Wie niets te verbergen heeft, hoeft niet bang te zijn voor een extra controle."
+          "De dienst moet fraude kunnen bestrijden. Wie niets te verbergen heeft, hoeft niet bang te zijn voor een extra controle, en wie bij vergissing is geschorst kan altijd binnen dertig dagen bezwaar maken."
         ],
         "debriefQuestions": [
           "Waarom is menselijke herbeoordeling „alleen na bezwaar” geen effectief toezicht? Wie draagt intussen de kosten van de fout?",
@@ -1147,7 +1147,7 @@
         "consequenceWrong": "Het systeem wordt uitgebreid. Het aantal demonstraties daalt met 70%. Het jaarverslag noemt dit een „verbetering van de openbare orde”.",
         "motivations": [
           "Het systeem geeft te veel fout-positieve resultaten en moet worden gecontroleerd.",
-          "De herkenningsnauwkeurigheid moet worden verbeterd om fouten te verminderen.",
+          "Het probleem is de technische kwaliteit: met een lager foutpercentage, periodieke controles van de fout-positieve resultaten en bijgestelde drempelwaarden wordt herkenning in real time aanvaardbaar.",
           "Biometrische identificatie op afstand in real time, in voor het publiek toegankelijke ruimten en voor rechtshandhaving, is verboden volgens artikel 5, behoudens limitatieve uitzonderingen."
         ],
         "debriefQuestions": [
@@ -1200,7 +1200,7 @@
         "consequenceCorrect": "De maatschappelijke score wordt uitgeschakeld. Prioriteiten volgen weer relevante, gemotiveerde en aanvechtbare criteria. Het bezwaarloket heropent: traag, menselijk, controleerbaar.",
         "consequenceWrong": "Maatschappelijk krediet wordt uitgebreid naar vervoer en kantines. De efficiëntie stijgt. Hele wijken zakken naar de onderkant van elke lijst zonder te weten waarom.",
         "motivations": [
-          "Dit is een normaal instrument voor bestuurlijke efficiëntie: het optimaliseert wachtrijen en prioriteiten.",
+          "Dit is een normaal instrument voor bestuurlijke efficiëntie: het ordent prioriteiten, verkort de wachtrijen aan de loketten en laat de beoordeling van het afzonderlijke dossier nog altijd bij de ambtenaar.",
           "De score combineert sociaal gedrag en niet-relevante gegevens om toegang tot essentiële diensten te beperken in niet-gerelateerde contexten. Dit valt onder verboden sociale scoring.",
           "Burgers krijgen onvoldoende uitleg over de score."
         ],
@@ -1256,7 +1256,7 @@
         "motivations": [
           "Het is een eenvoudige informatiedienst. Als die zich vergist, is de burger die erop vertrouwde verantwoordelijk.",
           "De automatische assistent wekt vertrouwen. Nodig zijn transparantie over de machine, juiste informatie, menselijk contact en traceerbaarheid. De instantie blijft verantwoordelijk voor het gebruik.",
-          "Dit is uitsluitend een technisch probleem. De leverancier hoeft alleen het model bij te werken."
+          "Dit is uitsluitend een technisch probleem. De leverancier hoeft alleen het model bij te werken, het opnieuw te trainen op de verkeerde antwoorden en een melding onder het chatvenster te zetten, dan kan de dienst precies zo blijven."
         ],
         "debriefQuestions": [
           "Wanneer wordt een geautomatiseerde assistent een bron waarop de burger vertrouwt?",
@@ -1309,7 +1309,7 @@
         "consequenceWrong": "Het systeem gaat ongewijzigd in gebruik. Het werkt, totdat het fouten maakt. En dan kan niemand binnen de instantie het openen, uitleggen of stoppen.",
         "motivations": [
           "Ondoorzichtige inkoop van een hoogrisicosysteem: documentatie, controlecriteria, toegangs- en auditrechten en verantwoordelijkheden ontbreken. De instantie die het systeem gebruikt, blijft verantwoording verschuldigd.",
-          "De aanbesteding is in orde. Als het product gecertificeerd is, hoeft de instantie niets meer te vragen.",
+          "De aanbesteding is in orde. Als het product gecertificeerd is en de leverancier met de hoogste score heeft gewonnen, hoeft de instantie niets meer te vragen; de technische documentatie blijft een zaak van de fabrikant, die deze van een aangemelde instantie heeft gekregen.",
           "Het is een transparantieprobleem voor burgers. Publicatie van de aanbestedingsstukken volstaat."
         ],
         "debriefQuestions": [
@@ -1362,7 +1362,7 @@
         "consequenceCorrect": "Het platform wordt weer ondersteuning in plaats van een oordeel: docenten kunnen afwijken en moeten dat motiveren, gezinnen krijgen uitleg en kunnen bezwaar maken, en gegevensverzameling wordt tot het noodzakelijke beperkt.",
         "consequenceWrong": "De risicoscore verspreidt zich naar begeleiding en beurzen. De school wordt efficiënter. Sommige leerlingen blijven gemarkeerd zonder te weten waarom.",
         "motivations": [
-          "Het is slechts een neutraal leerhulpmiddel. Een risico signaleren helpt docenten alleen maar.",
+          "Het is slechts een neutraal leerhulpmiddel. Een risico signaleren helpt docenten alleen maar; zij blijven vrij om er rekening mee te houden of het te negeren wanneer zij aan het eind van het trimester met het gezin en met de leerling spreken.",
           "Het probleem is communicatie. Een betere uitleg aan gezinnen over de werking volstaat.",
           "Het platform beïnvloedt onderwijskansen. Het heeft een hoog risico en vereist effectief menselijk toezicht, gegevensminimalisatie, uitleg en bezwaar. De school die het gebruikt, blijft verantwoordelijk."
         ],
@@ -1416,7 +1416,7 @@
         "consequenceCorrect": "Het modelgebruik krijgt regels: duidelijke grenzen tussen concepten schrijven en beslissen, effectieve menselijke beoordeling, traceerbare prompts en uitvoer, en controle van ingevoerde gegevens. Het blijft nuttig en stopt met zelfstandig beslissen.",
         "consequenceWrong": "Het model dat alles doet verspreidt zich naar meer processen. De productiviteit stijgt. Af en toe berust een beslissing op iets wat het model eenvoudigweg heeft verzonnen.",
         "motivations": [
-          "Een algemeen model is slechts een hulpmiddel. Voor intern gebruik zijn geen bijzondere regels nodig.",
+          "Een algemeen model is slechts een hulpmiddel. Voor intern gebruik zijn geen bijzondere regels nodig, want de dienst die het inzet blijft een dienst zoals alle andere, en de aanbieder heeft zijn gebruiksvoorwaarden en de technische documentatie al op de eigen website gepubliceerd, zodat de instantie daarop kan vertrouwen.",
           "Het algemene model is niet verboden en niet automatisch hoog risico. Hier beïnvloedt het relevante beslissingen zonder controle. Nodig is gebruiksgovernance: effectieve menselijke beoordeling, traceerbaarheid, grenzen en toegestane gegevens. De gebruiksverantwoordelijke blijft verantwoordelijk.",
           "Een disclaimer dat antwoorden moeten worden gecontroleerd, is voldoende."
         ],

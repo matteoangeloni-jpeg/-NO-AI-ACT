@@ -12,6 +12,7 @@
  */
 import { PLAYABLE_CASES } from '../../src/game/data/cases.ts';
 import { LOCALES, LANGUAGE_CODES } from '../../src/game/i18n/index.ts';
+import { motivationOrder } from '../../src/game/data/motivationOrder.ts';
 
 const lunghezza = (s) => s.normalize('NFC').replace(/\s+/g, ' ').trim().length;
 const righe = [];
@@ -23,7 +24,11 @@ for (const lang of LANGUAGE_CODES) {
     const ordinate = [...lung].sort((a, b) => b - a);
     const rango = ordinate.indexOf(lung[atteso]) + 1;
     const pariMerito = lung.filter((x) => x === lung[atteso]).length > 1;
-    righe.push({ lang, caso: caso.id, fileCode: caso.fileCode, lung, atteso, rango, pariMerito,
+    // La posizione che conta è quella MOSTRATA, non l'indice nei dati:
+    // dal 29 dicembre 2026 il passo 4 presenta le motivazioni nell'ordine
+    // derivato da motivationOrder (vedi quel file).
+    const slot = motivationOrder(caso.id).indexOf(atteso);
+    righe.push({ lang, caso: caso.id, fileCode: caso.fileCode, lung, atteso, slot, rango, pariMerito,
       piuLunga: !pariMerito && lung[atteso] === Math.max(...lung),
       piuCorta: !pariMerito && lung[atteso] === Math.min(...lung) });
   }
@@ -34,14 +39,16 @@ console.log(`Combinazioni caso–lingua misurate: ${totale}`);
 console.log(`Scorciatoia «scegli la più lunga»  : ${percentuale(righe.filter((r) => r.piuLunga).length)}`);
 console.log(`Scorciatoia «scegli la più corta»  : ${percentuale(righe.filter((r) => r.piuCorta).length)}`);
 for (const pos of [0, 1, 2]) {
-  console.log(`Scorciatoia «posizione fissa ${pos}»   : ${percentuale(righe.filter((r) => r.atteso === pos).length)}`);
+  console.log(`Scorciatoia «premi sempre ${pos + 1}»     : ${percentuale(righe.filter((r) => r.slot === pos).length)}`);
+}
+for (const pos of [0, 1, 2]) {
+  console.log(`  (indice ${pos} nei dati, non mostrato) : ${percentuale(righe.filter((r) => r.atteso === pos).length)}`);
 }
 console.log(`Pari merito di lunghezza           : ${righe.filter((r) => r.pariMerito).length}`);
-console.log('\nPer lingua (quante volte la più lunga è quella attesa):');
+console.log('\nPer lingua (più lunga / più corta è quella attesa; il caso dà 4,67 su 14):');
 for (const lang of LANGUAGE_CODES) {
   const q = righe.filter((r) => r.lang === lang);
-  const n = q.filter((r) => r.piuLunga).length;
-  console.log(`  ${lang}: ${n}/${q.length}`);
+  console.log(`  ${lang}: più lunga ${q.filter((r) => r.piuLunga).length}/${q.length} · più corta ${q.filter((r) => r.piuCorta).length}/${q.length}`);
 }
 const fuori = righe.filter((r) => !r.piuLunga);
 console.log(`\nEccezioni alla regola «la più lunga è quella attesa»: ${fuori.length}`);

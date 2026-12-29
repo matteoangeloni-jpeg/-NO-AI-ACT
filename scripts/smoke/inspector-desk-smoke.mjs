@@ -110,8 +110,16 @@ const assertComparison = async (stage) => {
     return hasClose && hasPairNavigation && !exposesDesk;
   }, undefined, { timeout: 5000 }).catch(() => fail.push(`${stage}: livello azioni non sincronizzato col confronto`));
   const texts = await sceneTexts();
-  for (const required of ['CONFRONTO REPERTI', 'COPPIA 3 DI 3', 'REPERTO 04', 'REPERTO 05', 'FONTE', 'FUNZIONE']) {
+  for (const required of ['CONFRONTO REPERTI', 'COPPIA 3 DI 3', 'REPERTO 04', 'REPERTO 05', 'FONTE']) {
     if (!texts.some((text) => text.includes(required))) fail.push(`${stage}: manca "${required}"`);
+  }
+  // G01 — questa riga pretendeva «FUNZIONE», cioè pretendeva il difetto. Il
+  // confronto stampava «FUNZIONE: prova decisiva» e consegnava il giudizio
+  // dell'autore prima che il giocatore decidesse. La regola è ora rovesciata:
+  // l'etichetta e il suo valore NON devono comparire. Il confronto resta,
+  // con fonte e testo dei reperti: a mancare è solo il verdetto anticipato.
+  for (const leaked of ['FUNZIONE', 'PROVA DECISIVA', 'prova decisiva']) {
+    if (texts.some((text) => text.includes(leaked))) fail.push(`${stage}: il confronto rivela ancora "${leaked}"`);
   }
   const visibleActions = await page.locator('#action-layer button:not([hidden])').allTextContents();
   if (!visibleActions.some((label) => /Torna ai reperti|Torna alla decisione/i.test(label))) {

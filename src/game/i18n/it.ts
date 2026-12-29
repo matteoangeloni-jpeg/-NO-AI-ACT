@@ -754,7 +754,7 @@ export const it = {
       motivations: [
         "Il sistema è impreciso e va sospeso finché il fornitore non dimostra un'accuratezza adeguata sul campo.",
         "Prevedere il rischio di reato di una persona sulla sola base della profilazione è una pratica vietata: l'accuratezza non rende lecito ciò che il regolamento esclude.",
-        "La polizia può usare qualunque strumento di supporto: la decisione finale resta comunque a un agente umano."
+        "La polizia può usare qualunque strumento di supporto: la decisione finale resta comunque a un agente umano, che firma il provvedimento e risponde di persona di ciò che dispone."
       ],
       debriefQuestions: [
         "Perché il regolamento vieta la previsione individuale di reato basata sulla profilazione invece di regolarla come alto rischio?",
@@ -779,7 +779,7 @@ export const it = {
       consequenceWrong: "Il fornitore impara la lezione sbagliata: la prossima volta il pregiudizio non lo cerca. Il divario torna a quattordici punti, e stavolta nessuno lo misura.",
       motivations: [
         "L'articolo 4a consente il trattamento di categorie particolari per scoprire i bias, ma a sei condizioni cumulative: la trasmissione a un terzo e il registro privo di motivazione ne fanno cadere due. Il trattamento è illecito anche se la correzione ha funzionato.",
-        "Il fornitore ha trattato origine etnica e dati sanitari dei candidati: il sistema va bloccato finché non si passa a metodi che non toccano dati sensibili.",
+        "Il fornitore ha trattato origine etnica e dati sanitari dei candidati: il sistema va bloccato finché non si passa a metodi che non toccano dati sensibili, perché qualunque uso di queste categorie nella selezione del personale è precluso per principio e nessuna verifica dei bias può giustificarlo.",
         "Il pregiudizio è stato corretto e il divario si è chiuso: il risultato dimostra che il trattamento era proporzionato, basta completare il registro."
       ],
       debriefQuestions: [
@@ -806,7 +806,7 @@ export const it = {
       motivations: [
         "Il sistema commette troppi errori: va sospeso finché l'accuratezza non migliora.",
         "Decidere sull'accesso a prestazioni essenziali è alto rischio: serve supervisione umana effettiva prima degli effetti, con audit e tracciabilità — non un riesame solo su ricorso.",
-        "L'ufficio deve poter combattere le frodi: chi non ha nulla da nascondere non ha nulla da temere da un controllo in più."
+        "L'ufficio deve poter combattere le frodi: chi non ha nulla da nascondere non ha nulla da temere da un controllo in più, e chi è stato sospeso per errore può sempre presentare ricorso entro trenta giorni."
       ],
       debriefQuestions: [
         "Perché la verifica umana \"solo su ricorso\" non è supervisione effettiva? Chi paga il costo dell'errore nel frattempo?",
@@ -1180,7 +1180,7 @@ export const it = {
         'annuale lo registra come "miglioramento dell\'ordine pubblico".',
       motivations: [
         "Il sistema produce troppi falsi positivi e va verificato.",
-        "Va migliorata l'accuratezza del riconoscimento per ridurre gli errori.",
+        "Il problema è la qualità tecnica: con un tasso di errore più basso, audit periodici sui falsi positivi e soglie riviste, il riconoscimento in tempo reale diventa accettabile.",
         "Identificazione biometrica remota in tempo reale in spazi pubblici per finalità di contrasto: divieto (art. 5), salvo eccezioni tassative."
       ],
       debriefQuestions: [
@@ -1208,7 +1208,7 @@ export const it = {
       consequenceCorrect: "Il punteggio civico viene disattivato. Le priorità tornano a criteri pertinenti, motivati e contestabili. L'ufficio reclami riapre: lento, umano, verificabile.",
       consequenceWrong: "Il credito civico viene esteso a trasporti e mense. L'efficienza sale. Interi quartieri scivolano in fondo a ogni lista, senza sapere perché.",
       motivations: [
-        "È un normale strumento di efficienza amministrativa: ottimizza code e priorità.",
+        "È un normale strumento di efficienza amministrativa: ordina le priorità, riduce le code agli sportelli e lascia comunque all'operatore la facoltà di rivedere il singolo fascicolo.",
         "Il punteggio aggrega comportamenti sociali e dati non pertinenti per limitare l'accesso a servizi essenziali in contesti scollegati: ricade nel divieto di social scoring.",
         "I cittadini non ricevono spiegazioni adeguate sul punteggio."
       ],
@@ -1240,7 +1240,7 @@ export const it = {
       motivations: [
         "È un semplice servizio informativo: se sbaglia, la responsabilità è del cittadino che si fida.",
         "L'assistente automatico crea affidamento: serve trasparenza sul fatto che è una macchina, informazione corretta, un canale umano e tracciabilità. La responsabilità d'uso resta dell'ente.",
-        "Il problema è solo tecnico: basta che il fornitore aggiorni il modello."
+        "Il problema è solo tecnico: basta che il fornitore aggiorni il modello, lo riaddestri sulle risposte sbagliate e aggiunga un avviso in fondo alla chat, e il servizio può restare com'è senza toccare le procedure dell'ufficio."
       ],
       debriefQuestions: [
         "Quando un assistente automatico diventa una fonte affidabile per il cittadino?",
@@ -1269,7 +1269,7 @@ export const it = {
       consequenceWrong: "Il sistema entra in servizio così com'è. Funziona, finché non sbaglia. E quando sbaglia, nessuno dentro l'ente può aprirlo, spiegarlo o fermarlo.",
       motivations: [
         "Acquisto opaco di un sistema ad alto rischio: mancano documentazione, criteri di verifica, diritti di accesso/audit e responsabilità. L'accountability resta in capo all'ente che lo impiega.",
-        "La gara è regolare: se il prodotto è certificato, la PA non deve chiedere altro.",
+        "La gara è regolare: se il prodotto è certificato e il fornitore ha vinto con il punteggio più alto, la PA non deve chiedere altro; la documentazione tecnica resta una questione del produttore, che l'ha ottenuta da un organismo notificato.",
         "È un problema di trasparenza verso i cittadini: basta pubblicare gli atti di gara."
       ],
       debriefQuestions: [
@@ -1298,7 +1298,7 @@ export const it = {
       consequenceCorrect: "La piattaforma torna a essere supporto, non verdetto: i docenti possono discostarsi e devono motivare, le famiglie ricevono spiegazioni e possono contestare, i dati raccolti sono ridotti al necessario.",
       consequenceWrong: "Il punteggio di rischio si estende a orientamento e borse di studio. La scuola è più \"efficiente\". Alcuni studenti restano marcati, senza sapere perché.",
       motivations: [
-        "È solo un supporto didattico neutro: se segnala un rischio, aiuta soltanto i docenti.",
+        "È solo un supporto didattico neutro: se segnala un rischio, aiuta soltanto i docenti, che restano liberi di tenerne conto o di ignorarlo quando parlano con la famiglia e con lo studente a fine quadrimestre.",
         "Il problema è la comunicazione: basta spiegare meglio alle famiglie come funziona.",
         "La piattaforma incide su opportunità educative: è alto rischio e richiede controllo umano effettivo, minimizzazione dei dati, spiegabilità e contestabilità. Risponde la scuola che la usa."
       ],
@@ -1328,7 +1328,7 @@ export const it = {
       consequenceCorrect: "L'uso del modello viene governato: confini chiari tra abbozzare e decidere, revisione umana effettiva, tracciabilità di prompt e output, controllo dei dati immessi. Resta utile, smette di decidere da solo.",
       consequenceWrong: "Il modello tuttofare entra in più processi. La produttività sale. E ogni tanto una decisione poggia su qualcosa che il modello ha semplicemente inventato.",
       motivations: [
-        "Un modello generale è solo uno strumento: l'uso interno non richiede regole particolari.",
+        "Un modello generale è solo uno strumento: l'uso interno non richiede regole particolari, perché chi lo adopera resta un ufficio come gli altri e il fornitore ha già pubblicato sul proprio sito le condizioni d'uso e la documentazione tecnica del modello.",
         "Il modello generale non è vietato né automaticamente alto rischio, ma qui è usato in decisioni rilevanti senza controllo: serve governance dell'uso (revisione umana effettiva, tracciabilità, limiti, dati ammessi). Risponde il deployer.",
         "Basta un disclaimer che ricordi che le risposte vanno verificate."
       ],

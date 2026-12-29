@@ -898,7 +898,7 @@ export const fr = {
       motivations: [
         "Le système est imprécis et doit être suspendu jusqu'à ce que le fournisseur démontre une exactitude adéquate sur le terrain.",
         "Prévoir le risque d'infraction d'une personne sur la seule base du profilage est une pratique interdite : l'exactitude ne rend pas licite ce que le règlement exclut.",
-        'La police peut utiliser tout outil d\'appui : la décision finale reste de toute façon à un agent humain.'
+        'La police peut utiliser tout outil d\'appui : la décision finale reste de toute façon à un agent humain, qui signe la mesure et répond personnellement de ce qu\'il ordonne dans son rapport.'
       ],
       debriefQuestions: [
         "Pourquoi le règlement interdit-il la prévision individuelle d'infraction fondée sur le profilage, au lieu de l'encadrer comme un haut risque ?",
@@ -942,7 +942,7 @@ export const fr = {
         'Le fournisseur retient la mauvaise leçon : la prochaine fois, il ne cherchera pas le biais. L\'écart revient à quatorze points, et cette fois personne ne le mesure.',
       motivations: [
         "L'article 4 bis autorise le traitement de catégories particulières pour détecter les biais, mais à six conditions cumulatives : la transmission à un tiers et le registre sans motivation en font tomber deux. Le traitement est illicite même si la correction a fonctionné.",
-        "Le fournisseur a traité l'origine ethnique et les données de santé des candidats : le système doit être bloqué jusqu'au passage à des méthodes qui ne touchent pas aux données sensibles.",
+        "Le fournisseur a traité l'origine ethnique et les données de santé des candidats : le système doit être bloqué jusqu'au passage à des méthodes qui ne touchent pas aux données sensibles, car tout usage de ces catégories dans la sélection du personnel est exclu par principe et aucun contrôle des biais ne peut le justifier.",
         "Le biais a été corrigé et l'écart s'est refermé : le résultat démontre que le traitement était proportionné, il suffit de compléter le registre."
       ],
       debriefQuestions: [
@@ -988,7 +988,7 @@ export const fr = {
       motivations: [
         "Le système commet trop d'erreurs : il doit être suspendu jusqu'à ce que l'exactitude s'améliore.",
         "Décider de l'accès à des prestations essentielles est à haut risque : il faut un contrôle humain effectif avant les effets, avec audit et traçabilité — pas un réexamen uniquement sur recours.",
-        "Le bureau doit pouvoir combattre la fraude : qui n'a rien à cacher n'a rien à craindre d'un contrôle de plus."
+        "Le bureau doit pouvoir combattre la fraude : qui n'a rien à cacher n'a rien à craindre d'un contrôle de plus, et la personne suspendue par erreur peut toujours former un recours dans un délai de trente jours."
       ],
       debriefQuestions: [
         "Pourquoi la vérification humaine « seulement sur recours » n'est-elle pas un contrôle effectif ? Qui paie le coût de l'erreur entre-temps ?",
@@ -1372,7 +1372,7 @@ export const fr = {
         'annuel l\'enregistre comme une « amélioration de l\'ordre public ».',
       motivations: [
         'Le système produit trop de faux positifs et doit être vérifié.',
-        "Il faut améliorer l'exactitude de la reconnaissance pour réduire les erreurs.",
+        "Le problème est la qualité technique : avec un taux d'erreur plus faible, des audits périodiques des faux positifs et des seuils révisés, la reconnaissance en temps réel devient acceptable.",
         "Identification biométrique à distance en temps réel dans des espaces publics à des fins répressives : interdiction (art. 5), sauf exceptions limitativement énumérées."
       ],
       debriefQuestions: [
@@ -1430,7 +1430,7 @@ export const fr = {
       consequenceWrong:
         "Le crédit civique est étendu aux transports et aux cantines. L'efficacité augmente. Des quartiers entiers glissent au bas de chaque liste, sans savoir pourquoi.",
       motivations: [
-        "C'est un instrument ordinaire d'efficacité administrative : il optimise les files d'attente et les priorités.",
+        "C'est un instrument ordinaire d'efficacité administrative : il hiérarchise les priorités, réduit les files d'attente aux guichets et laisse malgré tout à l'agent la faculté de réexaminer chaque dossier individuellement.",
         "Le score agrège des comportements sociaux et des données non pertinentes pour limiter l'accès à des services essentiels dans des contextes sans rapport : il relève de l'interdiction de la notation sociale.",
         'Les citoyens ne reçoivent pas d\'explications adéquates sur le score.'
       ],
@@ -1493,7 +1493,7 @@ export const fr = {
       motivations: [
         "C'est un simple service d'information : s'il se trompe, la responsabilité incombe au citoyen qui s'y fie.",
         "L'assistant automatique crée une confiance légitime : il faut la transparence sur le fait qu'il s'agit d'une machine, une information exacte, un canal humain et la traçabilité. La responsabilité d'usage reste à l'organisme.",
-        "Le problème est seulement technique : il suffit que le fournisseur mette le modèle à jour."
+        "Le problème est seulement technique : il suffit que le fournisseur mette le modèle à jour, le réentraîne sur les réponses erronées et ajoute un avertissement au bas de la conversation, et le service peut rester tel quel sans toucher aux procédures du service."
       ],
       debriefQuestions: [
         'Quand un assistant automatique devient-il une source fiable pour le citoyen ?',
@@ -1553,7 +1553,7 @@ export const fr = {
         "Le système entre en service tel quel. Il fonctionne, jusqu'à ce qu'il se trompe. Et quand il se trompe, personne dans l'organisme ne peut l'ouvrir, l'expliquer ou l'arrêter.",
       motivations: [
         "Achat opaque d'un système à haut risque : documentation, critères de vérification, droits d'accès et d'audit et responsabilités manquent. La reddition de comptes reste à la charge de l'organisme qui l'emploie.",
-        "Le marché est régulier : si le produit est certifié, l'administration n'a rien d'autre à demander.",
+        "Le marché est régulier : si le produit est certifié et que le fournisseur l'a emporté avec la meilleure note, l'administration n'a rien d'autre à demander ; la documentation technique reste l'affaire du fabricant, qui l'a obtenue auprès d'un organisme notifié.",
         "C'est un problème de transparence envers les citoyens : il suffit de publier les pièces du marché."
       ],
       debriefQuestions: [
@@ -1613,7 +1613,7 @@ export const fr = {
       consequenceWrong:
         "Le score de risque s'étend à l'orientation et aux bourses. L'école est plus « efficace ». Certains élèves restent marqués, sans savoir pourquoi.",
       motivations: [
-        "Ce n'est qu'un appui pédagogique neutre : s'il signale un risque, il ne fait qu'aider les enseignants.",
+        "Ce n'est qu'un appui pédagogique neutre : s'il signale un risque, il ne fait qu'aider les enseignants, qui restent libres d'en tenir compte ou de l'ignorer lorsqu'ils s'adressent à la famille et à l'élève à la fin du trimestre scolaire.",
         "Le problème est la communication : il suffit de mieux expliquer aux familles comment cela fonctionne.",
         "La plateforme pèse sur les occasions éducatives : elle est à haut risque et exige un contrôle humain effectif, la minimisation des données, l'explicabilité et la contestabilité. C'est l'école qui l'utilise qui répond."
       ],
@@ -1674,7 +1674,7 @@ export const fr = {
       consequenceWrong:
         "Le modèle à tout faire entre dans d'autres procédures. La productivité augmente. Et de temps en temps, une décision repose sur quelque chose que le modèle a simplement inventé.",
       motivations: [
-        "Un modèle à usage général n'est qu'un outil : l'usage interne n'exige pas de règles particulières.",
+        "Un modèle à usage général n'est qu'un outil : l'usage interne n'exige pas de règles particulières, car le service qui l'emploie reste un service comme les autres et le fournisseur a déjà publié ses conditions d'utilisation ainsi que sa documentation technique sur son propre site, accessible à tous.",
         "Le modèle à usage général n'est ni interdit ni automatiquement à haut risque, mais il est ici utilisé dans des décisions importantes sans contrôle : il faut une gouvernance de l'usage (révision humaine effective, traçabilité, limites, données admises). C'est le déployeur qui répond.",
         "Il suffit d'un avertissement rappelant que les réponses doivent être vérifiées."
       ],

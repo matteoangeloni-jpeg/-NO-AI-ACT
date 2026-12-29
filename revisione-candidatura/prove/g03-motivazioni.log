@@ -1,0 +1,43 @@
+Combinazioni caso–lingua misurate: 98
+Scorciatoia «scegli la più lunga»  : 0/98 (0%)
+Scorciatoia «scegli la più corta»  : 24/98 (24%)
+Scorciatoia «premi sempre 1»     : 35/98 (36%)
+Scorciatoia «premi sempre 2»     : 35/98 (36%)
+Scorciatoia «premi sempre 3»     : 28/98 (29%)
+  (indice 0 nei dati, non mostrato) : 28/98 (29%)
+  (indice 1 nei dati, non mostrato) : 49/98 (50%)
+  (indice 2 nei dati, non mostrato) : 21/98 (21%)
+Pari merito di lunghezza           : 1
+
+Per lingua (più lunga / più corta è quella attesa; il caso dà 4,67 su 14):
+  it: più lunga 0/14 · più corta 4/14
+  en: più lunga 0/14 · più corta 4/14
+  fr: più lunga 0/14 · più corta 3/14
+  de: più lunga 0/14 · più corta 4/14
+  es: più lunga 0/14 · più corta 3/14
+  pt: più lunga 0/14 · più corta 3/14
+  nl: più lunga 0/14 · più corta 3/14
+
+Eccezioni alla regola «la più lunga è quella attesa»: 98
+  it AX-031/2032 lunghezze 132/129/135 attesa 1 rango 3
+  it AX-047/2032 lunghezze 128/127/127 attesa 2 rango 2 (pari merito)
+  it AX-052/2032 lunghezze 112/122/129 attesa 0 rango 3
+  it AX-063/2032 lunghezze 134/119/141 attesa 1 rango 3
+  it AX-071/2032 lunghezze 115/130/131 attesa 0 rango 3
+  it AX-088/2032 lunghezze 57/174/138 attesa 2 rango 2
+  it AX-102/2032 lunghezze 179/170/60 attesa 1 rango 2
+  it AX-115/2032 lunghezze 94/186/224 attesa 1 rango 2
+  it AX-121/2032 lunghezze 189/238/82 attesa 0 rango 2
+  it AX-128/2032 lunghezze 206/82/187 attesa 2 rango 2
+  it AX-134/2032 lunghezze 253/235/65 attesa 1 rango 2
+  it AX-141/2032 lunghezze 103/165/176 attesa 1 rango 2
+  it AX-152/2032 lunghezze 80/178/203 attesa 1 rango 2
+  it AX-163/2032 lunghezze 262/297/147 attesa 0 rango 2
+  en AX-031/2032 lunghezze 130/131/134 attesa 1 rango 2
+  en AX-047/2032 lunghezze 120/128/110 attesa 2 rango 3
+  en AX-052/2032 lunghezze 110/129/130 attesa 0 rango 3
+  en AX-063/2032 lunghezze 142/118/144 attesa 1 rango 3
+  en AX-071/2032 lunghezze 111/142/133 attesa 0 rango 3
+  en AX-088/2032 lunghezze 65/159/137 attesa 2 rango 2
+
+Scritto g03-motivazioni.csv
