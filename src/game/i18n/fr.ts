@@ -528,6 +528,9 @@ export const fr = {
       qualityWrong: 'DÉCISION NON CONFORME',
       summary: 'Classification : {classification} · Mesure : {measure}',
       territoryLabel: 'EFFET SUR LE TERRITOIRE',
+      territoryLabelPartial: 'EFFET SUR LE TERRITOIRE · LA MESURE NE L\'A PAS ARRÊTÉ',
+      territoryOverblock:
+        'Le système est éteint. Le préjudice cesse, et le service avec lui : les dossiers retournent aux files d\'attente d\'avant, et personne n\'a vérifié où le système se trompait.',
       noteLabel: "NOTE D'ENQUÊTE",
       cityLabel: 'ÉTAT DE LA VILLE',
       cluesMismatch:

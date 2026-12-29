@@ -450,6 +450,9 @@ export const en: Locale = {
       qualityWrong: 'NON-COMPLIANT DECISION',
       summary: 'Classification: {classification} · Measure: {measure}',
       territoryLabel: 'OUTCOME ON THE GROUND',
+      territoryLabelPartial: "OUTCOME ON THE GROUND · THE MEASURE DID NOT STOP IT",
+      territoryOverblock:
+        "The system is switched off. The harm stops, and so does the service: cases go back to the old queues, and no one has checked where the system was going wrong.",
       noteLabel: 'INVESTIGATIVE NOTE',
       cityLabel: 'STATE OF THE CITY',
       cluesMismatch:

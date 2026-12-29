@@ -503,6 +503,8 @@
         "qualityWrong": "DECISÃO NÃO CONFORME",
         "summary": "Classificação: {classification} · Medida: {measure}",
         "territoryLabel": "EFEITOS NO TERRENO",
+        "territoryLabelPartial": "EFEITOS NO TERRENO · A MEDIDA NÃO O TRAVOU",
+        "territoryOverblock": "O sistema é desligado. O dano para, e com ele o serviço: os processos voltam às filas de antes e ninguém verificou onde o sistema errava.",
         "noteLabel": "NOTA DE INVESTIGAÇÃO",
         "cityLabel": "ESTADO DA CIDADE",
         "cluesMismatch": "As provas citadas não sustentavam a classificação: a decisão é contestável.",

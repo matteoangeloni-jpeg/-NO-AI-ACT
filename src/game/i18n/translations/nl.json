@@ -503,6 +503,8 @@
         "qualityWrong": "NIET-CONFORM BESLUIT",
         "summary": "Classificatie: {classification} · Maatregel: {measure}",
         "territoryLabel": "BETROKKEN GEBIED",
+        "territoryLabelPartial": "BETROKKEN GEBIED · DE MAATREGEL HEEFT HET NIET GESTOPT",
+        "territoryOverblock": "Het systeem wordt uitgezet. De schade stopt, en de dienst ook: de dossiers belanden weer in de oude wachtrijen en niemand heeft onderzocht waar het systeem de fout in ging.",
         "noteLabel": "INSPECTIENOTITIE",
         "cityLabel": "TOESTAND VAN DE STAD",
         "cluesMismatch": "De aangehaalde bewijsstukken ondersteunen de classificatie niet: het besluit kan worden aangevochten.",

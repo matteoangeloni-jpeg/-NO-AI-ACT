@@ -503,6 +503,8 @@
         "qualityWrong": "DECISIÓN NO CONFORME",
         "summary": "Clasificación: {classification} · Medida: {measure}",
         "territoryLabel": "EFECTOS SOBRE EL TERRENO",
+        "territoryLabelPartial": "EFECTOS SOBRE EL TERRENO · LA MEDIDA NO LO HA DETENIDO",
+        "territoryOverblock": "El sistema se apaga. El daño cesa, y con él el servicio: los expedientes vuelven a las colas de antes y nadie ha comprobado en qué se equivocaba el sistema.",
         "noteLabel": "NOTA DE INVESTIGACIÓN",
         "cityLabel": "ESTADO DE LA CIUDAD",
         "cluesMismatch": "Las pruebas citadas no sostenían la clasificación: la orden es recurrible.",

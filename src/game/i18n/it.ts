@@ -466,6 +466,9 @@ export const it = {
       qualityWrong: 'DECISIONE NON CONFORME',
       summary: 'Classificazione: {classification} · Misura: {measure}',
       territoryLabel: 'ESITO SUL TERRITORIO',
+      territoryLabelPartial: 'ESITO SUL TERRITORIO · LA MISURA NON L\'HA FERMATO',
+      territoryOverblock:
+        'Il sistema viene spento. Il danno si ferma, e con esso il servizio: le pratiche tornano alle code di prima e nessuno ha verificato dove il sistema sbagliava.',
       noteLabel: 'NOTA INVESTIGATIVA',
       cityLabel: 'STATO DELLA CITTÀ',
       cluesMismatch:

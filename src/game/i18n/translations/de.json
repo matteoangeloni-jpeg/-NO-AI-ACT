@@ -503,6 +503,8 @@
         "qualityWrong": "NICHT KONFORME ENTSCHEIDUNG",
         "summary": "Einstufung: {classification} · Maßnahme: {measure}",
         "territoryLabel": "AUSWIRKUNGEN VOR ORT",
+        "territoryLabelPartial": "AUSWIRKUNGEN VOR ORT · DIE MASSNAHME HAT ES NICHT GESTOPPT",
+        "territoryOverblock": "Das System wird abgeschaltet. Der Schaden endet, der Dienst ebenfalls: Die Vorgänge kehren in die alten Warteschlangen zurück, und niemand hat geprüft, wo das System falsch lag.",
         "noteLabel": "ERMITTLUNGSVERMERK",
         "cityLabel": "ZUSTAND DER STADT",
         "cluesMismatch": "Die zitierten Beweisstücke stützen die Einstufung nicht: Die Anordnung ist anfechtbar.",

@@ -79,6 +79,59 @@ export function noteFor(texts: CaseTexts, quality: OutcomeQuality): string {
   return texts.noteWrong;
 }
 
-export function consequenceFor(texts: CaseTexts, quality: OutcomeQuality): string {
-  return quality === 'wrong' ? texts.consequenceWrong : texts.consequenceCorrect;
+/**
+ * L'EFFETTO OSSERVABILE DIPENDE DALLA MISURA, NON DAL VOTO (difetto G04).
+ *
+ * IL DIFETTO. `consequenceFor` sceglieva il testo in base alla qualità
+ * complessiva del rapporto: un esito PARZIALE riceveva `consequenceCorrect`,
+ * cioè l'esito di una decisione giusta. Su AX-031 lo stesso schermo diceva
+ * «Il sistema viene disattivato» sopra e «andava bloccato» nella nota: due
+ * affermazioni incompatibili sulla stessa decisione. E poiché la qualità
+ * complessiva pesa anche la motivazione e i reperti citati, l'effetto sul
+ * territorio cambiava per ragioni che col territorio non c'entrano nulla.
+ *
+ * COSA FA ORA. L'effetto segue la MISURA IMPARTITA, le tre vie sono distinte
+ * e ciascuna è vera:
+ *
+ *   - `stopped`      la misura è fra quelle corrette: l'esito narrato è
+ *                    quello che quella misura produce (l'audit scopre il
+ *                    bias, le etichette compaiono, il sistema si spegne);
+ *   - `overblocked`  il giocatore ha spento un sistema che andava governato:
+ *                    il danno si ferma, ma non nel modo raccontato da
+ *                    `consequenceCorrect`, che parla di audit o etichette mai
+ *                    disposti. Serve un testo suo (`ui.consequence
+ *                    .territoryOverblock`), uguale per tutti i fascicoli
+ *                    perché descrive il servizio spento, non il caso;
+ *   - `continues`    la misura mitiga o non tocca il punto: il danno prosegue
+ *                    ed è `consequenceWrong` a raccontarlo.
+ *
+ * Nessuna via fa proseguire il danno dopo una sospensione: se il sistema è
+ * spento, la storia non lo estende ad altri uffici.
+ *
+ * La qualità della motivazione resta dov'era: nella nota investigativa, che
+ * di gradi ne ha tre, e nel rapporto.
+ */
+export type TerritoryEffect = 'stopped' | 'overblocked' | 'continues';
+
+export function territoryEffect(caseData: CaseData, measure: Measure): TerritoryEffect {
+  if (caseData.correctMeasures.includes(measure)) return 'stopped';
+  if (measure === 'blocco') return 'overblocked';
+  return 'continues';
+}
+
+/**
+ * Il testo dell'esito sul territorio. `overblockText` arriva dal dizionario
+ * (`ui.consequence.territoryOverblock`): la funzione resta pura e provabile
+ * senza canvas né locale attivo.
+ */
+export function consequenceFor(
+  caseData: CaseData,
+  texts: CaseTexts,
+  measure: Measure,
+  overblockText: string
+): string {
+  const effetto = territoryEffect(caseData, measure);
+  if (effetto === 'stopped') return texts.consequenceCorrect;
+  if (effetto === 'overblocked') return overblockText;
+  return texts.consequenceWrong;
 }
