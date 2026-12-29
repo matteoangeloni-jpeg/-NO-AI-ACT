@@ -770,8 +770,8 @@ export const it = {
       title: "Il pregiudizio corretto",
       scenario: "L'agenzia regionale per il lavoro filtra le candidature con un sistema automatico. Il fornitore annuncia di aver individuato e corretto un pregiudizio che penalizzava i candidati di origine straniera: per trovarlo ha dovuto trattare proprio i dati che lo rivelavano — origine etnica e stato di salute. L'articolo 4a dell'AI Act lo consente in via eccezionale, a sei condizioni. Tutte insieme.",
       clues: [
-        { title: "Registro dei trattamenti", text: "Il registro annota il trattamento delle categorie particolari, ma non dice perché quei dati fossero strettamente necessari né perché altri — sintetici o anonimizzati — non bastassero. Le due motivazioni che l'articolo 4a pretende per iscritto non ci sono." },
-        { title: "Contratto con l'analista esterno", text: "L'analisi è stata affidata a una società di consulenza, e il campione con origine etnica e dati sanitari le è stato trasmesso in chiaro. L'articolo 4a vieta che quei dati siano trasmessi o resi accessibili ad altri soggetti: qui è avvenuto entrambi." },
+        { title: "Registro dei trattamenti", text: "Il registro annota il trattamento delle categorie particolari, ma non dice perché quei dati fossero strettamente necessari né perché altri — sintetici o anonimizzati — non bastassero." },
+        { title: "Contratto con l'analista esterno", text: "L'analisi è stata affidata a una società di consulenza, e il campione con origine etnica e dati sanitari le è stato trasmesso in chiaro." },
         { title: "Relazione sulla correzione", text: "Il pregiudizio c'era ed è sparito: il divario nei tassi di scarto fra i gruppi è passato da quattordici punti a due, e la misura regge a un ricalcolo indipendente. Il lavoro è stato fatto, e fatto bene." }
       ],
       clueSources: ['interna', 'amministrativa', 'tecnica'],
@@ -899,7 +899,7 @@ export const it = {
             'settore. Replica le discriminazioni dei dati storici di assunzione.'
         },
         {
-          title: 'Supervisione di facciata',
+          title: 'Registro delle convalide',
           text:
             'Un addetto "convalida" 1.400 esiti al giorno: 20 secondi a pratica. ' +
             'Il controllo umano esiste sulla carta, non nei fatti.'
@@ -1151,11 +1151,8 @@ export const it = {
           text: 'Le persone vengono fermate senza sapere perché. "Il sistema l\'ha segnalata."'
         },
         {
-          title: 'Tempo reale, spazio pubblico, finalità di contrasto',
-          text:
-            "L'identificazione biometrica opera in diretta su piazze, stazioni e " +
-            'cortei, per finalità di polizia: è il perimetro del divieto, salvo ' +
-            'eccezioni tassative autorizzate.'
+          title: 'Scheda di configurazione dell\'impianto',
+          text: "L'identificazione biometrica opera in diretta su piazze, stazioni e cortei, per finalità di polizia. Il confronto con la galleria dei soggetti di interesse scatta a ogni passaggio, e agli atti non risulta alcuna autorizzazione caso per caso."
         },
         {
           title: 'Errori sproporzionati',

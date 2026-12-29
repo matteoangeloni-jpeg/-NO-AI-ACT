@@ -919,12 +919,12 @@ export const fr = {
         {
           title: 'Registre des traitements',
           text:
-            "Le registre consigne le traitement des catégories particulières, mais ne dit ni pourquoi ces données étaient strictement nécessaires, ni pourquoi d'autres — synthétiques ou anonymisées — ne suffisaient pas. Les deux motifs que l'article 4 bis exige par écrit n'y sont pas."
+            "Le registre consigne le traitement des catégories particulières, mais ne dit ni pourquoi ces données étaient strictement nécessaires, ni pourquoi d'autres — synthétiques ou anonymisées — ne suffisaient pas."
         },
         {
           title: "Contrat avec l'analyste externe",
           text:
-            "L'analyse a été confiée à un cabinet de conseil, et l'échantillon contenant origine ethnique et données de santé lui a été transmis en clair. L'article 4 bis interdit que ces données soient transmises ou rendues accessibles à d'autres : ici, les deux se sont produits."
+            "L'analyse a été confiée à un cabinet de conseil, et l'échantillon contenant origine ethnique et données de santé lui a été transmis en clair."
         },
         {
           title: 'Rapport sur la correction',
@@ -1083,7 +1083,7 @@ export const fr = {
             "changements de secteur. Il reproduit les discriminations des données historiques d'embauche."
         },
         {
-          title: 'Un contrôle de façade',
+          title: 'Registre des validations',
           text:
             "Un agent « valide » 1 400 résultats par jour : 20 secondes par dossier. " +
             "Le contrôle humain existe sur le papier, pas dans les faits."
@@ -1343,11 +1343,8 @@ export const fr = {
             "Les personnes sont interpellées sans savoir pourquoi. « Le système l'a signalée. »"
         },
         {
-          title: 'Temps réel, espace public, finalité répressive',
-          text:
-            "L'identification biométrique opère en direct sur les places, les gares et " +
-            'les cortèges, à des fins de police : c\'est le périmètre de l\'interdiction, sauf ' +
-            'exceptions limitativement énumérées et autorisées.'
+          title: 'Fiche de configuration du dispositif',
+          text: "L'identification biométrique opère en direct sur les places, les gares et les cortèges, à des fins de police. La comparaison avec la galerie des personnes d'intérêt se déclenche à chaque passage, et le dossier ne contient aucune autorisation au cas par cas."
         },
         {
           title: 'Des erreurs disproportionnées',

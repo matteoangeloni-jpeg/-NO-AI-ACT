@@ -145,10 +145,25 @@ describe('accuratezza dei testi normativi (IT)', () => {
     expect(biometria.explanation).not.toMatch(/in linea generale vietata/);
   });
 
-  it('il caso biometria esplicita il perimetro: tempo reale, spazio pubblico, contrasto', () => {
-    const clueTitles = itLocale.cases.case_biometria.clues.map((c) => c.title.toLowerCase()).join(' ');
-    expect(clueTitles).toContain('contrasto');
+  it('il caso biometria esplicita i tre fatti del perimetro, senza recitarne la regola', () => {
+    /**
+     * Questo controllo pretendeva la parola «contrasto» nei TITOLI dei reperti,
+     * e il titolo che la conteneva — «Tempo reale, spazio pubblico, finalità di
+     * contrasto» — recitava la motivazione attesa parola per parola: bastava
+     * accostare i due testi per chiudere il fascicolo senza leggere nulla. È il
+     * punto che il brief segna su AX-088, «titoli che anticipano la regola».
+     *
+     * I tre fatti del perimetro restano obbligatori, dove devono stare: nel
+     * testo del reperto, che ora è una scheda di configurazione e non una
+     * massima giuridica.
+     */
+    const testi = itLocale.cases.case_biometria.clues.map((c) => c.text.toLowerCase()).join(' ');
+    expect(testi, 'manca il tempo reale').toContain('in diretta');
+    expect(testi, 'manca lo spazio pubblico').toMatch(/piazze|stazioni|cortei/);
+    expect(testi, 'manca la finalità di polizia').toContain('finalità di polizia');
     expect(itLocale.cases.case_biometria.scenario.toLowerCase()).toContain('polizia');
+    const titoli = itLocale.cases.case_biometria.clues.map((c) => c.title.toLowerCase()).join(' ');
+    expect(titoli, 'il titolo recita di nuovo la regola').not.toContain('finalità di contrasto');
   });
 
   it('art. 50: distingue i due obblighi e segnala il cumulo con altre categorie', () => {

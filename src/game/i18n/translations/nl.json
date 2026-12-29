@@ -856,11 +856,11 @@
         "clues": [
           {
             "title": "Verwerkingsregister",
-            "text": "Het register vermeldt de verwerking van bijzondere categorieën persoonsgegevens, maar motiveert niet waarom die strikt noodzakelijk waren en evenmin waarom andere gegevens — synthetische of geanonimiseerde — niet zouden volstaan. Beide schriftelijke motiveringen die artikel 4 bis vereist, ontbreken."
+            "text": "Het register vermeldt de verwerking van bijzondere categorieën persoonsgegevens, maar motiveert niet waarom die strikt noodzakelijk waren en evenmin waarom andere gegevens — synthetische of geanonimiseerde — niet zouden volstaan."
           },
           {
             "title": "Contract met de externe analist",
-            "text": "De analyse is uitbesteed aan een adviesbureau. De steekproef met gegevens over etnische afkomst en gezondheid is onversleuteld doorgestuurd. Artikel 4 bis verbiedt doorgifte aan en toegankelijkheid voor andere partijen: hier is beide gebeurd."
+            "text": "De analyse is uitbesteed aan een adviesbureau. De steekproef met gegevens over etnische afkomst en gezondheid is onversleuteld doorgestuurd."
           },
           {
             "title": "Correctierapport",
@@ -975,7 +975,7 @@
             "text": "Het model benadeelt loopbaanonderbrekingen, ouderschapsverlof en overstappen naar andere sectoren. Het herhaalt de discriminatie in historische wervingsgegevens."
           },
           {
-            "title": "Toezicht als façade",
+            "title": "Logboek van de validaties",
             "text": "Eén medewerker „valideert” 1.400 uitkomsten per dag: 20 seconden per dossier. Menselijk toezicht bestaat op papier, niet in de praktijk."
           }
         ],
@@ -1134,8 +1134,8 @@
             "text": "Mensen worden staandegehouden zonder te weten waarom. „Het systeem heeft je gemarkeerd.”"
           },
           {
-            "title": "Realtime, openbare ruimte, rechtshandhaving",
-            "text": "Biometrische identificatie gebeurt live op pleinen, stations en tijdens demonstraties, voor politiedoeleinden. Dat valt binnen het verbod, behoudens de limitatief omschreven en toegestane uitzonderingen."
+            "title": "Configuratieblad van het systeem",
+            "text": "Biometrische identificatie gebeurt live op pleinen, stations en tijdens demonstraties, voor politiedoeleinden. De vergelijking met de galerij van personen van belang loopt bij elke passage, en in het dossier zit geen toestemming per geval."
           },
           {
             "title": "Ongelijk verdeelde fouten",

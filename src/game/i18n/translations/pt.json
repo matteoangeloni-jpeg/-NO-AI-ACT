@@ -856,11 +856,11 @@
         "clues": [
           {
             "title": "Registo das atividades de tratamento",
-            "text": "O registo menciona categorias especiais, mas não justifica por que eram estritamente necessárias nem por que dados sintéticos ou anonimizados não bastariam. Faltam as duas razões escritas exigidas pelo artigo 4.º-A."
+            "text": "O registo menciona categorias especiais, mas não justifica por que eram estritamente necessárias nem por que dados sintéticos ou anonimizados não bastariam."
           },
           {
             "title": "Contrato com o analista externo",
-            "text": "A análise foi subcontratada e a amostra com origem étnica e saúde foi enviada sem cifragem. O artigo 4.º-A proíbe transmitir estes dados a outras partes ou permitir-lhes acesso. Aqui aconteceu ambas as coisas."
+            "text": "A análise foi subcontratada e a amostra com origem étnica e saúde foi enviada sem cifragem."
           },
           {
             "title": "Relatório de correção",
@@ -975,7 +975,7 @@
             "text": "O modelo penaliza pausas profissionais, licenças parentais e mudanças de setor. Reproduz a discriminação dos dados históricos de recrutamento."
           },
           {
-            "title": "Supervisão de fachada",
+            "title": "Registo das validações",
             "text": "Uma pessoa «valida» 1.400 resultados por dia: 20 segundos por processo. O controlo humano existe no papel, não na prática."
           }
         ],
@@ -1134,8 +1134,8 @@
             "text": "As pessoas são intercetadas sem saber porquê. «O sistema assinalou-o.»"
           },
           {
-            "title": "Tempo real, espaço público e fins policiais",
-            "text": "A identificação biométrica funciona em direto em praças, estações e manifestações para fins policiais. É o âmbito da proibição, salvo exceções taxativas e autorizadas."
+            "title": "Ficha de configuração do sistema",
+            "text": "A identificação biométrica funciona em direto em praças, estações e manifestações para fins policiais. A comparação com a galeria de pessoas de interesse é feita em cada passagem e no processo não consta qualquer autorização caso a caso."
           },
           {
             "title": "Erros desproporcionados",

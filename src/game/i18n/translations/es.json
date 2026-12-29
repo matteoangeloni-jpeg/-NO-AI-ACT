@@ -856,11 +856,11 @@
         "clues": [
           {
             "title": "Registro de actividades de tratamiento",
-            "text": "El registro menciona categorías especiales, pero no explica por qué esos datos eran estrictamente necesarios ni por qué no bastaban datos sintéticos o anonimizados. Faltan las dos justificaciones escritas que exige el artículo 4 bis."
+            "text": "El registro menciona categorías especiales, pero no explica por qué esos datos eran estrictamente necesarios ni por qué no bastaban datos sintéticos o anonimizados."
           },
           {
             "title": "Contrato con el analista externo",
-            "text": "Se subcontrató el análisis y se envió sin cifrar la muestra con origen étnico y salud. El artículo 4 bis prohíbe transmitir esos datos a otras partes o permitirles acceso. Aquí ocurrió ambas cosas."
+            "text": "Se subcontrató el análisis y se envió sin cifrar la muestra con origen étnico y salud."
           },
           {
             "title": "Informe de corrección",
@@ -975,7 +975,7 @@
             "text": "El modelo penaliza pausas laborales, permisos parentales y cambios de sector. Reproduce la discriminación de los datos históricos de contratación."
           },
           {
-            "title": "Supervisión de fachada",
+            "title": "Registro de validaciones",
             "text": "Una persona «valida» 1.400 resultados diarios: 20 segundos por expediente. El control humano existe en el papel, pero no en la práctica."
           }
         ],
@@ -1134,8 +1134,8 @@
             "text": "Se para a personas sin explicar por qué. «El sistema te ha señalado»."
           },
           {
-            "title": "Tiempo real, espacio público y fines policiales",
-            "text": "La identificación biométrica funciona en directo en plazas, estaciones y manifestaciones con fines policiales: es el ámbito de la prohibición, salvo excepciones exhaustivas y autorizadas."
+            "title": "Ficha de configuración del sistema",
+            "text": "La identificación biométrica funciona en directo en plazas, estaciones y manifestaciones con fines policiales. El cotejo con la galería de personas de interés se activa en cada paso, y en el expediente no consta ninguna autorización caso por caso."
           },
           {
             "title": "Errores desproporcionados",

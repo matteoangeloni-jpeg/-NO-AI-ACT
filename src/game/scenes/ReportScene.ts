@@ -205,11 +205,26 @@ export class ReportScene extends Phaser.Scene {
     y += 28;
 
     // difficoltà BASE: suggerimento mirato dopo un errore (senza svelare la risposta)
+    /**
+     * IL SUGGERIMENTO ALZAVA LA COLONNA SOLO IN ALCUNE LINGUE (difetto G10).
+     *
+     * Il suggerimento veniva disegnato a `y` e `y` non avanzava: la lezione del
+     * caso, subito sotto, partiva da `y + 24`. In italiano il suggerimento sta
+     * su una riga e i 24 px bastano; in olandese — «Bekijk de aangehaalde
+     * bewijsstukken opnieuw: ondersteunen ze de classificatie werkelijk?» — ne
+     * occupa due, e le due frasi finivano una sopra l'altra. Lo smoke visivo
+     * l'ha trovato a 1920×1080 in nl, il 29 dicembre 2026.
+     *
+     * L'altezza viene misurata sull'oggetto disegnato, come già si fa per la
+     * lezione, invece di essere stimata con una costante: una traduzione più
+     * lunga sposta la colonna da sé, in qualunque lingua.
+     */
     if (shouldShowHint(StateManager.difficulty, result)) {
       const hk = hintKeyFor(result);
       if (hk) {
         this.add.text(left, y, t.ui.difficulty.hintLabel, textStyle(12, COLOR_STR.accentText));
-        this.add.text(left + 200, y, t.ui.difficulty.hints[hk], textStyle(12.5, COLOR_STR.accentText, { wordWrap: { width: 620 }, lineSpacing: 4 }));
+        const hint = this.add.text(left + 200, y, t.ui.difficulty.hints[hk], textStyle(12.5, COLOR_STR.accentText, { wordWrap: { width: 620 }, lineSpacing: 4 }));
+        y += Math.max(0, hint.height - 20);
       }
     }
 

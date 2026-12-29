@@ -75,4 +75,57 @@ describe('il giudizio sulle prove decisive non precede la decisione', () => {
       expect(LOCALES[lang].ui.report.decisiveEvidenceLabel, `${lang}: etichetta del rapporto`).toBeTruthy();
     }
   });
+
+  /**
+   * IL REPERTO PORTA FATTI, NON LA MASSIMA (brief AX-088 e AX-163).
+   *
+   * Tre reperti decisivi consegnavano la conclusione giuridica al posto del
+   * giocatore:
+   *
+   *   - AX-088 i1 si intitolava «Tempo reale, spazio pubblico, finalità di
+   *     contrasto» — la motivazione attesa parola per parola — e il testo
+   *     aggiungeva «è il perimetro del divieto»;
+   *   - AX-163 i0 chiudeva con «Le due motivazioni che l'articolo 4a pretende
+   *     per iscritto non ci sono», cioè proprio l'individuazione che il brief
+   *     lascia al giocatore;
+   *   - AX-163 i1 con «L'articolo 4a vieta che quei dati siano trasmessi».
+   *
+   * I fatti restano tutti (diretta, piazze e stazioni, finalità di polizia;
+   * registro senza giustificazione; campione trasmesso in chiaro): a sparire è
+   * la qualificazione, che è il lavoro dell'ispettore.
+   */
+  it('nessun reperto nomina il regolamento, in nessuna lingua', () => {
+    const vietate = /\bdivieto\b|\bvietat|\bverbot|\bprohib|\bproib|\bverbod\b|\bart\.|\barticolo\b|\bartikel\b|\bart\u00edculo\b|\bartigo\b|\barticle\b/i;
+    const colpi: string[] = [];
+    for (const lang of LANGUAGE_CODES) {
+      for (const caso of PLAYABLE_CASES) {
+        const testi = (LOCALES[lang].cases as unknown as Record<string, { clues: Array<{ title: string; text: string }> }>)[caso.id];
+        testi?.clues.forEach((reperto, k) => {
+          if (vietate.test(reperto.title) || vietate.test(reperto.text)) {
+            colpi.push(`${lang} ${caso.fileCode} i${k}: ${reperto.title}`);
+          }
+        });
+      }
+    }
+    expect(colpi, colpi.join('\n')).toEqual([]);
+  });
+
+  it('nessun titolo di reperto ricalca la motivazione attesa', () => {
+    const parole = (s: string): string[] => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z]{5,}/g) ?? [];
+    const colpi: string[] = [];
+    for (const lang of LANGUAGE_CODES) {
+      for (const caso of PLAYABLE_CASES) {
+        const testi = (LOCALES[lang].cases as unknown as Record<string, { clues: Array<{ title: string }>; motivations: string[] }>)[caso.id];
+        if (!testi) continue;
+        const attesa = new Set(parole(testi.motivations[caso.correctMotivation] ?? ''));
+        testi.clues.forEach((reperto, k) => {
+          const comuni = parole(reperto.title).filter((w) => attesa.has(w));
+          // Tre parole lunghe in comune non sono una coincidenza: è la
+          // motivazione scritta due volte.
+          if (comuni.length >= 3) colpi.push(`${lang} ${caso.fileCode} i${k} «${reperto.title}» ∩ ${comuni.join(', ')}`);
+        });
+      }
+    }
+    expect(colpi, colpi.join('\n')).toEqual([]);
+  });
 });

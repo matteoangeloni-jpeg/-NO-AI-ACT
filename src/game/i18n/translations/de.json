@@ -856,11 +856,11 @@
         "clues": [
           {
             "title": "Verzeichnis der Verarbeitungstätigkeiten",
-            "text": "Die Verarbeitung besonderer Datenkategorien ist vermerkt. Es fehlt jedoch, warum sie unbedingt nötig waren und warum synthetische oder anonymisierte Daten nicht genügt hätten. Beide schriftlich verlangten Begründungen fehlen."
+            "text": "Die Verarbeitung besonderer Datenkategorien ist vermerkt. Es fehlt jedoch, warum sie unbedingt nötig waren und warum synthetische oder anonymisierte Daten nicht genügt hätten."
           },
           {
             "title": "Vertrag mit dem externen Analysten",
-            "text": "Die Analyse wurde an eine Beratung ausgelagert. Die Stichprobe mit Herkunfts- und Gesundheitsdaten wurde unverschlüsselt übermittelt. Artikel 4a verbietet Übermittlung an und Zugang durch andere Parteien. Hier geschah beides."
+            "text": "Die Analyse wurde an eine Beratung ausgelagert. Die Stichprobe mit Herkunfts- und Gesundheitsdaten wurde unverschlüsselt übermittelt."
           },
           {
             "title": "Korrekturbericht",
@@ -975,7 +975,7 @@
             "text": "Das Modell benachteiligt berufliche Pausen, Elternzeit und Branchenwechsel. Es übernimmt die Diskriminierung historischer Einstellungsdaten."
           },
           {
-            "title": "Aufsicht als Fassade",
+            "title": "Protokoll der Freigaben",
             "text": "Eine Person „bestätigt“ täglich 1.400 Ergebnisse, 20 Sekunden je Akte. Menschliche Kontrolle besteht nur auf dem Papier."
           }
         ],
@@ -1134,8 +1134,8 @@
             "text": "Menschen werden angehalten, ohne den Grund zu kennen. „Das System hat Sie markiert.“"
           },
           {
-            "title": "Echtzeit, öffentlicher Raum, Strafverfolgung",
-            "text": "Die biometrische Identifizierung läuft live auf Plätzen, in Bahnhöfen und bei Demonstrationen zu Polizeizwecken. Dies fällt unter das Verbot, vorbehaltlich abschließend aufgeführter, genehmigter Ausnahmen."
+            "title": "Konfigurationsblatt der Anlage",
+            "text": "Die biometrische Identifizierung läuft live auf Plätzen, in Bahnhöfen und bei Demonstrationen zu Polizeizwecken. Der Abgleich mit der Galerie der Zielpersonen erfolgt bei jedem Durchgang, und in der Akte liegt keine Einzelfallgenehmigung."
           },
           {
             "title": "Unverhältnismäßige Fehler",

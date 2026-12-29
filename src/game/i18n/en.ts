@@ -756,8 +756,8 @@ export const en: Locale = {
       title: "The bias they fixed",
       scenario: "The regional employment agency screens applications with an automated system. Its provider announces it has found and corrected a bias against applicants of foreign origin: to find it, it had to process the very data that revealed it — ethnic origin and health. Article 4a of the AI Act allows this exceptionally, on six conditions. All of them at once.",
       clues: [
-        { title: "Records of processing", text: "The records note the special-category processing, but give no reason why those data were strictly necessary, nor why other data — synthetic or anonymised — would not do. The two reasons Article 4a requires in writing are absent." },
-        { title: "Contract with the external analyst", text: "The analysis was outsourced to a consultancy, and the sample carrying ethnic origin and health data was sent over in the clear. Article 4a forbids those data being transmitted to, or accessed by, other parties: here both happened." },
+        { title: "Records of processing", text: "The records note the special-category processing, but give no reason why those data were strictly necessary, nor why other data — synthetic or anonymised — would not do." },
+        { title: "Contract with the external analyst", text: "The analysis was outsourced to a consultancy, and the sample carrying ethnic origin and health data was sent over in the clear." },
         { title: "Correction report", text: "The bias was real and it is gone: the gap in rejection rates between groups fell from fourteen points to two, and the figure survives an independent recount. The work was done, and done well." }
       ],
       clueSources: ['interna', 'amministrativa', 'tecnica'],
@@ -887,7 +887,7 @@ export const en: Locale = {
             'It replicates the discriminations of historical hiring data.'
         },
         {
-          title: 'Oversight as a façade',
+          title: 'Validation log',
           text:
             'One clerk "validates" 1,400 outcomes a day: 20 seconds per file. ' +
             'Human control exists on paper, not in fact.'
@@ -1139,11 +1139,8 @@ export const en: Locale = {
           text: 'People are stopped without knowing why. "The system flagged you."'
         },
         {
-          title: 'Real time, public space, law-enforcement purpose',
-          text:
-            'Biometric identification operates live on squares, stations and ' +
-            'marches, for policing purposes: this is the perimeter of the ' +
-            'prohibition, save for exhaustively listed, authorized exceptions.'
+          title: 'System configuration sheet',
+          text: 'Biometric identification operates live on squares, stations and marches, for policing purposes. Matching against the gallery of subjects of interest runs on every pass, and the file holds no case-by-case authorisation.'
         },
         {
           title: 'Disproportionate errors',
