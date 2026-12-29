@@ -30,8 +30,14 @@ export function initSessionJournalNotice(analytics:Analytics,pauseInput:()=>()=>
   let busy=false,operationError=false;
   const close=()=>{sessionJournal.cancelPendingStart();dialog.close();dialog.remove();current=undefined;resume();document.removeEventListener('session-journal-status',refresh);try{sessionStorage.setItem('no-ai-act-journal-choice-seen','1');}catch{/* optional preference */}if(returnFocus instanceof HTMLElement&&returnFocus.isConnected)returnFocus.focus();};
   const control=(label:string,action:()=>void|Promise<void>)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>{void action();});actions.append(b);return b;};
-  const accept=control(copy.accept,async()=>{if(busy||!adult.checked)return;busy=true;refresh();const ok=await sessionJournal.start(true,writing.checked);busy=false;
-   if(ok){analytics.enable();void sessionJournal.flush();close();}else{refresh();status.textContent+=` — ${copy.failure}`;}});
+  // G06: il messaggio di fallimento veniva APPESO al testo di stato dopo
+  // l'ultimo refresh, quindi il primo evento `session-journal-status` lo
+  // cancellava e il pannello tornava a dire «Registro disattivato» senza
+  // alcuna traccia del tentativo fallito. Ora il fallimento è uno stato del
+  // pannello, come per l'export, e sopravvive ai refresh finché non si
+  // ritenta.
+  const accept=control(copy.accept,async()=>{if(busy||!adult.checked)return;busy=true;operationError=false;refresh();const ok=await sessionJournal.start(true,writing.checked);busy=false;
+   if(ok){analytics.enable();void sessionJournal.flush();close();}else{operationError=true;refresh();}});
   const decline=control(copy.decline,close);
   const erase=control(copy.erase,async()=>{if(busy)return;busy=true;refresh();await sessionJournal.revoke();busy=false;refresh();});
   const exportButton=control(copy.export,async()=>{if(busy)return;busy=true;operationError=false;refresh();try{await sessionJournal.flush();download(await sessionJournal.exportData(),`no-ai-act-session-${sessionJournal.sessionId}.json`);}catch{operationError=true;}finally{busy=false;refresh();}});
