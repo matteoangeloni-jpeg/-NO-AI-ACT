@@ -3,8 +3,9 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LocalDatabase } from '../analytics/local-db';
 import { ingest, parseQuery, project, projectComposite, readCells, validateBatch, type Batch } from '../analytics/aggregation';
+import { projectDevice as projectDeviceRows } from '../analytics/aggregation';
 import { handle } from '../analytics/worker';
-import { deviceProfile, DEVICE_DIMENSIONS, UNKNOWN_PROFILE } from '../analytics/device';
+import { deviceProfile, DEVICE_DIMENSIONS, UNKNOWN_PROFILE, type DeviceProfile } from '../analytics/device';
 import { DIMENSIONS, type Env } from '../analytics/types';
 import { ANALYTICS_GAME_VERSION, ANALYTICS_SCHEMA_VERSION, type AnalyticsAggregate } from '../src/game/systems/analyticsSchema';
 
@@ -67,6 +68,19 @@ describe('le categorie si ricavano dalle sole intestazioni spontanee', () => {
     expect(profile({ 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0) Chrome/131.0.0.0 Safari/537.36 OPR/116.0.0.0' }).browserFamily).toBe('opera');
   });
 
+  it('l\u0027hint esplicito vince sull\u0027euristica Android (telefono con UA ridotto)', () => {
+    // Uno UA ridotto puo' perdere il token «Mobile»: senza l'ordine giusto quel
+    // telefono finirebbe fra i tablet.
+    expect(profile({ 'User-Agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',
+      'Sec-CH-UA-Mobile': '?1' }).deviceClass).toBe('mobile');
+    expect(profile({ 'User-Agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36',
+      'Sec-CH-UA-Mobile': '?0' }).deviceClass).toBe('tablet');
+    // Un tablet dichiarato nello UA resta tablet anche con l'hint acceso: i
+    // token espliciti vengono prima. Dove il token non c'e', vince l'hint.
+    expect(profile({ 'User-Agent': 'Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 Version/17.5 Safari/604.1',
+      'Sec-CH-UA-Mobile': '?1' }).deviceClass).toBe('tablet');
+  });
+
   it('senza intestazioni, o con un paese che non si legge, resta «non determinato»', () => {
     expect(profile({})).toEqual(UNKNOWN_PROFILE);
     expect(profile({ 'User-Agent': 'qualcosa-di-ignoto/1.0' })).toEqual(UNKNOWN_PROFILE);
@@ -116,6 +130,32 @@ describe('quel che arriva nel database', () => {
       // Nove eventi stanno sotto la soglia di dieci: scritti sì, leggibili no.
       const query = parseQuery(new URL('https://insights.invalid/api/stats?dimension=osFamily'))!;
       expect(await readCells(db, query)).toEqual([]);
+    } finally { db.close(); }
+  });
+
+  it('un valore fuori elenco non entra nei contatori, da nessun chiamante', () => {
+    const forged = { deviceClass: 'Mozilla/5.0 (Linux; Android 14; SM-S911B)', osFamily: 'android',
+      browserFamily: 'chrome', country: 'italia' } as unknown as DeviceProfile;
+    const rows = projectDeviceRows(batch(), '2026-12-29', forged);
+    expect(rows.map(r => r.dimension).sort()).toEqual(['browserFamily', 'osFamily']);
+    expect(JSON.stringify(rows)).not.toMatch(/Mozilla|italia/);
+  });
+
+  it('acceso prima della migrazione, perde le categorie nuove ma non i contatori vecchi', async () => {
+    const db = new LocalDatabase();
+    try {
+      // Schema precedente alla 0009: il vincolo CHECK non conosce le nuove dimensioni.
+      db.sqlite.exec(`DROP TABLE counters; CREATE TABLE counters (
+        day TEXT NOT NULL, version TEXT NOT NULL, event TEXT NOT NULL,
+        dimension TEXT NOT NULL CHECK(dimension IN ('all','language','mode','caseId','phase','result','durationBucket','hintUsed','tutorialVersion')),
+        value TEXT NOT NULL, count INTEGER NOT NULL CHECK(typeof(count)='integer' AND count>0 AND count<=100000),
+        PRIMARY KEY(day,version,event,dimension,value)) WITHOUT ROWID;`);
+      const response = await handle(collect(batch(), { 'User-Agent': CHROME_ANDROID, 'CF-IPCountry': 'IT' }),
+        env(db, { DEVICE_PROFILE: 'true' }));
+      expect(response.status).toBe(202);
+      const rows = stored(db);
+      expect(rows.some(r => r.dimension === 'language' && r.value === 'it')).toBe(true);
+      expect(rows.some(r => DEVICE_DIMENSIONS.includes(r.dimension as never))).toBe(false);
     } finally { db.close(); }
   });
 

@@ -22,23 +22,47 @@ export const OS_FAMILIES = Object.freeze(['android', 'ios', 'windows', 'macos', 
 export const BROWSER_FAMILIES = Object.freeze(['chrome', 'edge', 'firefox', 'safari', 'samsung', 'opera', 'other'] as const);
 /** Paese non riconosciuto, rete anonimizzante o intestazione assente. */
 export const UNKNOWN_COUNTRY = 'ZZ';
-export type DeviceProfile = Readonly<Record<DeviceDimension, string>>;
+export type DeviceClass = typeof DEVICE_CLASSES[number];
+export type OsFamily = typeof OS_FAMILIES[number];
+export type BrowserFamily = typeof BROWSER_FAMILIES[number];
+export interface DeviceProfile {
+  readonly deviceClass: DeviceClass;
+  readonly osFamily: OsFamily;
+  readonly browserFamily: BrowserFamily;
+  /** ISO 3166-1 alpha-2 maiuscolo, oppure ZZ. */
+  readonly country: string;
+}
+/** Valori ammessi per dimensione: il database vincola la dimensione, non il valore. */
+export const DEVICE_VALUES: Readonly<Record<DeviceDimension, (value: string) => boolean>> = Object.freeze({
+  deviceClass: value => (DEVICE_CLASSES as readonly string[]).includes(value),
+  osFamily: value => (OS_FAMILIES as readonly string[]).includes(value),
+  browserFamily: value => (BROWSER_FAMILIES as readonly string[]).includes(value),
+  country: value => /^[A-Z]{2}$/.test(value)
+});
+/** Ultimo filtro prima della scrittura: una categoria che non e' nell'elenco non entra. */
+export function validDeviceValue(dimension: DeviceDimension, value: unknown): value is string {
+  return typeof value === 'string' && DEVICE_VALUES[dimension](value);
+}
 export const UNKNOWN_PROFILE: DeviceProfile = Object.freeze({ deviceClass: 'other', osFamily: 'other', browserFamily: 'other', country: UNKNOWN_COUNTRY });
 
 function hint(request: Request, name: string): string {
   // I client hint arrivano fra virgolette: Sec-CH-UA-Platform: "Android".
   return (request.headers.get(name) ?? '').replace(/^"|"$/g, '').trim().toLowerCase();
 }
-function deviceClass(ua: string, mobile: string, platform: string): string {
+function deviceClass(ua: string, mobile: string, platform: string): DeviceClass {
+  // Ordine: prima i modelli dichiarati nello UA, poi l'hint esplicito, e solo
+  // alla fine l'euristica «Android senza Mobile», che da sola scambierebbe per
+  // tablet un telefono il cui UA ridotto ha perso il token «Mobile».
   if (/\bipad|tablet|playbook|\bsilk\b|kindle|nexus (?:7|9|10)|sm-t\d/.test(ua)) return 'tablet';
+  if (mobile === '?1') return 'mobile';
   if (/\bandroid\b/.test(ua) && !/\bmobi/.test(ua)) return 'tablet';
-  if (mobile === '?1' || /\bmobi|iphone|ipod|windows phone|\bwpdesktop\b/.test(ua)) return 'mobile';
+  if (/\bmobi|iphone|ipod|windows phone|\bwpdesktop\b/.test(ua)) return 'mobile';
   if (mobile === '?0' || /windows nt|macintosh|mac os x|x11|\bcros\b|\blinux\b/.test(ua)) return 'desktop';
   if (['windows', 'macos', 'linux', 'chrome os', 'chromeos'].includes(platform)) return 'desktop';
   if (['android', 'ios'].includes(platform)) return 'mobile';
   return 'other';
 }
-function osFamily(ua: string, platform: string): string {
+function osFamily(ua: string, platform: string): OsFamily {
   // Il client hint vince quando c'è: è la dichiarazione esplicita del browser.
   if (platform === 'android') return 'android';
   if (platform === 'ios' || platform === 'ipados') return 'ios';
@@ -56,7 +80,7 @@ function osFamily(ua: string, platform: string): string {
   if (/\blinux\b|x11|ubuntu|android/.test(ua)) return 'linux';
   return 'other';
 }
-function browserFamily(ua: string): string {
+function browserFamily(ua: string): BrowserFamily {
   // Ordine obbligato: Edge dice «Chrome», Chrome dice «Safari».
   if (/\bedg(?:e|a|ios)?\//.test(ua)) return 'edge';
   if (/samsungbrowser/.test(ua)) return 'samsung';

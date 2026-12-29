@@ -1,6 +1,6 @@
 import { ANALYTICS_GAME_VERSIONS, validateAggregate, type AnalyticsAggregate } from '../src/game/systems/analyticsSchema';
 import { DIMENSIONS, type Cell, type CompositeCell, type CompositeReport, type Database, type Dimension } from './types';
-import { DEVICE_DIMENSIONS, type DeviceProfile } from './device';
+import { DEVICE_DIMENSIONS, validDeviceValue, type DeviceProfile } from './device';
 
 export const LIMITS = Object.freeze({ bytes: 32768, cells: 32, cellCount: 100, batchCount: 1000, dailyCount: 100000, retentionDays: 90, threshold: 10 });
 export interface Batch { batchId: string; cells: AnalyticsAggregate[] }
@@ -63,7 +63,8 @@ export function projectDevice(batch: Batch, day: string, profile: DeviceProfile)
   for (const c of batch.cells) {
     for (const dimension of DEVICE_DIMENSIONS) {
       const value = profile[dimension];
-      if (!value) continue;
+      // Nemmeno un chiamante interno puo' far entrare un valore fuori elenco.
+      if (!validDeviceValue(dimension, value)) continue;
       const key = JSON.stringify([c.gameVersion, c.event, dimension, value]);
       const existing = cells.get(key);
       if (existing) existing.count += c.count;

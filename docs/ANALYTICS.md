@@ -160,7 +160,9 @@ numero di processori, hint ad alta entropia, qualunque identificatore stabile.
    vincolo `CHECK` sulle dimensioni è l'unica ragione della migrazione);
 2. solo dopo, impostare la variabile `DEVICE_PROFILE=true` sul Worker.
 
-Invertire i due passi farebbe fallire l'intera transazione di ingest, cioè
-fermerebbe anche i contatori esistenti. Con `DEVICE_PROFILE` assente o `false`
+Invertire i due passi farebbe fallire l'intera transazione di ingest. Perché
+l'errore costi al massimo le categorie nuove, il collector riscrive il lotto una
+volta senza profilo quando la prima transazione viene rifiutata: i contatori di
+utilizzo restano, le categorie di dispositivo no. Con `DEVICE_PROFILE` assente o `false`
 non viene scritta nessuna categoria e la sezione «Dispositivi e contesto» della
 dashboard mostra `n.d.`.

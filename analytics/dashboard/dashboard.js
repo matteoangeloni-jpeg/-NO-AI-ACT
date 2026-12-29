@@ -38,7 +38,7 @@ function renderDevice(){const cls=rows('deviceClass'),os=rows('osFamily'),br=row
  metric(target,'Eventi con categoria di dispositivo',cls.length?fmt.format(sum(cls)):'n.d.','Eventi, non persone uniche');
  metric(target,'Quota telefono',share(cls,'mobile'),'Su eventi con categoria disponibile');
  metric(target,'Quota computer',share(cls,'desktop'),'Su eventi con categoria disponibile');
- metric(target,'Paesi distinti',geo.length?String(new Set(geo.map(r=>r.value)).size):'n.d.','Solo paesi sopra la soglia');
+ metric(target,'Paesi distinti',geo.length?String(new Set(geo.map(r=>r.value).filter(v=>v!=='ZZ')).size):'n.d.','Solo paesi sopra la soglia; «non determinato» escluso');
  bars($('device-class'),cls);bars($('device-os'),os);bars($('device-browser'),br);bars($('device-country'),geo);
  $('device-status').textContent=cls.length||os.length||br.length||geo.length
   ?'Categorie ricavate dalle intestazioni della richiesta. Le celle sotto la soglia restano n.d.'
