@@ -115,7 +115,7 @@
         "statusDraft": "[HERVATTEN · {taken}/{total} keuzes]",
         "statusDraftEvidence": "[HERVATTEN · bewijsstukken geopend]",
         "statusClosed": "[DOSSIER GESLOTEN]",
-        "statusNonCompliant": "[GESLOTEN · NIET CONFORM]",
+        "statusClosedOutcome": "[GESLOTEN · {outcome}]",
         "statusSealed": "[DOSSIER VERZEGELD]",
         "sealedToast": "Het dossier is verzegeld. Toegang geweigerd.",
         "alreadyClosedToast": "{code}: dossier is al gesloten.",
@@ -313,7 +313,6 @@
         "contradictionNone": "Geen herkende tegenstrijdigheid tussen de aangehaalde bewijsstukken. Vergelijk wat elke bron beweert.",
         "progress": "Onderzochte bewijsstukken: {opened} van {total} · geciteerd: {cited} (ten minste {min} nodig)",
         "progressReady": "Je hebt genoeg om mee te werken: je kunt naar de classificatie.",
-        "citedBecause": "„{title}” aangehaald · {stance}",
         "proceedButton": "NAAR CLASSIFICATIE ▸",
         "backToEvidence": "BEWIJSSTUKKEN",
         "sourceLabel": "BRON",
@@ -333,7 +332,8 @@
           "contextual": "context",
           "concrete_effect": "concreet gevolg",
           "decisive": "doorslaggevend bewijs"
-        }
+        },
+        "citedConfirm": "„{title}” aangehaald in het verslag."
       },
       "decision": {
         "stepBack": "STAP TERUG",
@@ -503,6 +503,8 @@
         "qualityWrong": "NIET-CONFORM BESLUIT",
         "summary": "Classificatie: {classification} · Maatregel: {measure}",
         "territoryLabel": "BETROKKEN GEBIED",
+        "territoryLabelPartial": "BETROKKEN GEBIED · DE MAATREGEL HEEFT HET NIET GESTOPT",
+        "territoryOverblock": "Het systeem wordt uitgezet. De schade stopt, en de dienst ook: de dossiers belanden weer in de oude wachtrijen en niemand heeft onderzocht waar het systeem de fout in ging.",
         "noteLabel": "INSPECTIENOTITIE",
         "cityLabel": "TOESTAND VAN DE STAD",
         "cluesMismatch": "De aangehaalde bewijsstukken ondersteunen de classificatie niet: het besluit kan worden aangevochten.",
@@ -839,7 +841,7 @@
         "motivations": [
           "Het systeem is onnauwkeurig en moet worden opgeschort totdat de leverancier voldoende nauwkeurigheid in de praktijk aantoont.",
           "Het voorspellen van iemands risico op een strafbaar feit uitsluitend op basis van profilering is verboden. Nauwkeurigheid maakt niet rechtmatig wat de verordening verbiedt.",
-          "De politie mag elk ondersteunend instrument gebruiken: de uiteindelijke beslissing blijft bij een menselijke agent."
+          "De politie mag elk ondersteunend instrument gebruiken: de uiteindelijke beslissing blijft bij een menselijke agent, die de maatregel ondertekent en er persoonlijk voor instaat in zijn verslag."
         ],
         "debriefQuestions": [
           "Waarom verbiedt de verordening individuele criminaliteitsvoorspelling op basis van profilering in plaats van die als hoog risico te reguleren?",
@@ -854,11 +856,11 @@
         "clues": [
           {
             "title": "Verwerkingsregister",
-            "text": "Het register vermeldt de verwerking van bijzondere categorieën persoonsgegevens, maar motiveert niet waarom die strikt noodzakelijk waren en evenmin waarom andere gegevens — synthetische of geanonimiseerde — niet zouden volstaan. Beide schriftelijke motiveringen die artikel 4 bis vereist, ontbreken."
+            "text": "Het register vermeldt de verwerking van bijzondere categorieën persoonsgegevens, maar motiveert niet waarom die strikt noodzakelijk waren en evenmin waarom andere gegevens — synthetische of geanonimiseerde — niet zouden volstaan."
           },
           {
             "title": "Contract met de externe analist",
-            "text": "De analyse is uitbesteed aan een adviesbureau. De steekproef met gegevens over etnische afkomst en gezondheid is onversleuteld doorgestuurd. Artikel 4 bis verbiedt doorgifte aan en toegankelijkheid voor andere partijen: hier is beide gebeurd."
+            "text": "De analyse is uitbesteed aan een adviesbureau. De steekproef met gegevens over etnische afkomst en gezondheid is onversleuteld doorgestuurd."
           },
           {
             "title": "Correctierapport",
@@ -877,7 +879,7 @@
         "consequenceWrong": "De aanbieder leert de verkeerde les: de volgende keer zoekt hij helemaal niet naar bias. Het verschil keert terug naar veertien procentpunten en deze keer meet niemand het.",
         "motivations": [
           "Artikel 4 bis staat verwerking van bijzondere persoonsgegevens toe om bias op te sporen, maar onder zes cumulatieve voorwaarden. Doorgifte aan een derde partij en ontbrekende vastlegging van de noodzaak schenden er twee. De verwerking is onrechtmatig, ook als de correctie werkte.",
-          "De aanbieder verwerkte gegevens over etnische afkomst en gezondheid van sollicitanten. Het systeem moet worden geblokkeerd totdat uitsluitend methoden zonder gevoelige gegevens worden gebruikt.",
+          "De aanbieder verwerkte gegevens over etnische afkomst en gezondheid van sollicitanten. Het systeem moet worden geblokkeerd totdat uitsluitend methoden zonder gevoelige gegevens worden gebruikt, want artikel 10 verplicht sowieso al tot onderzoek naar bias, en daarvoor zijn bijzondere categorieën persoonsgegevens niet nodig.",
           "De bias is gecorrigeerd en de kloof is verdwenen. Dat resultaat toont aan dat de verwerking evenredig was; het aanvullen van het register volstaat."
         ],
         "debriefQuestions": [
@@ -917,7 +919,7 @@
         "motivations": [
           "Het systeem maakt te veel fouten en moet worden opgeschort totdat de nauwkeurigheid verbetert.",
           "Beslissen over essentiële uitkeringen is hoog risico. Effectief menselijk toezicht is nodig vóór de gevolgen, met audit en traceerbaarheid; alleen controle na bezwaar volstaat niet.",
-          "De dienst moet fraude kunnen bestrijden. Wie niets te verbergen heeft, hoeft niet bang te zijn voor een extra controle."
+          "De dienst moet fraude kunnen bestrijden. Wie niets te verbergen heeft, hoeft niet bang te zijn voor een extra controle, en wie bij vergissing is geschorst kan altijd binnen dertig dagen bezwaar maken."
         ],
         "debriefQuestions": [
           "Waarom is menselijke herbeoordeling „alleen na bezwaar” geen effectief toezicht? Wie draagt intussen de kosten van de fout?",
@@ -949,9 +951,9 @@
         "consequenceCorrect": "Het systeem wordt uitgeschakeld. Wachtlijsten volgen weer relevante, controleerbare criteria. Het bezwaarloket heropent: traag, menselijk en met aanvechtbare beslissingen.",
         "consequenceWrong": "De index voor maatschappelijke betrouwbaarheid wordt uitgebreid naar openbaar vervoer en schoolkantines. De administratieve efficiëntie stijgt. Woningaanvragen van gemarkeerde gezinnen verdwijnen stilletjes uit de wachtrijen.",
         "motivations": [
-          "Het systeem is ondoorzichtig: burgers krijgen geen begrijpelijke uitleg.",
+          "De kennisgeving zegt alleen «Score onvoldoende. Code E-77»: er wordt geen begrijpelijke motivering gegeven en er is geen kanaal om die aan te vechten.",
           "De score veroorzaakt nadelige behandeling in een context die losstaat van de verzameling van de gegevens. Dit is verboden sociale scoring, artikel 5.",
-          "Het systeem verzamelt te veel gegevens. Het moet worden afgeslankt en efficiënter worden gemaakt."
+          "De score mengt socialemediageschiedenis, boetes en telefooncontacten: hij moet worden beperkt tot de gegevens die het woningbesluit nodig heeft, zoals bijlage III van sociale systemen met een hoog risico verlangt."
         ],
         "debriefQuestions": [
           "Waarom wordt algemene sociale scoring verboden in plaats van alleen gereguleerd?",
@@ -973,7 +975,7 @@
             "text": "Het model benadeelt loopbaanonderbrekingen, ouderschapsverlof en overstappen naar andere sectoren. Het herhaalt de discriminatie in historische wervingsgegevens."
           },
           {
-            "title": "Toezicht als façade",
+            "title": "Logboek van de validaties",
             "text": "Eén medewerker „valideert” 1.400 uitkomsten per dag: 20 seconden per dossier. Menselijk toezicht bestaat op papier, niet in de praktijk."
           }
         ],
@@ -983,8 +985,8 @@
         "consequenceCorrect": "De audit toont bias tegen afwijkende loopbanen. Het systeem wordt opnieuw afgestemd, recruiters lezen grensgevallen weer zelf en kandidaten krijgen uitleg en een bezwaarkanaal.",
         "consequenceWrong": "Ook de overheid gaat het filter voor stages gebruiken. Bij mensen met loopbaanonderbrekingen voor zorgtaken bereikt het percentage „niet passend” 81%. Niemand merkt het: er zijn geen logboeken.",
         "motivations": [
-          "Automatische selectie van sollicitanten is op zichzelf een verboden praktijk.",
-          "Sollicitanten krijgen onvoldoende uitleg over de uitkomsten.",
+          "Sollicitanten automatisch filteren is een door artikel 5 verboden praktijk: het systeem moet uit, niet worden aangevuld met extra controles.",
+          "De kennisgeving luidt voor iedereen hetzelfde, «Profiel niet geschikt»: niemand krijgt een inhoudelijke motivering over zijn eigen sollicitatie.",
           "Een systeem voor personeelsselectie is hoog risico, bijlage III. Vertekende gegevens en slechts schijnbaar toezicht schenden de verplichtingen."
         ],
         "debriefQuestions": [
@@ -1027,8 +1029,8 @@
         "consequenceWrong": "Een tweede misleidend vormgegeven aankondiging, deze keer over een evacuatie, wordt door de helft van de bevolking genegeerd. De inhoud was waar.",
         "motivations": [
           "Gegenereerde of gemanipuleerde inhoud wordt zonder aanduiding verspreid. Dat schendt de transparantieverplichtingen van artikel 50.",
-          "Het genereren van inhoud door overheidsinstanties is een verboden praktijk.",
-          "De communicatie van de gemeente is onbetrouwbaar en moet worden gereorganiseerd."
+          "Een overheidsinstantie die synthetische inhoud maakt, pleegt een verboden praktijk: de dienst moet stoppen, niet beter worden gelabeld: dit valt onder artikel 5, niet onder de transparantieverplichtingen.",
+          "Na het incident zegt 64% van de burgers geen enkel bericht meer te geloven: de communicatie van de gemeente moet opnieuw worden opgebouwd."
         ],
         "debriefQuestions": [
           "Waarom is synthetische inhoud labelen iets anders dan die verbieden?",
@@ -1069,9 +1071,9 @@
         "consequenceCorrect": "De emotiecamera’s worden verwijderd. Docenten bepalen groepen weer door met hun leerlingen te praten. Het meisje van dertien keert terug naar haar klas.",
         "consequenceWrong": "Het systeem wordt uitgebreid naar gangen en kantine. Leerlingen leren acht uur per dag het „juiste” gezicht op te zetten. Angstklachten op school verdubbelen. Het dashboard meldt: „Emotioneel klimaat: optimaal.”",
         "motivations": [
-          "Er ontbreken voldoende logboeken en technische documentatie. Die moeten worden toegevoegd.",
+          "De emotionele indelingen worden niet meegedeeld en zijn niet aanvechtbaar: logboeken, documentatie en een klachtenkanaal ontbreken en moeten erbij, zoals bij elk systeem met een hoog risico uit bijlage III, punt 1, c).",
           "Emoties afleiden in een onderwijsinstelling is verboden, artikel 5. De uitzonderingen zijn hier niet van toepassing.",
-          "Het systeem benadeelt de kwetsbaarste leerlingen en moet opnieuw worden afgesteld."
+          "Neurodivergente en introverte leerlingen belanden stelselmatig in de risicogroepen: het model moet opnieuw worden afgesteld op representatievere gegevens."
         ],
         "debriefQuestions": [
           "Waarom raakt het verbod emotieafleiding op school, zelfs als de technologie „werkt”?",
@@ -1104,8 +1106,8 @@
         "consequenceWrong": "Het model wordt naar drie ziekenhuizen uitgebreid. De geaggregeerde statistieken verbeteren verder. Eén patiëntengroep komt niet meer naar de spoedzorg: zij heeft geleerd dat het systeem haar niet ziet.",
         "motivations": [
           "Triage met een hoog risico in de zorg: niet-representatieve gegevens en ineffectief toezicht schenden de toepasselijke verplichtingen.",
-          "Het personeel vertrouwt te veel op de score en heeft betere scholing nodig.",
-          "AI-ondersteunde triage is een verboden praktijk in de zorg."
+          "«Als het systeem groen zegt, is het groen»: het personeel volgt de score zonder de grenzen ervan te kennen en moet eerst worden bijgeschoold.",
+          "Zorgprioriteit automatisch toekennen is in de zorg verboden: de triage moet weer volledig een menselijke beslissing worden, zonder score."
         ],
         "debriefQuestions": [
           "Waarom kan een hoge gemiddelde nauwkeurigheid ernstige schade voor subgroepen verbergen?",
@@ -1132,8 +1134,8 @@
             "text": "Mensen worden staandegehouden zonder te weten waarom. „Het systeem heeft je gemarkeerd.”"
           },
           {
-            "title": "Realtime, openbare ruimte, rechtshandhaving",
-            "text": "Biometrische identificatie gebeurt live op pleinen, stations en tijdens demonstraties, voor politiedoeleinden. Dat valt binnen het verbod, behoudens de limitatief omschreven en toegestane uitzonderingen."
+            "title": "Configuratieblad van het systeem",
+            "text": "Biometrische identificatie gebeurt live op pleinen, stations en tijdens demonstraties, voor politiedoeleinden. De vergelijking met de galerij van personen van belang loopt bij elke passage, en in het dossier zit geen toestemming per geval."
           },
           {
             "title": "Ongelijk verdeelde fouten",
@@ -1147,7 +1149,7 @@
         "consequenceWrong": "Het systeem wordt uitgebreid. Het aantal demonstraties daalt met 70%. Het jaarverslag noemt dit een „verbetering van de openbare orde”.",
         "motivations": [
           "Het systeem geeft te veel fout-positieve resultaten en moet worden gecontroleerd.",
-          "De herkenningsnauwkeurigheid moet worden verbeterd om fouten te verminderen.",
+          "Het probleem is de technische kwaliteit: met een lager foutpercentage, periodieke controles van de fout-positieve resultaten en bijgestelde drempelwaarden wordt herkenning in real time aanvaardbaar: dat is wat bijlage III, punt 1, van biometrische systemen vraagt.",
           "Biometrische identificatie op afstand in real time, in voor het publiek toegankelijke ruimten en voor rechtshandhaving, is verboden volgens artikel 5, behoudens limitatieve uitzonderingen."
         ],
         "debriefQuestions": [
@@ -1200,7 +1202,7 @@
         "consequenceCorrect": "De maatschappelijke score wordt uitgeschakeld. Prioriteiten volgen weer relevante, gemotiveerde en aanvechtbare criteria. Het bezwaarloket heropent: traag, menselijk, controleerbaar.",
         "consequenceWrong": "Maatschappelijk krediet wordt uitgebreid naar vervoer en kantines. De efficiëntie stijgt. Hele wijken zakken naar de onderkant van elke lijst zonder te weten waarom.",
         "motivations": [
-          "Dit is een normaal instrument voor bestuurlijke efficiëntie: het optimaliseert wachtrijen en prioriteiten.",
+          "Dit is een normaal instrument voor bestuurlijke efficiëntie: het ordent prioriteiten, verkort de wachtrijen aan de loketten en laat de beoordeling van het afzonderlijke dossier nog altijd bij de ambtenaar.",
           "De score combineert sociaal gedrag en niet-relevante gegevens om toegang tot essentiële diensten te beperken in niet-gerelateerde contexten. Dit valt onder verboden sociale scoring.",
           "Burgers krijgen onvoldoende uitleg over de score."
         ],
@@ -1256,7 +1258,7 @@
         "motivations": [
           "Het is een eenvoudige informatiedienst. Als die zich vergist, is de burger die erop vertrouwde verantwoordelijk.",
           "De automatische assistent wekt vertrouwen. Nodig zijn transparantie over de machine, juiste informatie, menselijk contact en traceerbaarheid. De instantie blijft verantwoordelijk voor het gebruik.",
-          "Dit is uitsluitend een technisch probleem. De leverancier hoeft alleen het model bij te werken."
+          "Het loket moet dicht totdat elk antwoord via een medewerker gaat: een overheidsinstantie kan een machine niet over toeslagen en termijnen laten spreken, en geen enkele melding onder het chatvenster maakt dat aanvaardbaar."
         ],
         "debriefQuestions": [
           "Wanneer wordt een geautomatiseerde assistent een bron waarop de burger vertrouwt?",
@@ -1309,7 +1311,7 @@
         "consequenceWrong": "Het systeem gaat ongewijzigd in gebruik. Het werkt, totdat het fouten maakt. En dan kan niemand binnen de instantie het openen, uitleggen of stoppen.",
         "motivations": [
           "Ondoorzichtige inkoop van een hoogrisicosysteem: documentatie, controlecriteria, toegangs- en auditrechten en verantwoordelijkheden ontbreken. De instantie die het systeem gebruikt, blijft verantwoording verschuldigd.",
-          "De aanbesteding is in orde. Als het product gecertificeerd is, hoeft de instantie niets meer te vragen.",
+          "De aanbesteding is in orde. Als het product gecertificeerd is en de leverancier met de hoogste score heeft gewonnen, hoeft de instantie niets meer te vragen; de technische documentatie blijft een zaak van de fabrikant, die deze van een aangemelde instantie heeft gekregen.",
           "Het is een transparantieprobleem voor burgers. Publicatie van de aanbestedingsstukken volstaat."
         ],
         "debriefQuestions": [
@@ -1362,7 +1364,7 @@
         "consequenceCorrect": "Het platform wordt weer ondersteuning in plaats van een oordeel: docenten kunnen afwijken en moeten dat motiveren, gezinnen krijgen uitleg en kunnen bezwaar maken, en gegevensverzameling wordt tot het noodzakelijke beperkt.",
         "consequenceWrong": "De risicoscore verspreidt zich naar begeleiding en beurzen. De school wordt efficiënter. Sommige leerlingen blijven gemarkeerd zonder te weten waarom.",
         "motivations": [
-          "Het is slechts een neutraal leerhulpmiddel. Een risico signaleren helpt docenten alleen maar.",
+          "Het platform moet volledig worden uitgezet: een risicoscore op minderjarige leerlingen is niet toelaatbaar, en zolang het aanstaat kan de school niet garanderen dat de beslissingen bij de docenten blijven, welke procedure er ook bij komt.",
           "Het probleem is communicatie. Een betere uitleg aan gezinnen over de werking volstaat.",
           "Het platform beïnvloedt onderwijskansen. Het heeft een hoog risico en vereist effectief menselijk toezicht, gegevensminimalisatie, uitleg en bezwaar. De school die het gebruikt, blijft verantwoordelijk."
         ],
@@ -1416,7 +1418,7 @@
         "consequenceCorrect": "Het modelgebruik krijgt regels: duidelijke grenzen tussen concepten schrijven en beslissen, effectieve menselijke beoordeling, traceerbare prompts en uitvoer, en controle van ingevoerde gegevens. Het blijft nuttig en stopt met zelfstandig beslissen.",
         "consequenceWrong": "Het model dat alles doet verspreidt zich naar meer processen. De productiviteit stijgt. Af en toe berust een beslissing op iets wat het model eenvoudigweg heeft verzonnen.",
         "motivations": [
-          "Een algemeen model is slechts een hulpmiddel. Voor intern gebruik zijn geen bijzondere regels nodig.",
+          "Het algemene model moet uit de interne processen worden gehaald: zolang het in gebruik is, kan de dienst niet uitsluiten dat een beslissing op iets verzonnens berust, en geen enkele controleprocedure waarborgt dat, omdat het model niet uitlegt waar zijn uitvoer vandaan komt en wat het heeft weggelaten.",
           "Het algemene model is niet verboden en niet automatisch hoog risico. Hier beïnvloedt het relevante beslissingen zonder controle. Nodig is gebruiksgovernance: effectieve menselijke beoordeling, traceerbaarheid, grenzen en toegestane gegevens. De gebruiksverantwoordelijke blijft verantwoordelijk.",
           "Een disclaimer dat antwoorden moeten worden gecontroleerd, is voldoende."
         ],
@@ -1480,7 +1482,7 @@
       },
       "norm_lavoro_alto_rischio": {
         "title": "AI-systemen met een hoog risico op het werk",
-        "reference": "AI-verordening — bijlage III, werkgelegenheid en personeelsbeheer",
+        "reference": "AI-verordening — bijlage III, punt 4 (werkgelegenheid, personeelsbeheer en toegang tot zelfstandige arbeid)",
         "explanation": "AI-systemen voor werving, selectie, beoordeling en aansturing van werknemers worden als hoog risico ingedeeld. Ze vereisen risicobeheer, gegevenskwaliteit, effectief menselijk toezicht, logboeken en informatie voor de betrokken personen.",
         "democraticFunction": "Toegang tot werk mag niet afhangen van ondoorzichtige indelingen die begrip, mobiliteit en bezwaar onmogelijk maken.",
         "notMeaning": "Niet elk digitaal HR-instrument is verboden. Systemen die mensen selecteren, beoordelen of aansturen, vereisen stevige waarborgen.",
@@ -1581,7 +1583,7 @@
       },
       "norm_edtech": {
         "title": "Leerplatforms en beslissingen met gevolgen",
-        "reference": "AI-verordening — bijlage III, onderwijs en beroepsopleiding",
+        "reference": "AI-verordening — bijlage III, punt 3 (onderwijs en beroepsopleiding)",
         "explanation": "AI-systemen die in het onderwijs worden gebruikt om te beoordelen, te begeleiden of te beslissen over toegang tot leertrajecten en kansen, hebben een hoog risico. Zij vereisen effectief menselijk toezicht, gegevenskwaliteit en gegevensminimalisatie, uitleg aan docenten, leerlingen en gezinnen en een mogelijkheid tot bezwaar. Een leerhulpmiddel mag geen automatisch oordeel worden.",
         "notMeaning": "Niet elk leerplatform is verboden. Het regime hangt af van de gevolgen voor onderwijskansen en van effectief menselijk toezicht.",
         "democraticFunction": "Onderwijskansen mogen niet afhangen van een ondoorzichtige score die docenten volgen en waartegen gezinnen geen bezwaar kunnen maken.",

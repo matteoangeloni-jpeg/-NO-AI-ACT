@@ -1,0 +1,21 @@
+### BASE 2026-12-28T19:01:07Z · 93874b3
+--- typecheck ---
+> no-ai-act@5.4.0 typecheck
+> tsc --noEmit
+
+--- test ---
+ Test Files  107 passed (107)
+      Tests  1792 passed (1792)
+--- audit:localization ---
+  "publicPages": 259,
+  "errors": []
+--- audit:seo ---
+
+PASS — no critical indexability defects (0 warnings).
+--- build ---
+copy-notices: LICENSES/GPL-3.0.txt -> dist/LICENSES/GPL-3.0.txt
+copy-notices: favicon.svg -> dist/favicon.svg
+--- verify:dist ---
+
+PASS — dist is complete and deploy-ready.
+### FINE 2026-12-28T19:01:40Z

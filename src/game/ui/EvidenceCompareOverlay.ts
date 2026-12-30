@@ -1,5 +1,4 @@
 import Phaser from 'phaser';
-import { getCase } from '../data/cases';
 import type { EvidenceSource } from '../data/types';
 import { L, caseText, fmt } from '../i18n';
 import { ReadingLayer } from '../systems/ReadingLayer';
@@ -70,7 +69,6 @@ export class EvidenceCompareOverlay {
   private draw(replacing: boolean): void {
     const ui = L().ui.inspectorDesk;
     const texts = caseText(this.caseId);
-    const data = getCase(this.caseId);
     const [leftIndex, rightIndex] = this.pairs[this.pairCursor];
     sessionJournal.record('evidence_compared',{caseId:this.caseId,left:leftIndex,right:rightIndex},{caseId:this.caseId});
     const cx = GAME_WIDTH / 2;
@@ -105,15 +103,20 @@ export class EvidenceCompareOverlay {
     const drawDocument = (index: number, x: number): void => {
       const clue = texts.clues[index];
       const source = texts.clueSources?.[index] as EvidenceSource | undefined;
-      const stance = data.clueStances?.[index];
       const sourceText = source
         ? (L().ui.evidence.sources as Record<string, string>)[source]
         : ui.compareUnknownSource;
-      const stanceText = stance
-        ? (L().ui.evidence.stances as Record<string, string>)[stance]
-        : ui.compareUnknownFunction;
+      /**
+       * IL CONFRONTO INSEGNA A GUARDARE, NON DICE COSA SCEGLIERE.
+       *
+       * Qui ogni documento portava in fondo la riga «Funzione: prova
+       * decisiva» o «Funzione: minimizza»: l'aiuto facoltativo rispondeva
+       * alla domanda che doveva far nascere. Restano la fonte e il
+       * contenuto, cioe' il materiale su cui si confronta; il giudizio
+       * sulla funzione sta nel rapporto, dopo la firma.
+       */
       sections.push({ heading: `${fmt(L().ui.evidence.exhibit, { num: index + 1 })} — ${clue.title}`,
-        text: `${ui.compareSource}: ${sourceText}\n${clue.text}\n${ui.compareFunction}: ${stanceText}` });
+        text: `${ui.compareSource}: ${sourceText}\n${clue.text}` });
 
       const paperY = cy + 8;
       const paperW = 520;
@@ -137,11 +140,6 @@ export class EvidenceCompareOverlay {
       container.add(
         this.scene.add
           .text(x - paperW / 2 + 22, paperY - paperH / 2 + 104, clue.text, textStyle(12.5, COLOR_STR.paper, { wordWrap: { width: paperW - 44 }, lineSpacing: 6 }))
-      );
-      container.add(
-        this.scene.add
-          .text(x - paperW / 2 + 22, paperY + paperH / 2 - 24, `${ui.compareFunction}: ${stanceText}`, textStyle(10.5, COLOR_STR.warning))
-          .setOrigin(0, 0.5)
       );
     };
 

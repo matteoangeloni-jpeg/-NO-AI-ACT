@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { COLORS, COLOR_STR, textStyle } from './theme';
 import { AudioSystem } from '../systems/AudioSystem';
 import { L, fmt } from '../i18n';
-import type { EvidenceSource, EvidenceStance } from '../data/types';
+import type { EvidenceSource } from '../data/types';
 import { documentTextureKey } from '../assets/procedural/documentStyles';
 import { STATE_MARKS, createStateFrame, stateBadge } from '../assets/procedural/visualStates';
 
@@ -36,7 +36,6 @@ export class DossierCard extends Phaser.GameObjects.Container {
     index: number,
     private onChange: () => void,
     sourceLabel?: string,
-    stance?: EvidenceStance,
     source?: EvidenceSource
   ) {
     super(scene, x, y);
@@ -90,23 +89,18 @@ export class DossierCard extends Phaser.GameObjects.Container {
      * restano un'etichetta di testo, perché dicono una gradazione
      * («minimizza», «contesto») e non uno stato dell'atto.
      */
-    const stanceLabel = stance ? (L().ui.evidence.stances as Record<string, string>)[stance] : undefined;
     /**
-     * LA STRISCIA IN FONDO HA DUE POSTI, NON UNO.
+     * IL GIUDIZIO DELL'AUTORE NON STA SULLA SCHEDA.
      *
-     * A sinistra l'AZIONE — l'invito a citare, o il timbro «citato» che lo
-     * sostituisce. A destra la FUNZIONE del reperto. Prima stavano sulla
-     * stessa verticale a due altezze vicine, e appena il reperto decisivo
-     * veniva citato i due distintivi si accavallavano: si vedeva solo su un
-     * reperto decisivo E citato, cioè proprio sulla scheda più importante
-     * della schermata.
+     * Qui la scheda mostrava la FUNZIONE del reperto appena veniva aperta, e
+     * ai due indizi che il fascicolo segna come `decisive` — gli stessi di
+     * `relevantClues` in 14 casi su 14 — dava il distintivo pieno «PROVA
+     * DECISIVA». Il giocatore leggeva quali prove reggono la classificazione
+     * prima di classificare: la parte difficile del lavoro era gia' fatta.
+     * Prima della firma la scheda dice la fonte, il contenuto e se e' citata.
+     * Quali prove fossero decisive si legge nel rapporto, dopo la decisione,
+     * dove il verdetto le elenca gia' (`ui.report.decisiveEvidenceLabel`).
      */
-    const stanceText: (Phaser.GameObjects.GameObject & Phaser.GameObjects.Components.Visible) | null =
-      stance === 'decisive'
-        ? stateBadge(scene, width / 4 + 6, height / 2 - 22, 'prova_decisiva', { height: 20, fontSize: 10.5 }).setVisible(false)
-        : stanceLabel
-          ? scene.add.text(width / 2 - 12, height / 2 - 22, stanceLabel, textStyle(10.5, COLOR_STR.warning)).setOrigin(1, 0.5).setVisible(false)
-          : null;
     const sealed = scene.add
       .text(0, 10, `${STATE_MARKS.sigillato.glyph} ${L().ui.evidence.sealed}`, textStyle(13, COLOR_STR.accentText, { align: 'center' }))
       .setOrigin(0.5);
@@ -163,7 +157,6 @@ export class DossierCard extends Phaser.GameObjects.Container {
     if (aperto) this.add(aperto);
     this.add([citato, this.citeLabel]);
     if (srcText) this.add(srcText);
-    if (stanceText) this.add(stanceText);
     this.setSize(width, height);
     scene.add.existing(this);
 
@@ -174,13 +167,12 @@ export class DossierCard extends Phaser.GameObjects.Container {
       })
       .on('pointerout', () => this.refreshBorder())
       .on('pointerdown', () => this.activate());
-    this.revealElements = { sealed, title, body, stance: stanceText };
+    this.revealElements = { sealed, title, body };
     registerCanvasAction(this, () => `${fmt(L().ui.evidence.exhibit, { num: index + 1 })}: ${!this.revealed ? L().mobile.open : this.cited ? L().mobile.uncite : L().ui.evidence.cite}`,
       () => this.activate(), { slot: `evidence-${index}`, pressed: () => this.cited });
   }
 
   private revealElements!: {
-    stance: (Phaser.GameObjects.GameObject & Phaser.GameObjects.Components.Visible) | null;
     sealed: Phaser.GameObjects.Text;
     title: Phaser.GameObjects.Text;
     body: Phaser.GameObjects.Text;
@@ -193,7 +185,7 @@ export class DossierCard extends Phaser.GameObjects.Container {
    */
   activate(): void {
     AudioSystem.init();
-    const { sealed, title, body, stance } = this.revealElements;
+    const { sealed, title, body } = this.revealElements;
     if (!this.revealed) {
       // prima attivazione: apertura del reperto
       this.revealed = true;
@@ -201,7 +193,6 @@ export class DossierCard extends Phaser.GameObjects.Container {
       sealed.setVisible(false);
       title.setVisible(true);
       body.setVisible(true);
-      stance?.setVisible(true);
       this.citeLabel.setVisible(true);
       this.apertoFrame?.setVisible(true);
       /**
@@ -234,11 +225,10 @@ export class DossierCard extends Phaser.GameObjects.Container {
    */
   restore(revealed: boolean, cited: boolean): void {
     if (!revealed) return;
-    const { sealed, title, body, stance } = this.revealElements;
+    const { sealed, title, body } = this.revealElements;
     this.revealed = true;
     this.cited = cited;
     sealed.setVisible(false);
-    stance?.setVisible(true);
     for (const el of [title, body, this.citeLabel]) {
       el.setVisible(true);
       el.setAlpha(1);

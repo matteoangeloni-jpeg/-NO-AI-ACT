@@ -7,6 +7,16 @@ const release=JSON.parse(readFileSync('release.config.json','utf8'));
 const version=JSON.parse(readFileSync('package.json','utf8')).version;
 const languages=SITE_LANGUAGES,names=LANGUAGE_NAMES;
 const families=['METHODOLOGY','LEGAL_LEARNING_MATRIX','COVERAGE_COMPLETION','ARGUMENTATION_STUDY02','METHODOLOGY_TEST_PLAN','METHODOLOGY_IMPLEMENTATION','TEST_RESULTS','SESSION_JOURNAL'];
+/**
+ * La finestra di conservazione del registro si LEGGE dalla sua unica fonte:
+ * se un giorno cambia, il riepilogo la segue invece di invecchiare in
+ * silenzio dentro un README generato.
+ */
+const journalDays=(()=>{
+ const m=/JOURNAL_RETENTION_DAYS\s*=\s*(\d+)/.exec(readFileSync('analytics/journal-schema.ts','utf8'));
+ if(!m)throw new Error('finestra di conservazione del registro non leggibile da analytics/journal-schema.ts');
+ return Number(m[1]);
+})();
 const readme=lang=>`README${lang==='it'?'':'.'+lang}.md`;
 const nav=prefix=>languages.map(lang=>`[${names[lang]}](${prefix}${readme(lang)})`).join(' · ');
 const href=(en,lang)=>release.domain+'/'+cfg.pairs.find(g=>g.en===en)[lang]+'/';
@@ -39,12 +49,32 @@ const statoRelease=()=>{
   `- **Casi giocabili**: ${release.playableCases}`,
   `- **Lingue**: ${lingue}`,
   `- **URL pubblici**: ${release.publicUrls.total} (${perLingua})`,
-  '- **Backend**: nessuno · **Account**: nessuno · **Raccolta dati personali**:',
-  '  nessuna · **Chiamate di rete durante il gameplay**: nessuna',
+  /**
+   * QUATTRO COSE DIVERSE, NON UNA.
+   *
+   * Qui c'era scritto «Backend: nessuno · Raccolta dati personali: nessuna ·
+   * Chiamate di rete durante il gameplay: nessuna», due paragrafi sotto una
+   * sezione «Dati e privacy» che descrive contatori aggregati, un registro
+   * di sessione pseudonimo con consenso di un maggiorenne, l'invio
+   * facoltativo dei testi e il collector di produzione
+   * telemetry.no-ai-act.eu. Le due affermazioni non possono essere entrambe
+   * vere, e il progetto stesso tratta il registro come dato personale:
+   * SESSION_JOURNAL.md ne fonda la raccolta sul consenso.
+   *
+   * Il riepilogo ora distingue i quattro livelli invece di riassumerli in un
+   * «niente» che vale solo per il primo.
+   */
+  '- **Account**: nessuno · **Profilazione pubblicitaria**: nessuna · **Collegamento tra visite**: nessuno',
+  '- **Salvataggi di gioco**: solo nel browser, mai inviati',
+  '- **Statistiche aggregate**: disattivabili dalla barra del gioco; nessun identificatore di giocatore',
+  `- **Registro di sessione**: facoltativo, pseudonimo, solo con consenso di un maggiorenne, ${journalDays} giorni, revocabile ed esportabile; i testi del percorso guidato richiedono un secondo consenso, inizialmente non selezionato`,
+  '- **Backend**: nessuno per giocare; il registro e le statistiche, quando attivi, parlano con il collector `telemetry.no-ai-act.eu`',
+  '- **Chiamate di rete durante la partita**: nessuna con statistiche disattivate e registro non attivo',
   '- **DOI**: non ancora disponibile (previsto via Zenodo)',
   '- **Efficacia didattica**: non ancora validata empiricamente','',
   `In breve, in inglese: ${release.playableCases} playable cases, ${release.publicUrls.total} public URLs,`,
-  'no account and no personal-data collection.','',
+  'no account; game progress stays in the browser; the optional session journal collects',
+  'pseudonymous data only after an adult has consented.','',
   'Riferimenti correnti:',
   `[\`docs/RELEASE_NOTES_${release.versionTag}.md\`](docs/RELEASE_NOTES_${release.versionTag}.md) ·`,
   '[`docs/OWNER_ACTIONS_2_0.md`](docs/OWNER_ACTIONS_2_0.md) ·',

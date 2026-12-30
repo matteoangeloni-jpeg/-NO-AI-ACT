@@ -115,7 +115,7 @@
         "statusDraft": "[ FORTSETZEN · {taken}/{total} Entscheidungen ]",
         "statusDraftEvidence": "[ FORTSETZEN · Beweisstücke geöffnet ]",
         "statusClosed": "[ FALL ABGESCHLOSSEN ]",
-        "statusNonCompliant": "[ ABGESCHLOSSEN — NICHT KONFORM ]",
+        "statusClosedOutcome": "[ ABGESCHLOSSEN — {outcome} ]",
         "statusSealed": "[ AKTE BESCHLAGNAHMT ]",
         "sealedToast": "Akte beschlagnahmt. Zugangsberechtigung verweigert.",
         "alreadyClosedToast": "{code}: Akte bereits abgeschlossen.",
@@ -313,7 +313,6 @@
         "contradictionNone": "Kein erkannter Widerspruch zwischen den zitierten Beweisstücken. Vergleichen Sie die Aussagen der Quellen.",
         "progress": "Geprüft: {opened} von {total} · zitiert: {cited} (mindestens {min} nötig)",
         "progressReady": "Es liegen genügend Belege vor: Sie können mit der Einstufung fortfahren.",
-        "citedBecause": "„{title}“ zitiert — {stance}.",
         "proceedButton": "ZUR EINSTUFUNG ▸",
         "backToEvidence": "◂ BEWEISSTÜCKE",
         "sourceLabel": "QUELLE",
@@ -333,7 +332,8 @@
           "contextual": "Kontext",
           "concrete_effect": "konkrete Auswirkung",
           "decisive": "entscheidender Beleg"
-        }
+        },
+        "citedConfirm": "„{title}“ im Bericht zitiert."
       },
       "decision": {
         "stepBack": "◂ VORHERIGER SCHRITT",
@@ -503,6 +503,8 @@
         "qualityWrong": "NICHT KONFORME ENTSCHEIDUNG",
         "summary": "Einstufung: {classification} · Maßnahme: {measure}",
         "territoryLabel": "AUSWIRKUNGEN VOR ORT",
+        "territoryLabelPartial": "AUSWIRKUNGEN VOR ORT · DIE MASSNAHME HAT ES NICHT GESTOPPT",
+        "territoryOverblock": "Das System wird abgeschaltet. Der Schaden endet, der Dienst ebenfalls: Die Vorgänge kehren in die alten Warteschlangen zurück, und niemand hat geprüft, wo das System falsch lag.",
         "noteLabel": "ERMITTLUNGSVERMERK",
         "cityLabel": "ZUSTAND DER STADT",
         "cluesMismatch": "Die zitierten Beweisstücke stützen die Einstufung nicht: Die Anordnung ist anfechtbar.",
@@ -839,7 +841,7 @@
         "motivations": [
           "Das System ist ungenau und sollte ausgesetzt werden, bis der Lieferant ausreichende Genauigkeit im Einsatz belegt.",
           "Die Vorhersage eines individuellen Straftatrisikos allein durch Profiling ist verboten. Genauigkeit macht das Verbotene nicht rechtmäßig.",
-          "Die Polizei darf jedes Hilfsmittel verwenden: Die endgültige Entscheidung trifft weiterhin ein Beamter."
+          "Die Polizei darf jedes Hilfsmittel verwenden: Die endgültige Entscheidung trifft weiterhin ein Beamter, der die Maßnahme unterschreibt und persönlich dafür einsteht."
         ],
         "debriefQuestions": [
           "Warum verbietet die Verordnung individuelle Kriminalitätsvorhersage durch Profiling, statt sie als hochriskant zu regeln?",
@@ -854,11 +856,11 @@
         "clues": [
           {
             "title": "Verzeichnis der Verarbeitungstätigkeiten",
-            "text": "Die Verarbeitung besonderer Datenkategorien ist vermerkt. Es fehlt jedoch, warum sie unbedingt nötig waren und warum synthetische oder anonymisierte Daten nicht genügt hätten. Beide schriftlich verlangten Begründungen fehlen."
+            "text": "Die Verarbeitung besonderer Datenkategorien ist vermerkt. Es fehlt jedoch, warum sie unbedingt nötig waren und warum synthetische oder anonymisierte Daten nicht genügt hätten."
           },
           {
             "title": "Vertrag mit dem externen Analysten",
-            "text": "Die Analyse wurde an eine Beratung ausgelagert. Die Stichprobe mit Herkunfts- und Gesundheitsdaten wurde unverschlüsselt übermittelt. Artikel 4a verbietet Übermittlung an und Zugang durch andere Parteien. Hier geschah beides."
+            "text": "Die Analyse wurde an eine Beratung ausgelagert. Die Stichprobe mit Herkunfts- und Gesundheitsdaten wurde unverschlüsselt übermittelt."
           },
           {
             "title": "Korrekturbericht",
@@ -877,7 +879,7 @@
         "consequenceWrong": "Der Anbieter zieht die falsche Lehre: Beim nächsten Mal sucht er gar nicht erst nach Verzerrungen. Der Abstand steigt wieder auf vierzehn Punkte. Diesmal misst ihn niemand.",
         "motivations": [
           "Artikel 4a erlaubt besondere Daten zur Verzerrungssuche unter sechs kumulativen Bedingungen. Weitergabe und fehlende Notwendigkeitsbegründung verletzen zwei davon. Die Verarbeitung ist trotz erfolgreicher Korrektur rechtswidrig.",
-          "Der Anbieter verarbeitete Herkunfts- und Gesundheitsdaten. Das System muss gesperrt werden, bis ausschließlich Methoden ohne sensible Daten eingesetzt werden.",
+          "Der Anbieter verarbeitete Herkunfts- und Gesundheitsdaten. Das System muss gesperrt werden, bis ausschließlich Methoden ohne sensible Daten eingesetzt werden, denn Artikel 10 verlangt ohnehin eine Prüfung auf Verzerrungen, und dafür sind besondere Kategorien personenbezogener Daten nicht erforderlich.",
           "Die Verzerrung wurde korrigiert und der Abstand geschlossen. Das Ergebnis belegt die Verhältnismäßigkeit; das Verzeichnis zu ergänzen genügt."
         ],
         "debriefQuestions": [
@@ -917,7 +919,7 @@
         "motivations": [
           "Das System macht zu viele Fehler und sollte bis zur Verbesserung der Genauigkeit ausgesetzt werden.",
           "Entscheidungen über wesentliche Leistungen sind hochriskant. Sie brauchen wirksame menschliche Aufsicht vor den Auswirkungen, mit Audit und Rückverfolgbarkeit, nicht erst Prüfung nach Widerspruch.",
-          "Die Behörde muss Betrug bekämpfen können. Wer nichts verbirgt, hat von einer weiteren Prüfung nichts zu fürchten."
+          "Die Behörde muss Betrug bekämpfen können. Wer nichts verbirgt, hat von einer weiteren Prüfung nichts zu fürchten, und wer versehentlich gesperrt wurde, kann jederzeit innerhalb von dreißig Tagen Widerspruch einlegen."
         ],
         "debriefQuestions": [
           "Warum ist eine menschliche Prüfung erst nach Widerspruch keine wirksame Aufsicht? Wer trägt inzwischen die Fehlerkosten?",
@@ -949,9 +951,9 @@
         "consequenceCorrect": "Das System wird deaktiviert. Wartelisten richten sich wieder nach relevanten, überprüfbaren Kriterien. Die Beschwerdestelle öffnet erneut: langsam, menschlich, anfechtbar.",
         "consequenceWrong": "Der Zuverlässigkeitsindex wird auf Nahverkehr und Schulkantinen ausgeweitet. Die Verwaltungseffizienz steigt. Die Wohnungsanträge markierter Familien verschwinden still aus den Warteschlangen.",
         "motivations": [
-          "Das System ist undurchsichtig: Bürger erhalten keine verständlichen Erklärungen.",
+          "Die Mitteilung sagt nur «Punktzahl ungenügend. Code E-77»: keine verständliche Begründung und kein Weg, sie anzufechten.",
           "Der Punktwert führt zu Benachteiligungen außerhalb des Kontexts der Datenerhebung: verbotene soziale Bewertung nach Artikel 5.",
-          "Das System sammelt zu viele Daten. Es sollte verschlankt und effizienter werden."
+          "Die Punktzahl mischt Social-Media-Verlauf, Bußgelder und Telefonkontakte: Sie sollte auf die für die Wohnungsentscheidung nötigen Daten beschränkt werden, wie es Anhang III von Hochrisikosystemen der Sozialverwaltung verlangt."
         ],
         "debriefQuestions": [
           "Warum wird allgemeine soziale Bewertung verboten statt nur geregelt?",
@@ -973,7 +975,7 @@
             "text": "Das Modell benachteiligt berufliche Pausen, Elternzeit und Branchenwechsel. Es übernimmt die Diskriminierung historischer Einstellungsdaten."
           },
           {
-            "title": "Aufsicht als Fassade",
+            "title": "Protokoll der Freigaben",
             "text": "Eine Person „bestätigt“ täglich 1.400 Ergebnisse, 20 Sekunden je Akte. Menschliche Kontrolle besteht nur auf dem Papier."
           }
         ],
@@ -983,8 +985,8 @@
         "consequenceCorrect": "Das Audit deckt Benachteiligungen nicht geradliniger Berufswege auf. Das System wird neu eingestellt, Grenzfälle werden wieder gelesen. Bewerber erhalten Erklärungen und einen Beschwerdeweg.",
         "consequenceWrong": "Auch die öffentliche Verwaltung übernimmt den Filter für Praktika. Bei Menschen mit familiären Pflegepausen erreicht die „Unvereinbarkeit“ 81 %. Niemand bemerkt es: Es gibt keinerlei Protokoll.",
         "motivations": [
-          "Automatisierte Bewerberprüfung ist bereits an sich eine verbotene Praxis.",
-          "Bewerber erhalten keine angemessenen Erklärungen ihrer Ergebnisse.",
+          "Bewerber automatisch zu filtern ist eine nach Artikel 5 verbotene Praxis: Das System gehört abgeschaltet, nicht nachgebessert.",
+          "Die Mitteilung lautet für alle gleich, «Profil nicht geeignet»: Niemand erhält eine aussagekräftige individuelle Begründung.",
           "Personalauswahl ist hochriskant nach Anhang III. Verzerrte Daten und Scheinaufsicht verletzen die Pflichten."
         ],
         "debriefQuestions": [
@@ -1027,8 +1029,8 @@
         "consequenceWrong": "Eine zweite vermeintliche Falschmeldung, diesmal über eine Evakuierung, wird von der Hälfte der Bevölkerung ignoriert. Sie war wahr.",
         "motivations": [
           "Erzeugte oder manipulierte Inhalte werden ohne Kennzeichnung verbreitet: Verstoß gegen Transparenzpflichten nach Artikel 50.",
-          "Die Erzeugung von Inhalten durch öffentliche Stellen ist eine verbotene Praxis.",
-          "Die städtische Kommunikation ist unzuverlässig und muss neu organisiert werden."
+          "Eine öffentliche Stelle, die synthetische Inhalte erzeugt, begeht eine verbotene Praxis: Der Dienst gehört eingestellt, nicht gekennzeichnet: Das fällt unter Artikel 5, nicht unter die Transparenzpflichten.",
+          "Nach dem Vorfall sagen 64 % der Bürger, sie glaubten keiner Mitteilung mehr: Die städtische Kommunikation muss neu aufgebaut werden."
         ],
         "debriefQuestions": [
           "Warum ist die Kennzeichnung synthetischer Inhalte etwas anderes als ein Verbot?",
@@ -1069,9 +1071,9 @@
         "consequenceCorrect": "Die Emotionskameras werden entfernt. Über Gruppen entscheiden wieder Lehrkräfte, die mit ihren Schülern sprechen. Die Dreizehnjährige kehrt in ihre Klasse zurück.",
         "consequenceWrong": "Das System wird auf Flure und Mensa ausgeweitet. Schüler lernen acht Stunden täglich das „richtige“ Gesicht aufzusetzen. Schulangstfälle verdoppeln sich. Die Anzeige meldet: „Emotionales Klima: optimal“.",
         "motivations": [
-          "Angemessene Protokolle und technische Dokumentation fehlen und müssen ergänzt werden.",
+          "Die emotionalen Einstufungen werden weder mitgeteilt noch sind sie anfechtbar: Protokolle, Dokumentation und ein Beschwerdeweg fehlen und müssen ergänzt werden, wie bei jedem Hochrisikosystem nach Anhang III Nummer 1 Buchstabe c.",
           "Emotionsableitung in einer Bildungseinrichtung ist nach Artikel 5 verboten, außer in hier nicht einschlägigen Ausnahmefällen.",
-          "Das System benachteiligt besonders verletzliche Schüler und muss neu eingestellt werden."
+          "Neurodivergente und introvertierte Schüler landen systematisch in den Risikogruppen: Das Modell muss auf repräsentativere Daten neu eingestellt werden."
         ],
         "debriefQuestions": [
           "Warum gilt das Verbot der Emotionsableitung in der Schule selbst dann, wenn die Technik „funktionierte“?",
@@ -1104,8 +1106,8 @@
         "consequenceWrong": "Das Modell wird auf drei Krankenhäuser ausgeweitet. Die Gesamtstatistik verbessert sich weiter. Eine Patientengruppe kommt gar nicht mehr in die Notaufnahme: Sie hat gelernt, dass das System sie nicht sieht.",
         "motivations": [
           "Medizinische Triage mit hohem Risiko: Nicht repräsentative Daten und unwirksame Aufsicht verletzen die geltenden Pflichten.",
-          "Das Personal verlässt sich zu sehr auf den Punktwert und braucht bessere Schulung.",
-          "KI-gestützte Triage ist im Gesundheitswesen eine verbotene Praxis."
+          "«Wenn das System Grün sagt, ist es grün»: Das Personal folgt dem Punktwert, ohne dessen Grenzen zu kennen, und muss vor der Wiederinbetriebnahme geschult werden.",
+          "Eine Behandlungspriorität automatisch zu vergeben ist im Gesundheitswesen verboten: Die Triage muss wieder vollstandig eine menschliche Entscheidung werden."
         ],
         "debriefQuestions": [
           "Warum kann hohe mittlere Genauigkeit schwere Schäden bei Untergruppen verdecken?",
@@ -1132,8 +1134,8 @@
             "text": "Menschen werden angehalten, ohne den Grund zu kennen. „Das System hat Sie markiert.“"
           },
           {
-            "title": "Echtzeit, öffentlicher Raum, Strafverfolgung",
-            "text": "Die biometrische Identifizierung läuft live auf Plätzen, in Bahnhöfen und bei Demonstrationen zu Polizeizwecken. Dies fällt unter das Verbot, vorbehaltlich abschließend aufgeführter, genehmigter Ausnahmen."
+            "title": "Konfigurationsblatt der Anlage",
+            "text": "Die biometrische Identifizierung läuft live auf Plätzen, in Bahnhöfen und bei Demonstrationen zu Polizeizwecken. Der Abgleich mit der Galerie der Zielpersonen erfolgt bei jedem Durchgang, und in der Akte liegt keine Einzelfallgenehmigung."
           },
           {
             "title": "Unverhältnismäßige Fehler",
@@ -1147,7 +1149,7 @@
         "consequenceWrong": "Das System wird aufgerüstet. Proteste gehen um 70 % zurück. Der Jahresbericht nennt es eine „Verbesserung der öffentlichen Ordnung“.",
         "motivations": [
           "Das System erzeugt zu viele falsche Treffer und muss geprüft werden.",
-          "Die Erkennungsgenauigkeit sollte verbessert werden, um Fehler zu verringern.",
+          "Das Problem ist die technische Qualität: Mit einer niedrigeren Fehlerquote, regelmäßigen Prüfungen der falschen Treffer und angepassten Schwellenwerten wird die Echtzeiterkennung vertretbar: Genau das verlangt Anhang III Nummer 1 von biometrischen Systemen.",
           "Biometrische Fernidentifizierung in Echtzeit im öffentlichen Raum zu Strafverfolgungszwecken ist nach Artikel 5 verboten, außer in abschließend aufgeführten Fällen."
         ],
         "debriefQuestions": [
@@ -1200,7 +1202,7 @@
         "consequenceCorrect": "Der soziale Punktwert wird abgeschaltet. Prioritäten folgen wieder relevanten, begründeten, anfechtbaren Kriterien. Die Beschwerdestelle öffnet: langsam, menschlich, überprüfbar.",
         "consequenceWrong": "Der Bürgerkredit wird auf Verkehr und Kantinen ausgeweitet. Die Effizienz steigt. Ganze Viertel rutschen auf jeder Liste nach unten, ohne den Grund zu kennen.",
         "motivations": [
-          "Ein übliches Instrument der Verwaltungseffizienz: Es optimiert Wartezeiten und Prioritäten.",
+          "Ein übliches Instrument der Verwaltungseffizienz: Es ordnet Prioritäten, verkürzt die Wartezeiten an den Schaltern und überlässt die Prüfung des einzelnen Vorgangs weiterhin der zuständigen Person.",
           "Der Punktwert bündelt soziales Verhalten und sachfremde Daten, um wesentliche Dienste in anderen Kontexten zu begrenzen. Er fällt unter das Verbot sozialer Bewertung.",
           "Bürger erhalten keine angemessenen Erklärungen zum Punktwert."
         ],
@@ -1256,7 +1258,7 @@
         "motivations": [
           "Ein einfacher Informationsdienst: Irrt er sich, trägt der Bürger die Verantwortung für sein Vertrauen.",
           "Der Assistent erzeugt Vertrauen. Er braucht Maschinentransparenz, richtige Auskünfte, menschlichen Kontakt und Rückverfolgbarkeit. Die einsetzende Stelle bleibt verantwortlich.",
-          "Ein rein technisches Problem: Der Lieferant muss nur das Modell aktualisieren."
+          "Der Schalter gehört abgeschaltet, bis jede Antwort über eine Mitarbeiterin läuft: Eine Behörde darf eine Maschine nicht über Zuschüsse und Fristen sprechen lassen, und kein Hinweis unter dem Chatfenster macht das vertretbar."
         ],
         "debriefQuestions": [
           "Wann wird ein automatischer Assistent für Bürger zu einer verlässlichen Quelle?",
@@ -1309,7 +1311,7 @@
         "consequenceWrong": "Das System geht unverändert in Betrieb. Es funktioniert, bis es sich irrt. Dann kann es in der Behörde niemand öffnen, erklären oder stoppen.",
         "motivations": [
           "Undurchsichtiger Kauf eines Hochrisikosystems: Dokumentation, Prüfkriterien, Zugangs- und Auditrechte sowie Verantwortung fehlen. Die einsetzende Behörde bleibt verantwortlich.",
-          "Die Vergabe ist ordnungsgemäß. Bei zertifizierten Produkten braucht die Behörde nichts weiter zu verlangen.",
+          "Die Vergabe ist ordnungsgemäß. Ist das Produkt zertifiziert und hat der Anbieter die höchste Punktzahl erreicht, braucht die Behörde nichts weiter zu verlangen; die technische Dokumentation bleibt Sache des Herstellers.",
           "Ein Transparenzproblem gegenüber Bürgern: Die Vergabeunterlagen zu veröffentlichen genügt."
         ],
         "debriefQuestions": [
@@ -1362,7 +1364,7 @@
         "consequenceCorrect": "Die Plattform hilft wieder, statt zu urteilen. Lehrkräfte dürfen begründet abweichen. Familien erhalten Erklärungen und können widersprechen. Gesammelt werden nur nötige Daten.",
         "consequenceWrong": "Der Risikowert erfasst nun Berufsberatung und Stipendien. Die Schule wird „effizienter“. Manche Schüler bleiben markiert, ohne zu wissen, warum.",
         "motivations": [
-          "Bloß eine neutrale Unterrichtshilfe: Risikohinweise helfen nur den Lehrkräften.",
+          "Die Plattform gehört vollständig abgeschaltet: Bei minderjährigen Schülerinnen und Schülern ist kein Risikowert zulässig, und solange sie läuft, kann die Schule nicht sicherstellen, dass die Entscheidungen bei den Lehrkräften bleiben, gleich welches Verfahren man ergänzt.",
           "Ein Kommunikationsproblem: Den Familien die Funktionsweise besser zu erklären genügt.",
           "Die Plattform beeinflusst Bildungschancen. Sie ist hochriskant und braucht wirksame menschliche Aufsicht, Datenminimierung, Erklärbarkeit und einen Beschwerdeweg. Die einsetzende Schule trägt Verantwortung."
         ],
@@ -1416,7 +1418,7 @@
         "consequenceCorrect": "Die Nutzung wird geregelt: klare Trennung zwischen Entwerfen und Entscheiden, wirksame menschliche Prüfung, rückverfolgbare Ein- und Ausgaben und Datenkontrolle. Das Modell bleibt nützlich und entscheidet nicht mehr allein.",
         "consequenceWrong": "Das Allzweckmodell breitet sich auf weitere Abläufe aus. Die Produktivität steigt. Gelegentlich beruht eine Entscheidung auf etwas, das das Modell schlicht erfunden hat.",
         "motivations": [
-          "Ein allgemeines Modell ist nur ein Werkzeug. Interne Nutzung braucht keine besonderen Regeln.",
+          "Das allgemeine Modell gehört aus den internen Abläufen entfernt: Solange es im Einsatz ist, kann die Stelle nicht ausschließen, dass eine Entscheidung auf etwas Erfundenem beruht, und kein Prüfverfahren sichert das ab, weil das Modell nicht erklärt, woher seine Ausgaben stammen.",
           "Das Modell ist weder verboten noch automatisch hochriskant. Hier beeinflusst es aber relevante Entscheidungen ohne Kontrolle. Sein Einsatz braucht wirksame menschliche Prüfung, Rückverfolgbarkeit, Grenzen und erlaubte Daten. Der Betreiber trägt Verantwortung.",
           "Ein Hinweis, dass Antworten geprüft werden müssen, genügt."
         ],
@@ -1480,7 +1482,7 @@
       },
       "norm_lavoro_alto_rischio": {
         "title": "Hochrisiko-KI-Systeme in der Arbeitswelt",
-        "reference": "KI-Verordnung — Anhang III, Beschäftigung und Personalmanagement",
+        "reference": "KI-Verordnung — Anhang III Nummer 4 (Beschäftigung, Personalmanagement und Zugang zur Selbstständigkeit)",
         "explanation": "KI-Systeme für Einstellung, Auswahl, Bewertung und Führung von Beschäftigten gelten als hochriskant. Sie erfordern Risikomanagement, Datenqualität, wirksame menschliche Aufsicht, Protokollierung und Information der Betroffenen.",
         "democraticFunction": "Der Zugang zu Arbeit darf nicht von undurchsichtigen Einstufungen abhängen, die Verständnis, berufliche Entwicklung und Anfechtung verhindern.",
         "notMeaning": "Nicht jedes digitale Personalwerkzeug ist verboten. Systeme, die Menschen auswählen, bewerten oder führen, benötigen jedoch starke Schutzmaßnahmen.",
@@ -1581,7 +1583,7 @@
       },
       "norm_edtech": {
         "title": "Lernplattformen und relevante Entscheidungen",
-        "reference": "KI-Verordnung — Anhang III, allgemeine und berufliche Bildung",
+        "reference": "KI-Verordnung — Anhang III Nummer 3 (allgemeine und berufliche Bildung)",
         "explanation": "KI-Systeme, die in der Bildung bewerten, lenken oder über den Zugang zu Bildungswegen und Chancen entscheiden, sind hochriskant. Erforderlich sind wirksame menschliche Aufsicht, Datenqualität und Datenminimierung, Erklärbarkeit gegenüber Lehrkräften, Lernenden und Familien sowie eine Möglichkeit zur Anfechtung. Eine Lernhilfe darf kein automatisches Urteil werden.",
         "notMeaning": "Nicht jede Lernplattform ist verboten. Die Regelung hängt von den Auswirkungen auf Bildungschancen und von wirksamer menschlicher Kontrolle ab.",
         "democraticFunction": "Bildungschancen dürfen nicht von einem undurchsichtigen Punktwert abhängen, dem Lehrkräfte folgen und den Familien nicht anfechten können.",

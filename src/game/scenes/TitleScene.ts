@@ -490,7 +490,16 @@ export class TitleScene extends Phaser.Scene {
     if (plan.unavailable) return;
     if (plan.mode === 'ripasso') {
       const caseId = StateManager.beginReview();
-      if (caseId) { this.closeGroup(); this.scene.start('Case', { caseId }); }
+      if (caseId) {
+        this.closeGroup();
+        // TEL-01 · il ripasso apriva il caso e basta: la sessione nasceva più
+        // tardi dentro `startCase`, quindi senza `audience_selected`, e le
+        // sessioni di ripasso sparivano dalle letture per contesto didattico.
+        AnalyticsSystem.startSession('resume');
+        AnalyticsSystem.sessionProfile({ difficulty: StateManager.difficulty, mission: StateManager.mission,
+          audience: StateManager.audience, minutes: StateManager.sessionMinutes });
+        this.scene.start('Case', { caseId });
+      }
       return;
     }
     if (hasSave) StateManager.newGame();
@@ -508,6 +517,8 @@ export class TitleScene extends Phaser.Scene {
     AudioSystem.init();
     AudioSystem.confirm();
     AnalyticsSystem.startSession('new');
+    AnalyticsSystem.sessionProfile({ difficulty: StateManager.difficulty, mission: StateManager.mission,
+      audience: StateManager.audience, minutes: StateManager.sessionMinutes });
     StateManager.markStarted();
     fadeOutScene(this, 300, () => {
       if (!StateManager.briefingSeen) this.scene.start('Briefing');
@@ -596,6 +607,8 @@ export class TitleScene extends Phaser.Scene {
     AudioSystem.init();
     AudioSystem.confirm();
     AnalyticsSystem.startSession(isNew ? 'new' : 'resume');
+    AnalyticsSystem.sessionProfile({ difficulty: StateManager.difficulty, mission: StateManager.mission,
+      audience: StateManager.audience, minutes: StateManager.sessionMinutes });
     StateManager.markStarted();
     fadeOutScene(this, 300, () => {
       if (isNew || !StateManager.briefingSeen) this.scene.start('Briefing');

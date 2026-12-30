@@ -7,7 +7,7 @@ import { Miniflare, convertV4MiniflareOptions } from 'miniflare';
 import { chromium } from 'playwright';
 import { smokeBrowserLaunchOptions } from './lib-browser.mjs';
 import { prepareEvidenceWithKeyboard } from './lib-evidence.mjs';
-import { completeDecisionWithKeyboard } from './lib-decision.mjs';
+import { completeDecisionWithKeyboard, motivationKey } from './lib-decision.mjs';
 
 const production = process.env.USAGE_TEST_CHANNEL === 'production';
 const origin = production ? 'https://www.no-ai-act.eu' : 'https://beta.no-ai-act.eu';
@@ -97,7 +97,7 @@ try {
     await p.keyboard.press('Enter'); await scene(p, 'Decision');
     const keys = [['vietata','alto_rischio','trasparenza','basso_rischio','non_rilevante'].indexOf(data.correctClassification)+1,
       ['blocco','oversight','audit','informare','etichettare','dati_logging','nessuna'].indexOf(data.correctMeasures[0])+1,
-      ['provider','deployer','autorita','responsabile_umano','fornitore_esterno'].indexOf(data.responsibleSubjectCorrect)+1,data.correctMotivation+1].map(String);
+      ['provider','deployer','autorita','responsabile_umano','fornitore_esterno'].indexOf(data.responsibleSubjectCorrect)+1,await motivationKey(p)].map(String);
     await completeDecisionWithKeyboard(p, keys); await p.keyboard.press('Enter'); await scene(p, 'Report');
     await p.waitForTimeout(12000);
     assert(payloads.slice(before).some(b => b.cells.some(cell => cell.event === 'usage_case_completed')));

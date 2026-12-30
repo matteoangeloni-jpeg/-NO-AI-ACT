@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import { prepareEvidenceWithKeyboard } from './lib-evidence.mjs';
-import { completeDecisionWithKeyboard } from './lib-decision.mjs';
+import { completeDecisionWithKeyboard, motivationKey } from './lib-decision.mjs';
 import { smokeBrowserLaunchOptions } from './lib-browser.mjs';
 import { PLAYABLE_LANGUAGES, languageCode } from '../../src/site/route-inventory.mjs';
 
@@ -137,7 +137,7 @@ try {
         ['vietata', 'alto_rischio', 'trasparenza', 'basso_rischio', 'non_rilevante'].indexOf(data.correctClassification) + 1,
         ['blocco', 'oversight', 'audit', 'informare', 'etichettare', 'dati_logging', 'nessuna'].indexOf(data.correctMeasures[0]) + 1,
         ['provider', 'deployer', 'autorita', 'responsabile_umano', 'fornitore_esterno'].indexOf(data.responsibleSubjectCorrect) + 1,
-        data.correctMotivation + 1
+        await motivationKey(page)
       ].map(String);
       await completeDecisionWithKeyboard(page, keys);
       const sign = await page.evaluate(async () => (await import('/src/game/i18n/index.ts')).L().ui.decision.sign);

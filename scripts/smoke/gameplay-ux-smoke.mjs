@@ -5,7 +5,7 @@ import ts from 'typescript';
 import { chromium } from 'playwright';
 import { smokeBrowserLaunchOptions } from './lib-browser.mjs';
 import { prepareEvidenceWithKeyboard } from './lib-evidence.mjs';
-import { completeDecisionWithKeyboard } from './lib-decision.mjs';
+import { completeDecisionWithKeyboard, motivationKey } from './lib-decision.mjs';
 
 const base = process.env.BASE || 'http://localhost:4212';
 const out = 'scripts/smoke/out/gameplay-ux';
@@ -97,7 +97,7 @@ async function decide(page, data, correct = true) {
   const subjects = ['provider', 'deployer', 'autorita', 'responsabile_umano', 'fornitore_esterno'];
   await completeDecisionWithKeyboard(page, correct ? [
     String(cls.indexOf(data.correctClassification) + 1), String(measures.indexOf(data.correctMeasures[0]) + 1),
-    String(subjects.indexOf(data.responsibleSubjectCorrect) + 1), String(data.correctMotivation + 1)
+    String(subjects.indexOf(data.responsibleSubjectCorrect) + 1), await motivationKey(page)
   ] : ['5', '7', '4', '1']);
 }
 

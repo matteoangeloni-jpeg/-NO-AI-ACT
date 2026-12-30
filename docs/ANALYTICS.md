@@ -66,6 +66,62 @@ verifica umana sul deploy reale.
   non confermate restano nel buffer limitato. Una risposta Plausible marcata
   `x-plausible-dropped: 1` non viene considerata una conferma.
 
+## v5.5 — che cosa arriva davvero in produzione (TEL-01)
+
+Fino alla v5.4 l'adapter `analytics/beta-usage.ts` mappava **12 eventi su 34** e,
+per i casi completati, ricostruiva soltanto `{language, mode, phase, caseId}`.
+Poiché `AnalyticsSystem.record()` scarta ciò che l'adapter non mappa, gli altri
+eventi non venivano nemmeno contati in memoria: la dashboard privata mostrava
+`n.d.` su aiuti, errori di citazione, esiti, decisioni inviate, durate di caso e
+di sessione e sull'intera sezione didattica — **per costruzione, non per assenza
+di giocatori.**
+
+Dalla v5.5 l'adapter mappa **trenta nomi di evento** (dodici che c'erano già e
+diciotto riammessi o nuovi) e, sui casi, `result`,
+`durationBucket` e `hintUsed`. Restano conteggi aggregati di vocabolari chiusi,
+con la stessa soglia 10 e la stessa finestra di 90 giorni: nessun
+identificatore, nessun testo libero, nessuna lettura e nessuna archiviazione sul
+terminale. La base giuridica non cambia.
+
+Inoltre:
+
+- `interface_error` e `accessibility_used` esistevano nello schema,
+  nell'allowlist e nella dashboard ma **nessuno li emetteva**. Ora sono
+  collegati ai segnali che il gioco già produce. Il codice `audio` resta
+  scollegato di proposito: l'unico `catch` del sottosistema audio copre una
+  sorgente già ferma, che non è un guasto.
+- Il contesto didattico (`difficulty`, `mission`, `audience`, `durationBudget`)
+  entra fra le dimensioni, su un solo evento — `audience_selected` — per non
+  moltiplicare le celle su tutto il catalogo. Conseguenza dichiarata: le
+  metriche di sessione si segmentano per pubblico, quelle per singolo caso no.
+- Nuovi segnali: `first_case_opened`, `rage_quit` (caso aperto e lasciato entro
+  30 secondi senza aprire un reperto, citarne uno o chiedere aiuto) e
+  `screen_bounced` (schermata chiusa sotto i 3 secondi).
+- Il lotto passa da 10 a 32 celle rispettando anche il tetto di 1000
+  osservazioni, e la consegna avviene anche al cambio di fase.
+- **La migrazione 0010 va applicata al D1 prima di distribuire il client.**
+  Come per la 0009, una dimensione assente dal vincolo `CHECK` fa fallire
+  l'intera transazione di ingest e ferma anche i contatori esistenti.
+
+### Quello che resta fuori, e perché
+
+La **retention a 1, 7 e 30 giorni non è calcolabile** e non per una
+dimenticanza: non esiste alcun identificatore che sopravviva alla visita. Il
+registro consensuale vive in `sessionStorage` della singola scheda, è attivo 24
+ore e il consenso non si trasferisce ad altre schede o visite. Qualunque numero
+chiamato «retention» prodotto da questi dati sarebbe inventato. I sostituti
+onesti — rapporto riprese/avvii, completamento di percorso, confronto fra
+versioni — sono in [analytics/analysis/README.md](../analytics/analysis/README.md).
+
+La **coda aggregata non viene archiviata sul dispositivo.** L'art. 5(3)
+ePrivacy copre anche l'archiviazione, non solo la lettura, e le Linee guida EDPB
+2/2023 v2.0 precisano che la durata è irrilevante e che le esenzioni non sono
+analizzate. Ma la ragione decisiva è un'altra: la riga «Nessun tracking in
+localStorage, sessionStorage, cookie o nel salvataggio» qui sotto è un impegno
+già pubblicato, e persistere la coda lo renderebbe falso. Al suo posto la
+consegna è più frequente. Se un giorno servisse davvero, è una decisione a sé:
+informativa aggiornata e quella riga da riscrivere, non un dettaglio tecnico.
+
 Le statistiche delle pagine pubbliche e i contatori first-party del gioco sono
 flussi distinti. I contatori gameplay pubblici includono solo aperture/avvii,
 riprese, fasi e completamenti/uscite minimizzati. Schema 2 aggiunge categorie
@@ -113,3 +169,56 @@ Implementazione e controlli: [PLAYER_INSIGHTS_4_0.md](PLAYER_INSIGHTS_4_0.md) e
 L'esistenza del codice non implica attivazione, accesso Cloudflare, dati reali o
 conformita legale. La modalita ricerca e disabilitata, non implementata nel runtime
 e non distribuita; resta separata dalla telemetria pubblica.
+
+## Categorie di dispositivo (DIS-01)
+
+Le statistiche aggregate includono quattro dimensioni di contesto, ricavate dal
+collector e **mai inviate dal gioco**:
+
+| Dimensione | Valori | Origine |
+| --- | --- | --- |
+| `deviceClass` | `mobile`, `tablet`, `desktop`, `other` | User-Agent + `Sec-CH-UA-Mobile` |
+| `osFamily` | `android`, `ios`, `windows`, `macos`, `linux`, `chromeos`, `other` | User-Agent + `Sec-CH-UA-Platform` |
+| `browserFamily` | `chrome`, `edge`, `firefox`, `safari`, `samsung`, `opera`, `other` | User-Agent |
+| `country` | ISO 3166-1 alpha-2, oppure `ZZ` | `CF-IPCountry`, già calcolato da Cloudflare |
+
+Il confine scelto, e perché:
+
+- **Nessuna lettura dal terminale.** Il client non tocca schermo, modello,
+  memoria, processori, font o `navigator.userAgentData`: leggere quei dati e
+  spedirli sarebbe «accesso a informazioni archiviate nel terminale» ai sensi
+  dell'art. 5(3) ePrivacy (art. 122 Codice privacy), e le Linee guida EDPB
+  2/2023 (v2.0, 7 ottobre 2024) ci arrivano attraverso il criterio
+  dell'istruzione impartita al browser. Qui non si impartisce nessuna
+  istruzione: si legge quello che il browser allega da sé alla POST che il
+  gioco fa comunque. Nessun `Accept-CH`, quindi nessun hint ad alta entropia.
+- **Nessun dato grezzo conservato.** User-Agent e indirizzo IP restano in
+  memoria per il tempo di una richiesta; nel D1 entra solo la categoria.
+- **Nessuna impronta ricomponibile.** Le quattro dimensioni finiscono in
+  contatori marginali separati (`counters`), non nelle tuple dei
+  `composite_counters`: non esiste una riga che tenga insieme dispositivo,
+  sistema, browser e paese di una stessa sessione.
+- **Stesse garanzie dei contatori esistenti**: soglia 10 per cella giornaliera,
+  finestra di 90 giorni, rispetto di DNT/GPC, disattivazione dalla barra del
+  gioco (se il client non invia, non c'è richiesta da cui ricavare niente).
+- **Base giuridica**: statistiche di prima parte del titolare, senza consenso ma
+  con informativa, nella linea delle Linee guida cookie del Garante del 10
+  giugno 2021 per gli analitici di prima parte. L'informativa aggiornata è in
+  `public/game-statistics.html`, nelle sette lingue.
+
+Cosa resterebbe fuori e richiederebbe un consenso esplicito: risoluzione dello
+schermo, modello del dispositivo, versione esatta di sistema e browser, memoria,
+numero di processori, hint ad alta entropia, qualunque identificatore stabile.
+
+### Ordine di attivazione
+
+1. applicare la migrazione `0009_device_dimensions.sql` al D1 di produzione (il
+   vincolo `CHECK` sulle dimensioni è l'unica ragione della migrazione);
+2. solo dopo, impostare la variabile `DEVICE_PROFILE=true` sul Worker.
+
+Invertire i due passi farebbe fallire l'intera transazione di ingest. Perché
+l'errore costi al massimo le categorie nuove, il collector riscrive il lotto una
+volta senza profilo quando la prima transazione viene rifiutata: i contatori di
+utilizzo restano, le categorie di dispositivo no. Con `DEVICE_PROFILE` assente o `false`
+non viene scritta nessuna categoria e la sezione «Dispositivi e contesto» della
+dashboard mostra `n.d.`.

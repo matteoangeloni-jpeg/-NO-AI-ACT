@@ -4,8 +4,12 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { smokeBrowserLaunchOptions } from './lib-browser.mjs';
 import { prepareEvidenceWithKeyboard } from './lib-evidence.mjs';
-import { completeDecisionWithKeyboard } from './lib-decision.mjs';
+import { completeDecisionWithKeyboard, motivationKey } from './lib-decision.mjs';
 import { selectMapCaseWithKeyboard } from './lib-map.mjs';
+// Q01/G07: le lingue erano scritte a mano (it, en, fr) e le altre quattro non
+// venivano mai percorse fino al rapporto. Qui si leggono dall'unica fonte:
+// PLAYABLE_LANGUAGES, la stessa da cui il gioco ricava LANGUAGE_CODES.
+import { PLAYABLE_LANGUAGES } from '../../src/site/route-inventory.mjs';
 
 const base = 'http://127.0.0.1:4219';
 const out = 'scripts/smoke/out/final-qa';
@@ -32,7 +36,7 @@ const normAction = async (p, key) => activate(p, await p.evaluate(async k => (aw
 const sign = async (p, quality) => {
   await scene(p, 'Case');
   const data = await p.evaluate(() => window.game.scene.getScene('Case').caseData);
-  await activate(p, /ESAMINA I REPERTI|EXAMINE.*EXHIBITS|EXAMINER LES PIÈCES/);
+  await activate(p, await p.evaluate(async () => (await import('/src/game/i18n/index.ts')).L().ui.case.examineButton));
   await scene(p, 'Evidence');
   await prepareEvidenceWithKeyboard(p, { citeIndices: data.relevantClues, settleMs: 60 });
   await p.keyboard.press('Enter');
@@ -46,14 +50,20 @@ const sign = async (p, quality) => {
   const keys = [expected === 'wrong' ? (cls + 1) % classifications.length + 1 : cls + 1,
     measures.indexOf(expected === 'wrong' ? measures.find(m => !data.correctMeasures.includes(m)) : expected === 'partial' ? partial : data.correctMeasures[0]) + 1,
     ['provider', 'deployer', 'autorita', 'responsabile_umano', 'fornitore_esterno'].indexOf(data.responsibleSubjectCorrect) + 1,
-    data.correctMotivation + 1].map(String);
+    // G03: il passo 4 presenta le motivazioni in un ordine derivato dal
+    // fascicolo (motivationOrder), così che premere sempre lo stesso tasto non
+    // chiuda metà dei casi. Il tasto da premere è la POSIZIONE MOSTRATA
+    // dell'attesa, non il suo indice nei dati.
+    await motivationKey(p)].map(String);
   await completeDecisionWithKeyboard(p, keys);
   await p.keyboard.press('Enter'); await scene(p, 'Report');
   assert.equal(await p.evaluate(() => window.game.scene.getScene('Report').params.result.quality), expected);
-  await activate(p, /DEBRIEF.*DECISION|DECISION DEBRIEF|DÉBRIEF.*DÉCISION/);
+  // Le etichette venivano da un'espressione regolare con dentro italiano,
+  // inglese e francese: nelle altre quattro lingue non avrebbe trovato nulla.
+  await activate(p, await p.evaluate(async () => (await import('/src/game/i18n/index.ts')).L().ui.decisionDebrief.button));
   assert((await p.locator('#reading-layer').innerText()).length > 100);
   await activate(p, await p.evaluate(async () => (await import('/src/game/i18n/index.ts')).L().ui.decisionDebrief.close));
-  await activate(p, /^PROSEGUI|^CONTINUE|^POURSUIVRE|^CONTINUER/);
+  await activate(p, await p.evaluate(async () => (await import('/src/game/i18n/index.ts')).L().ui.report.continueButton));
   await scene(p, 'Consequence');
   await p.keyboard.press('Enter'); await scene(p, 'NormCard');
   return { caseId: data.id, quality: expected };
@@ -62,7 +72,7 @@ try {
   const deadline = Date.now() + 30000;
   while (true) { try { if ((await fetch(base)).ok) break; } catch {} if (Date.now() > deadline) throw Error('Preview unavailable'); await new Promise(r => setTimeout(r, 100)); }
   browser = await chromium.launch(smokeBrowserLaunchOptions());
-  for (const language of ['it', 'en', 'fr']) {
+  for (const language of PLAYABLE_LANGUAGES) {
     let reviewSave;
     for (const mode of process.env.PROBE ? ['sorpresa'] : ['turno', 'libera', 'sorpresa', 'ripasso']) {
       const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' });
@@ -78,10 +88,10 @@ try {
       }, { language, mode, reviewSave });
       const p = await context.newPage(); current = p; p.on('pageerror', e => errors.push(String(e)));
       await p.goto(`${base}/play/?lang=${language}`); await scene(p, 'Title');
-      await activate(p, /NUOVA PARTITA|NEW GAME|NOUVELLE PARTIE/);
+      await activate(p, await p.evaluate(async () => (await import('/src/game/i18n/index.ts')).L().ui.menu.newGame));
       const preview = (await state(p)).plan;
       const original = await p.evaluate(() => localStorage.getItem('no-ai-act-save-v2'));
-      await activate(p, /^(INIZIA|START|COMMENCER)/);
+      await activate(p, await p.evaluate(async () => (await import('/src/game/i18n/index.ts')).L().ui.newGamePanel.start));
       await p.waitForFunction(() => ['Case', 'CityMap', 'Briefing'].some(k => window.game.scene.isActive(k)), undefined, { timeout: 60000 });
       const started = await state(p);
       if (mode === 'sorpresa') {

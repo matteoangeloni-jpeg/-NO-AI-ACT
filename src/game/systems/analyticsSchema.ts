@@ -1,6 +1,6 @@
 import { PLAYABLE_CASES } from '../data/cases';
 import { en } from '../i18n/en';
-import type { Classification, Measure, ResponsibleSubject } from '../data/types';
+import type { AudienceId, Classification, DifficultyMode, Measure, MissionId, ResponsibleSubject } from '../data/types';
 import packageMetadata from '../../../package.json';
 // @ts-expect-error Shared ESM release and route inventory.
 import { PLAYABLE_LANGUAGES } from '../../site/route-inventory.mjs';
@@ -13,6 +13,14 @@ export const ANALYTICS_GAME_VERSION = packageMetadata.version;
 export const ANALYTICS_GAME_VERSIONS = Object.freeze([...new Set(['4.0-candidate', '4.0.0', '5.0.0', '5.0.1', '5.1.0', '5.2.0', '5.2.1', '5.2.2', '5.3.0', '5.3.1', ANALYTICS_GAME_VERSION])]);
 export const TUTORIAL_VERSION = 'investigation-v1' as const;
 export const ANALYTICS_LIMITS = Object.freeze({ cells: 512, count: 1_000_000 });
+/**
+ * TEL-01 · v5.5 — i limiti di un singolo lotto verso il collector, unica fonte
+ * di verità condivisa fra client e `analytics/aggregation.ts`. Il client ne
+ * riempiva solo 10 celle su 32: con il catalogo allargato una sessione varia
+ * non riusciva a consegnare tutto. `total` è il vincolo che lega le due cose —
+ * 32 celle sature supererebbero il conteggio massimo del lotto.
+ */
+export const USAGE_BATCH = Object.freeze({ cells: 32, count: 100, total: 1000 });
 export const LANGUAGES = Object.freeze([...PLAYABLE_LANGUAGES] as LanguageCode[]);
 export const MODES = Object.freeze(['turno', 'libera', 'sorpresa', 'ripasso'] as const);
 export const PHASES = Object.freeze(['menu', 'briefing', 'map', 'case', 'evidence', 'incident', 'decision', 'report',
@@ -25,6 +33,23 @@ export const RESPONSIBLE_SUBJECTS = Object.freeze(['provider', 'deployer', 'auto
 export const QUALITY_BANDS = Object.freeze(['low', 'medium', 'high'] as const);
 export const COUNT_BANDS = Object.freeze(['none', 'one', 'two', 'three_plus'] as const);
 export const REVISION_DIRECTIONS = Object.freeze(['none', 'toward_reference', 'away_from_reference', 'lateral'] as const);
+/**
+ * TEL-01 · v5.5 — il contesto didattico della sessione. Esisteva nel registro
+ * consensuale (`JournalStart`) ma non fra le dimensioni aggregate: gli
+ * aggregati non sapevano distinguere una classe di scuola da un corso per
+ * aziende, che per un serious game è la segmentazione più utile che ci sia.
+ * Sono scelte dichiarate dal giocatore, non ricavate dal dispositivo, e
+ * viaggiano su un solo evento (`audience_selected`) per non moltiplicare le
+ * celle su tutto il catalogo.
+ */
+export const DIFFICULTIES = Object.freeze(['base', 'standard', 'expert'] as const satisfies readonly DifficultyMode[]);
+export const MISSIONS = Object.freeze(['demo', 'lab', 'full', 'advanced', 'pack'] as const satisfies readonly MissionId[]);
+export const AUDIENCE_PROFILES = Object.freeze(['casual', 'pa', 'scuola', 'hr'] as const satisfies readonly AudienceId[]);
+/** Budget di minuti dichiarato per il percorso. Non è il tempo realmente trascorso. */
+export const DURATION_BUDGETS = Object.freeze(['m15', 'm30', 'm60', 'm90'] as const);
+export function durationBudget(minutes: number): typeof DURATION_BUDGETS[number] | undefined {
+  return DURATION_BUDGETS.find(band => band === `m${minutes}`);
+}
 export const ACCESSIBILITY_SETTINGS = Object.freeze(['reading_layer', 'reduced_motion', 'instant_text', 'keyboard_navigation'] as const);
 export const ERROR_CODES = Object.freeze(['render', 'audio', 'storage', 'analytics_transport', 'unexpected'] as const);
 export const ANALYTICS_EVENTS = Object.freeze([
@@ -34,7 +59,8 @@ export const ANALYTICS_EVENTS = Object.freeze([
   'evidence_opened', 'evidence_cited', 'citation_error', 'hint_requested', 'decision_submitted', 'report_signed',
   'tutorial_started', 'tutorial_skipped', 'tutorial_completed', 'debrief_opened', 'review_started',
   'clues_selected', 'classification_selected', 'measure_selected', 'case_result', 'norm_unlocked',
-  'archive_opened', 'ending_reached', 'game_completed', 'credits_opened', 'reset_game', 'pageview'
+  'archive_opened', 'ending_reached', 'game_completed', 'credits_opened', 'reset_game', 'pageview',
+  'audience_selected', 'first_case_opened', 'rage_quit', 'screen_bounced'
 ] as const);
 export type AnalyticsEvent = typeof ANALYTICS_EVENTS[number];
 export type AnalyticsPhase = typeof PHASES[number];
@@ -65,6 +91,10 @@ export interface AnalyticsProperties extends AnalyticsContext {
   abandonmentPhase?: AnalyticsPhase;
   accessibilitySetting?: typeof ACCESSIBILITY_SETTINGS[number];
   errorCode?: typeof ERROR_CODES[number];
+  difficulty?: typeof DIFFICULTIES[number];
+  mission?: typeof MISSIONS[number];
+  audience?: typeof AUDIENCE_PROFILES[number];
+  durationBudget?: typeof DURATION_BUDGETS[number];
 }
 export interface AnalyticsPayload {
   schemaVersion: typeof ANALYTICS_SCHEMA_VERSIONS[number];
@@ -77,15 +107,18 @@ export const ALLOWED_PROPERTIES = ['language', 'mode', 'phase', 'caseId', 'resul
   'selectedClassification', 'referenceClassification', 'classificationMatch', 'selectedMeasure', 'selectedActor',
   'evidenceQuality', 'decisionQuality', 'reasoningQuality', 'viewedEvidenceBand', 'citedEvidenceBand',
   'omittedRelevantBand', 'contradictoryEvidenceRecognized', 'revisionOccurred', 'revisionCountBand',
-  'revisionDirection', 'abandonmentPhase', 'accessibilitySetting', 'errorCode'] as const;
+  'revisionDirection', 'abandonmentPhase', 'accessibilitySetting', 'errorCode',
+  'difficulty', 'mission', 'audience', 'durationBudget'] as const;
 export type AllowedProperty = typeof ALLOWED_PROPERTIES[number];
 type Rule = { readonly required: readonly AllowedProperty[]; readonly optional: readonly AllowedProperty[]; readonly once: 'document' | 'session' | 'case' | 'action' };
 const rule = (required: readonly AllowedProperty[] = [], optional: readonly AllowedProperty[] = [], once: Rule['once'] = 'action'): Rule => Object.freeze({ required: Object.freeze([...required]), optional: Object.freeze([...optional]), once });
 export const EVENT_CATALOG: Readonly<Record<AnalyticsEvent, Rule>> = Object.freeze({
   game_opened: rule([], [], 'document'),
-  usage_case_completed: rule(['caseId'], [], 'case'),
-  usage_case_left: rule(['caseId'], [], 'case'),
-  usage_session_completed: rule([], [], 'session'),
+  // TEL-01 · v5.5 — l'adapter aggregato conserva di nuovo esito, durata e aiuto.
+  // Restano opzionali perché i client 5.4 e precedenti inviano ancora la forma ridotta.
+  usage_case_completed: rule(['caseId'], ['result', 'durationBucket', 'hintUsed'], 'case'),
+  usage_case_left: rule(['caseId'], ['durationBucket', 'hintUsed', 'abandonmentPhase'], 'case'),
+  usage_session_completed: rule([], ['durationBucket'], 'session'),
   game_started: rule([], [], 'session'), game_resumed: rule([], [], 'session'),
   game_session_ended: rule(['durationBucket'], [], 'session'),
   language_selected: rule(), mode_selected: rule(), case_started: rule(['caseId'], [], 'case'),
@@ -96,7 +129,11 @@ export const EVENT_CATALOG: Readonly<Record<AnalyticsEvent, Rule>> = Object.free
     'citedEvidenceBand', 'omittedRelevantBand', 'contradictoryEvidenceRecognized', 'revisionOccurred',
     'revisionCountBand', 'revisionDirection'], [], 'case'),
   decision_revised: rule(['caseId', 'revisionCountBand', 'revisionDirection'], [], 'case'),
-  accessibility_used: rule(['accessibilitySetting'], [], 'session'),
+  // TEL-01 · v5.5 — una sessione può attivare più di un'impostazione di
+  // accessibilità. Con `once: 'session'` solo la prima veniva contata e le
+  // altre finivano fra i duplicati. La deduplicazione per singola
+  // impostazione è in `Analytics.accessibilityUsed()`, non qui.
+  accessibility_used: rule(['accessibilitySetting'], [], 'action'),
   interface_error: rule(['errorCode'], ['caseId'], 'action'),
   session_completed: rule(['durationBucket'], [], 'session'),
   evidence_opened: rule(['caseId']), evidence_cited: rule(['caseId']),
@@ -111,7 +148,16 @@ export const EVENT_CATALOG: Readonly<Record<AnalyticsEvent, Rule>> = Object.free
   measure_selected: rule(['caseId'], [], 'case'), case_result: rule(['caseId', 'result'], [], 'case'),
   norm_unlocked: rule([], ['caseId'], 'case'), archive_opened: rule(),
   ending_reached: rule([], [], 'session'), game_completed: rule([], [], 'session'),
-  credits_opened: rule(), reset_game: rule(), pageview: rule()
+  credits_opened: rule(), reset_game: rule(), pageview: rule(),
+  // TEL-01 · v5.5 — il contesto didattico su un solo evento, l'imbuto di primo
+  // utilizzo e due segnali di attrito. `first_case_opened` tiene `caseId`
+  // opzionale di proposito: viene emesso prima che il tentativo esista, così
+  // `durationBucket` misura il tempo dall'avvio della sessione e non quello,
+  // nullo, del tentativo appena creato.
+  audience_selected: rule(['difficulty', 'mission', 'audience'], ['durationBudget'], 'session'),
+  first_case_opened: rule(['durationBucket'], ['caseId'], 'session'),
+  rage_quit: rule(['caseId', 'durationBucket'], ['abandonmentPhase'], 'case'),
+  screen_bounced: rule()
 });
 const cases = new Map(PLAYABLE_CASES.map(c => [c.id, c]));
 const evidenceCounts = new Map(PLAYABLE_CASES.map(c => [c.id, en.cases[c.id as keyof typeof en.cases].clues.length]));
@@ -141,6 +187,10 @@ export function validProperty(key: AllowedProperty, value: unknown): boolean {
     case 'abandonmentPhase': return member(PHASES, value);
     case 'accessibilitySetting': return member(ACCESSIBILITY_SETTINGS, value);
     case 'errorCode': return member(ERROR_CODES, value);
+    case 'difficulty': return member(DIFFICULTIES, value);
+    case 'mission': return member(MISSIONS, value);
+    case 'audience': return member(AUDIENCE_PROFILES, value);
+    case 'durationBudget': return member(DURATION_BUDGETS, value);
   }
 }
 export function sanitizeProperties(props: Record<string, unknown> | undefined): Partial<AnalyticsProperties> {

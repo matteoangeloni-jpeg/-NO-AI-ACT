@@ -83,6 +83,35 @@ describe('documentation derives from the source of truth (no drift)', () => {
     expect(readme).toContain(`**Versione**: v${pkg.version}`);
   });
 
+  /**
+   * IL RIEPILOGO NON PUÒ SMENTIRE LA SEZIONE SUI DATI.
+   *
+   * Il 28 dicembre 2026 lo «Stato release» diceva «Backend: nessuno ·
+   * Raccolta dati personali: nessuna · Chiamate di rete durante il gameplay:
+   * nessuna» due paragrafi sotto una sezione «Dati e privacy» che descrive
+   * contatori aggregati, un registro di sessione pseudonimo con consenso di
+   * un maggiorenne, l'invio facoltativo dei testi e il collector di
+   * produzione. Il progetto stesso fonda il registro sul consenso, cioè lo
+   * tratta come dato personale: le due affermazioni non potevano essere
+   * entrambe vere, e quella falsa era nel riassunto che un valutatore legge
+   * per primo.
+   */
+  it('lo Stato release distingue i livelli di dati invece di negarli tutti', () => {
+    const stato = readme.slice(readme.indexOf('Stato release'));
+    expect(stato, 'manca la sezione Stato release').toBeTruthy();
+    expect(stato).toMatch(/\*\*Registro di sessione\*\*/);
+    expect(stato).toMatch(/\*\*Salvataggi di gioco\*\*/);
+    expect(stato).toMatch(/\*\*Statistiche aggregate\*\*/);
+    // la finestra dichiarata viene dalla sua unica fonte
+    const giorni = /JOURNAL_RETENTION_DAYS\s*=\s*(\d+)/.exec(
+      readFileSync(resolve(root, 'analytics/journal-schema.ts'), 'utf8'))?.[1];
+    expect(giorni, 'finestra del registro non leggibile').toBeTruthy();
+    expect(stato).toContain(`${giorni} giorni`);
+    for (const falso of ['Raccolta dati personali**:\n  nessuna', 'no account and no personal-data collection']) {
+      expect(readme.includes(falso), `pretesa assoluta rimasta: ${falso}`).toBe(false);
+    }
+  });
+
   it('README does not present an obsolete test count as current', () => {
     // test totals drift constantly; active docs must reference the suite, not
     // a hardcoded number presented as current state

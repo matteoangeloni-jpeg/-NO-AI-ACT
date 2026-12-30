@@ -7,7 +7,8 @@
   "preview_urls": false,
   "assets": { "directory": "./dashboard", "binding": "ASSETS", "run_worker_first": true },
   "observability": { "enabled": false },
-  "vars": { "COLLECTION_ENABLED": "false", "DATA_CLASSIFICATION": "observed" },
+  // DEVICE_PROFILE va acceso solo dopo la migrazione 0009 sul D1 di produzione.
+  "vars": { "COLLECTION_ENABLED": "false", "DATA_CLASSIFICATION": "observed", "DEVICE_PROFILE": "false" },
   "d1_databases": [{ "binding": "DB", "database_name": "no-ai-act-player-insights", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
   "ratelimits": [
     { "name": "INGEST_LIMITER", "namespace_id": "41001", "simple": { "limit": 60, "period": 60 } },

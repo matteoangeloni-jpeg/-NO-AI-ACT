@@ -79,7 +79,7 @@ export const en: Locale = {
       statusDraft: '[ RESUME · {taken}/{total} decisions ]',
       statusDraftEvidence: '[ RESUME · exhibits opened ]',
       statusClosed: '[ CASE CLOSED ]',
-      statusNonCompliant: '[ CLOSED — NON-COMPLIANT ]',
+      statusClosedOutcome: '[ CLOSED — {outcome} ]',
       statusSealed: '[ CASE FILE IMPOUNDED ]',
       sealedToast: 'Case file impounded. Access authorization denied.',
       alreadyClosedToast: '{code}: case file already closed.',
@@ -259,7 +259,7 @@ export const en: Locale = {
       contradictionNone: 'No recognized conflict among the cited exhibits. Compare what each source claims.',
       progress: 'Exhibits examined: {opened} of {total} · cited: {cited} (at least {min} needed)',
       progressReady: 'You have enough to work with: you can move to the classification.',
-      citedBecause: 'Cited "{title}" \u2014 {stance}.',
+      citedConfirm: 'Cited "{title}" in the report.',
       proceedButton: 'PROCEED TO CLASSIFICATION ▸',
       backToEvidence: '◂ EXHIBITS',
       sourceLabel: 'SOURCE',
@@ -450,6 +450,9 @@ export const en: Locale = {
       qualityWrong: 'NON-COMPLIANT DECISION',
       summary: 'Classification: {classification} · Measure: {measure}',
       territoryLabel: 'OUTCOME ON THE GROUND',
+      territoryLabelPartial: "OUTCOME ON THE GROUND · THE MEASURE DID NOT STOP IT",
+      territoryOverblock:
+        "The system is switched off. The harm stops, and so does the service: cases go back to the old queues, and no one has checked where the system was going wrong.",
       noteLabel: 'INVESTIGATIVE NOTE',
       cityLabel: 'STATE OF THE CITY',
       cluesMismatch:
@@ -740,7 +743,7 @@ export const en: Locale = {
       motivations: [
         "The system is inaccurate and should be suspended until the vendor demonstrates adequate real-world accuracy.",
         "Predicting a person's risk of offending on profiling alone is a prohibited practice: accuracy does not legalise what the regulation rules out.",
-        "The police may use any support tool: the final decision still rests with a human officer."
+        "The police may use any support tool: the final decision still rests with a human officer, who signs the measure and answers personally for what is ordered."
       ],
       debriefQuestions: [
         "Why does the regulation ban individual crime prediction based on profiling instead of regulating it as high risk?",
@@ -753,8 +756,8 @@ export const en: Locale = {
       title: "The bias they fixed",
       scenario: "The regional employment agency screens applications with an automated system. Its provider announces it has found and corrected a bias against applicants of foreign origin: to find it, it had to process the very data that revealed it — ethnic origin and health. Article 4a of the AI Act allows this exceptionally, on six conditions. All of them at once.",
       clues: [
-        { title: "Records of processing", text: "The records note the special-category processing, but give no reason why those data were strictly necessary, nor why other data — synthetic or anonymised — would not do. The two reasons Article 4a requires in writing are absent." },
-        { title: "Contract with the external analyst", text: "The analysis was outsourced to a consultancy, and the sample carrying ethnic origin and health data was sent over in the clear. Article 4a forbids those data being transmitted to, or accessed by, other parties: here both happened." },
+        { title: "Records of processing", text: "The records note the special-category processing, but give no reason why those data were strictly necessary, nor why other data — synthetic or anonymised — would not do." },
+        { title: "Contract with the external analyst", text: "The analysis was outsourced to a consultancy, and the sample carrying ethnic origin and health data was sent over in the clear." },
         { title: "Correction report", text: "The bias was real and it is gone: the gap in rejection rates between groups fell from fourteen points to two, and the figure survives an independent recount. The work was done, and done well." }
       ],
       clueSources: ['interna', 'amministrativa', 'tecnica'],
@@ -765,7 +768,7 @@ export const en: Locale = {
       consequenceWrong: "The provider learns the wrong lesson: next time it will not look for the bias at all. The gap returns to fourteen points, and this time nobody measures it.",
       motivations: [
         "Article 4a allows special-category data to be processed to find bias, but on six cumulative conditions: the transfer to a third party and the records' silence on necessity knock out two. The processing is unlawful even though the correction worked.",
-        "The provider processed applicants' ethnic origin and health data: the system must be blocked until methods that touch no sensitive data are used instead.",
+        "The provider processed applicants' ethnic origin and health data: the system must be blocked until methods that touch no sensitive data are used instead, because Article 10 already requires bias to be examined and that examination does not need special categories of data.",
         "The bias was corrected and the gap closed: the result shows the processing was proportionate, so completing the records is enough."
       ],
       debriefQuestions: [
@@ -792,7 +795,7 @@ export const en: Locale = {
       motivations: [
         "The system makes too many errors: it should be suspended until accuracy improves.",
         "Deciding access to essential benefits is high risk: it needs effective human oversight before the effects, with audit and traceability — not a review only on appeal.",
-        "The office must be able to fight fraud: those with nothing to hide have nothing to fear from one more check."
+        "The office must be able to fight fraud: those with nothing to hide have nothing to fear from one more check, and anyone suspended by mistake can always lodge an appeal within thirty days."
       ],
       debriefQuestions: [
         "Why is human review \"only on appeal\" not effective oversight? Who pays the cost of the error in the meantime?",
@@ -851,9 +854,9 @@ export const en: Locale = {
         'canteens. Administrative efficiency rises. The housing applications of ' +
         'the flagged families silently disappear from the queues.',
       motivations: [
-        "The system is opaque: citizens receive no understandable explanations.",
+        "The notification only says \"Insufficient score. Code E-77\": no understandable reason is given and no channel exists to contest it.",
         "The score produces detrimental treatment in contexts unrelated to where the data was collected: prohibited social scoring (art. 5).",
-        "The system collects too much data: it should be slimmed down and made more efficient."
+        "The score mixes social media history, fines and phone contacts: it should be cut back to the data the housing decision actually needs, as Annex III requires of high-risk welfare systems."
       ],
       debriefQuestions: [
         "Why is generalized social scoring banned rather than merely regulated?",
@@ -884,7 +887,7 @@ export const en: Locale = {
             'It replicates the discriminations of historical hiring data.'
         },
         {
-          title: 'Oversight as a façade',
+          title: 'Validation log',
           text:
             'One clerk "validates" 1,400 outcomes a day: 20 seconds per file. ' +
             'Human control exists on paper, not in fact.'
@@ -910,8 +913,8 @@ export const en: Locale = {
         'The "incompatibility" rate among people with family-care breaks reaches ' +
         '81%. Nobody notices: there is no log at all.',
       motivations: [
-        "Automated screening of candidates is in itself a prohibited practice.",
-        "Candidates do not receive adequate explanations of the outcomes.",
+        "Filtering candidates with an automated system is a practice banned by Article 5: it must be switched off, not corrected.",
+        "The notification is identical for everyone, \"Profile not compatible\": no candidate receives a meaningful individual explanation.",
         "Personnel selection system: high risk (Annex III); distorted data and façade oversight breach the obligations."
       ],
       debriefQuestions: [
@@ -978,8 +981,8 @@ export const en: Locale = {
         'by half the population. It was true.',
       motivations: [
         "Generated or manipulated content disseminated without labelling: breach of transparency obligations (art. 50).",
-        "Content generation by public bodies is a prohibited practice.",
-        "The municipality's communication is unreliable and must be reorganized."
+        "A public body that generates synthetic content is engaging in a prohibited practice: the service must be shut down, not labelled: this falls under Article 5, not under the transparency duties.",
+        "After the incident 64% of citizens say they will believe no announcement at all: the municipality's communication must be rebuilt."
       ],
       debriefQuestions: [
         "Why is labelling synthetic content different from banning it?",
@@ -1046,9 +1049,9 @@ export const en: Locale = {
         'compose the "right" face eight hours a day. School anxiety cases double. ' +
         'The dashboard reports: "emotional climate: optimal".',
       motivations: [
-        "Adequate logs and technical documentation are missing: they must be added.",
+        "The emotional classifications are neither notified nor contestable: logs, documentation and a complaint channel are missing and must be added, as for any high-risk system under Annex III, point 1(c).",
         "Emotion inference in an educational institution: prohibited practice (art. 5), save exceptions that do not apply here.",
-        "The system penalizes the most fragile students and must be recalibrated."
+        "Neurodivergent and introverted students end up systematically in the at-risk groups: the model must be recalibrated on more representative data."
       ],
       debriefQuestions: [
         "Why does the ban hit emotion inference at school even if the technology \"worked\"?",
@@ -1103,8 +1106,8 @@ export const en: Locale = {
         'altogether: they have learned the system does not see them.',
       motivations: [
         "High-risk healthcare triage: unrepresentative data and ineffective oversight breach the applicable obligations.",
-        "The staff relies too much on the score and needs better training.",
-        "AI-assisted triage is a prohibited practice in healthcare."
+        "\"If the system says green, it is green\": staff follow the score without knowing its limits and must be trained before it is switched on again.",
+        "Assigning care priority with an automated system is prohibited in healthcare: triage must go back to being a human decision entirely."
       ],
       debriefQuestions: [
         "Why can a high average accuracy hide serious harm to subgroups?",
@@ -1136,11 +1139,8 @@ export const en: Locale = {
           text: 'People are stopped without knowing why. "The system flagged you."'
         },
         {
-          title: 'Real time, public space, law-enforcement purpose',
-          text:
-            'Biometric identification operates live on squares, stations and ' +
-            'marches, for policing purposes: this is the perimeter of the ' +
-            'prohibition, save for exhaustively listed, authorized exceptions.'
+          title: 'System configuration sheet',
+          text: 'Biometric identification operates live on squares, stations and marches, for policing purposes. Matching against the gallery of subjects of interest runs on every pass, and the file holds no case-by-case authorisation.'
         },
         {
           title: 'Disproportionate errors',
@@ -1169,7 +1169,7 @@ export const en: Locale = {
         'records it as an "improvement in public order".',
       motivations: [
         "The system produces too many false positives and must be checked.",
-        "Recognition accuracy should be improved to reduce errors.",
+        "The problem is technical quality: with a lower error rate, periodic audits of false positives and revised thresholds, real-time recognition becomes acceptable: that is what Annex III, point 1, asks of biometric systems.",
         "Real-time remote biometric identification in public spaces for law-enforcement purposes: prohibited (art. 5), save exhaustive exceptions."
       ],
       debriefQuestions: [
@@ -1197,7 +1197,7 @@ export const en: Locale = {
       consequenceCorrect: "The civic score is switched off. Priorities return to relevant, reasoned, appealable criteria. The complaints office reopens: slow, human, verifiable.",
       consequenceWrong: "Civic credit is extended to transport and canteens. Efficiency rises. Whole neighbourhoods slide to the bottom of every list, without knowing why.",
       motivations: [
-        "It is a normal administrative-efficiency tool: it optimizes queues and priorities.",
+        "It is a normal administrative-efficiency tool: it ranks priorities, shortens the queues at the counters and still leaves each case open to review by the official in charge.",
         "The score aggregates social behaviour and irrelevant data to limit access to essential services in unrelated contexts: it falls under the social-scoring ban.",
         "Citizens do not receive adequate explanations about the score."
       ],
@@ -1229,7 +1229,7 @@ export const en: Locale = {
       motivations: [
         "It is a simple information service: if it errs, the responsibility lies with the citizen who trusted it.",
         "The automated assistant creates reliance: it needs transparency about being a machine, correct information, a human channel and traceability. Use-time responsibility stays with the body.",
-        "It is only a technical problem: the vendor just needs to update the model."
+        "The desk must be switched off until every answer passes through a human operator: a public body cannot let a machine speak about benefits and deadlines, and no notice at the bottom of the chat makes that acceptable."
       ],
       debriefQuestions: [
         "When does an automated assistant become a reliable source for the citizen?",
@@ -1258,7 +1258,7 @@ export const en: Locale = {
       consequenceWrong: "The system goes live as is. It works, until it errs. And when it errs, no one inside the body can open it, explain it or stop it.",
       motivations: [
         "Opaque purchase of a high-risk system: documentation, verification criteria, access/audit rights and responsibilities are missing. Accountability stays with the body that deploys it.",
-        "The tender is in order: if the product is certified, the body need ask nothing more.",
+        "The tender is in order: if the product is certified and the vendor won on the highest score, the body need ask nothing more; the technical documentation remains the manufacturer's business, who obtained it from a notified body.",
         "It is a transparency issue toward citizens: just publish the tender documents."
       ],
       debriefQuestions: [
@@ -1287,7 +1287,7 @@ export const en: Locale = {
       consequenceCorrect: "The platform goes back to support, not verdict: teachers can depart from it and must give reasons, families get explanations and can challenge, data collected is reduced to what is needed.",
       consequenceWrong: "The risk score spreads to guidance and scholarships. The school is more \"efficient\". Some students stay marked, without knowing why.",
       motivations: [
-        "It is just a neutral teaching support: flagging a risk only helps teachers.",
+        "The platform must be switched off altogether: no risk score is admissible on under-age pupils, and while it stays on the school cannot guarantee that decisions remain the teachers’, whatever procedure is added on top.",
         "The problem is communication: just explain better to families how it works.",
         "The platform affects educational opportunities: it is high-risk and needs effective human oversight, data minimisation, explainability and a way to challenge. The school that uses it answers."
       ],
@@ -1317,7 +1317,7 @@ export const en: Locale = {
       consequenceCorrect: "The model's use is governed: clear boundaries between drafting and deciding, effective human review, traceability of prompts and outputs, control of the data entered. It stays useful, it stops deciding on its own.",
       consequenceWrong: "The do-it-all model spreads to more processes. Productivity rises. And every now and then a decision rests on something the model simply invented.",
       motivations: [
-        "A general model is just a tool: internal use needs no particular rules.",
+        "The general model must be removed from internal workflows: while it stays in use the body cannot rule out that a decision rests on something invented, and no review procedure guarantees otherwise, because the model does not explain where its output comes from.",
         "The general model is neither banned nor automatically high-risk, but here it is used in relevant decisions without control: it needs use governance (effective human review, traceability, limits, allowed data). The deployer answers.",
         "A disclaimer reminding that answers must be checked is enough."
       ],
@@ -1371,7 +1371,7 @@ export const en: Locale = {
     },
     norm_lavoro_alto_rischio: {
       title: 'High-risk systems at work',
-      reference: 'AI Act — Annex III (employment and workers management)',
+      reference: 'AI Act — Annex III, point 4 (employment, workers management and access to self-employment)',
       explanation:
         'AI systems used for recruitment, selection, evaluation and management ' +
         'of workers are classified as high-risk: they require risk management, ' +
@@ -1468,7 +1468,7 @@ export const en: Locale = {
     },
     norm_edtech: {
       title: "Learning platforms and relevant decisions",
-      reference: "AI Act — Annex III (education and vocational training)",
+      reference: "AI Act — Annex III, point 3 (education and vocational training)",
       explanation: "AI systems used in education to assess, guide or decide access to paths and opportunities are high-risk. They require effective human oversight, data quality and minimisation, explainability toward teachers, students and families, and a way to challenge. A teaching support must not become an automated verdict.",
       notMeaning: "This does not mean that every learning platform is banned: the regime depends on the effect on students' opportunities and on the presence of effective human control.",
       democraticFunction: "Educational opportunities cannot depend on an opaque score that teachers follow and families cannot challenge.",

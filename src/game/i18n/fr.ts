@@ -91,7 +91,7 @@ export const fr = {
       statusDraft: '[ REPRENDRE · {taken}/{total} décisions ]',
       statusDraftEvidence: '[ REPRENDRE · pièces ouvertes ]',
       statusClosed: '[ DOSSIER CLOS ]',
-      statusNonCompliant: '[ CLOS — NON CONFORME ]',
+      statusClosedOutcome: '[ CLOS — {outcome} ]',
       statusSealed: '[ DOSSIER SOUS SCELLÉS ]',
       sealedToast: "Dossier sous scellés. Autorisation d'accès refusée.",
       alreadyClosedToast: '{code} : dossier déjà clos.',
@@ -308,7 +308,7 @@ export const fr = {
       progress:
         'Pièces examinées : {opened} sur {total} · citées : {cited} (il en faut au moins {min})',
       progressReady: "Vous avez assez d'éléments : vous pouvez passer à la classification.",
-      citedBecause: '« {title} » citée — {stance}.',
+      citedConfirm: '« {title} » citée dans le rapport.',
       proceedButton: 'PASSER À LA CLASSIFICATION ▸',
       backToEvidence: '◂ PIÈCES',
       sourceLabel: 'SOURCE',
@@ -528,6 +528,9 @@ export const fr = {
       qualityWrong: 'DÉCISION NON CONFORME',
       summary: 'Classification : {classification} · Mesure : {measure}',
       territoryLabel: 'EFFET SUR LE TERRITOIRE',
+      territoryLabelPartial: 'EFFET SUR LE TERRITOIRE · LA MESURE NE L\'A PAS ARRÊTÉ',
+      territoryOverblock:
+        'Le système est éteint. Le préjudice cesse, et le service avec lui : les dossiers retournent aux files d\'attente d\'avant, et personne n\'a vérifié où le système se trompait.',
       noteLabel: "NOTE D'ENQUÊTE",
       cityLabel: 'ÉTAT DE LA VILLE',
       cluesMismatch:
@@ -898,7 +901,7 @@ export const fr = {
       motivations: [
         "Le système est imprécis et doit être suspendu jusqu'à ce que le fournisseur démontre une exactitude adéquate sur le terrain.",
         "Prévoir le risque d'infraction d'une personne sur la seule base du profilage est une pratique interdite : l'exactitude ne rend pas licite ce que le règlement exclut.",
-        'La police peut utiliser tout outil d\'appui : la décision finale reste de toute façon à un agent humain.'
+        'La police peut utiliser tout outil d\'appui : la décision finale reste de toute façon à un agent humain, qui signe la mesure et répond personnellement de ce qu\'il ordonne dans son rapport.'
       ],
       debriefQuestions: [
         "Pourquoi le règlement interdit-il la prévision individuelle d'infraction fondée sur le profilage, au lieu de l'encadrer comme un haut risque ?",
@@ -916,12 +919,12 @@ export const fr = {
         {
           title: 'Registre des traitements',
           text:
-            "Le registre consigne le traitement des catégories particulières, mais ne dit ni pourquoi ces données étaient strictement nécessaires, ni pourquoi d'autres — synthétiques ou anonymisées — ne suffisaient pas. Les deux motifs que l'article 4 bis exige par écrit n'y sont pas."
+            "Le registre consigne le traitement des catégories particulières, mais ne dit ni pourquoi ces données étaient strictement nécessaires, ni pourquoi d'autres — synthétiques ou anonymisées — ne suffisaient pas."
         },
         {
           title: "Contrat avec l'analyste externe",
           text:
-            "L'analyse a été confiée à un cabinet de conseil, et l'échantillon contenant origine ethnique et données de santé lui a été transmis en clair. L'article 4 bis interdit que ces données soient transmises ou rendues accessibles à d'autres : ici, les deux se sont produits."
+            "L'analyse a été confiée à un cabinet de conseil, et l'échantillon contenant origine ethnique et données de santé lui a été transmis en clair."
         },
         {
           title: 'Rapport sur la correction',
@@ -942,7 +945,7 @@ export const fr = {
         'Le fournisseur retient la mauvaise leçon : la prochaine fois, il ne cherchera pas le biais. L\'écart revient à quatorze points, et cette fois personne ne le mesure.',
       motivations: [
         "L'article 4 bis autorise le traitement de catégories particulières pour détecter les biais, mais à six conditions cumulatives : la transmission à un tiers et le registre sans motivation en font tomber deux. Le traitement est illicite même si la correction a fonctionné.",
-        "Le fournisseur a traité l'origine ethnique et les données de santé des candidats : le système doit être bloqué jusqu'au passage à des méthodes qui ne touchent pas aux données sensibles.",
+        "Le fournisseur a traité l’origine ethnique et les données de santé des candidats : le système doit être bloqué jusqu’au passage à des méthodes qui ne touchent pas aux données sensibles, car l’article 10 impose déjà d’examiner les biais et cet examen n’exige pas de traiter des catégories particulières.",
         "Le biais a été corrigé et l'écart s'est refermé : le résultat démontre que le traitement était proportionné, il suffit de compléter le registre."
       ],
       debriefQuestions: [
@@ -988,7 +991,7 @@ export const fr = {
       motivations: [
         "Le système commet trop d'erreurs : il doit être suspendu jusqu'à ce que l'exactitude s'améliore.",
         "Décider de l'accès à des prestations essentielles est à haut risque : il faut un contrôle humain effectif avant les effets, avec audit et traçabilité — pas un réexamen uniquement sur recours.",
-        "Le bureau doit pouvoir combattre la fraude : qui n'a rien à cacher n'a rien à craindre d'un contrôle de plus."
+        "Le bureau doit pouvoir combattre la fraude : qui n'a rien à cacher n'a rien à craindre d'un contrôle de plus, et la personne suspendue par erreur peut toujours former un recours dans un délai de trente jours."
       ],
       debriefQuestions: [
         "Pourquoi la vérification humaine « seulement sur recours » n'est-elle pas un contrôle effectif ? Qui paie le coût de l'erreur entre-temps ?",
@@ -1046,9 +1049,9 @@ export const fr = {
         "scolaires. L'efficacité administrative progresse. Les demandes de logement " +
         'des familles signalées disparaissent silencieusement des files d\'attente.',
       motivations: [
-        "Le système est opaque : les citoyens ne reçoivent pas de motivation compréhensible.",
+        "La notification dit seulement « Score insuffisant. Code E-77 » : aucune motivation compréhensible n'est donnée, et aucun canal ne permet de la contester.",
         "Le score produit des traitements défavorables dans des contextes étrangers à celui de la collecte des données : notation sociale interdite (art. 5).",
-        'Le système collecte trop de données : il faut l\'alléger et le rendre plus efficace.'
+        'Le score croise historique social, amendes et contacts téléphoniques : il faut le réduire aux seules données utiles à la décision de logement, comme l’annexe III l’exige des systèmes de protection sociale à haut risque.'
       ],
       debriefQuestions: [
         'Pourquoi la notation sociale généralisée est-elle interdite plutôt que simplement encadrée ?',
@@ -1080,7 +1083,7 @@ export const fr = {
             "changements de secteur. Il reproduit les discriminations des données historiques d'embauche."
         },
         {
-          title: 'Un contrôle de façade',
+          title: 'Registre des validations',
           text:
             "Un agent « valide » 1 400 résultats par jour : 20 secondes par dossier. " +
             "Le contrôle humain existe sur le papier, pas dans les faits."
@@ -1106,8 +1109,8 @@ export const fr = {
         'Le taux d\'« incompatibilité » chez celles et ceux qui ont eu des interruptions ' +
         "pour raisons familiales atteint 81 %. Personne ne s'en aperçoit : aucun journal n'existe.",
       motivations: [
-        'La sélection automatisée des candidats est en soi une pratique interdite.',
-        'Les candidats ne reçoivent pas d\'explications adéquates sur les résultats.',
+        'Filtrer les candidats avec un système automatique est une pratique interdite par l\'article 5 : il faut l\'éteindre, pas l\'entourer de contrôles.',
+        'La notification est identique pour tous, « Profil non compatible » : aucun candidat ne reçoit d\'explication individuelle utile.',
         "Système de recrutement du personnel : haut risque (annexe III) ; des données biaisées et un contrôle de façade violent les obligations."
       ],
       debriefQuestions: [
@@ -1177,8 +1180,8 @@ export const fr = {
         'par la moitié de la population. Elle était vraie.',
       motivations: [
         "Contenus générés ou manipulés diffusés sans marquage : violation des obligations de transparence (art. 50).",
-        'La génération de contenus par des organismes publics est une pratique interdite.',
-        'La communication de la municipalité est peu fiable et doit être réorganisée.'
+        'Un organisme public qui génère des contenus synthétiques commet une pratique interdite : le service doit être fermé, pas étiqueté : cela relève de l’article 5, pas des obligations de transparence.',
+        'Après l\'incident, 64 % des citoyens disent ne plus croire aucun communiqué : la communication municipale doit être refondée.'
       ],
       debriefQuestions: [
         "Pourquoi marquer un contenu de synthèse est-il différent de l'interdire ?",
@@ -1246,9 +1249,9 @@ export const fr = {
         'à composer le « bon » visage huit heures par jour. Les cas d\'anxiété ' +
         'scolaire doublent. Le tableau de bord signale : « climat émotionnel : optimal ».',
       motivations: [
-        'Les journaux et la documentation technique adéquats manquent : il faut les compléter.',
+        'Les classifications émotionnelles ne sont ni notifiées ni contestables : journaux, documentation et voie de réclamation manquent et doivent être ajoutés, comme pour tout système à haut risque de l’annexe III, point 1, c).',
         "Inférence des émotions dans un établissement d'enseignement : pratique interdite (art. 5), sauf exceptions qui ne se présentent pas ici.",
-        'Le système pénalise les élèves les plus fragiles et doit être recalibré.'
+        'Les élèves neurodivergents et introvertis se retrouvent systématiquement dans les groupes à risque : le modèle doit être recalibré sur des données représentatives.'
       ],
       debriefQuestions: [
         "Pourquoi l'interdiction frappe-t-elle l'inférence des émotions à l'école même si la technologie « fonctionnait » ?",
@@ -1304,8 +1307,8 @@ export const fr = {
         'aux urgences : elle a appris que le système ne la voit pas.',
       motivations: [
         "Triage sanitaire à haut risque : des données non représentatives et un contrôle inefficace violent les obligations prévues.",
-        'Le personnel se fie trop au score et doit être mieux formé.',
-        "Le triage assisté par IA est une pratique interdite dans le domaine de la santé."
+        '« Si le système dit vert, c\'est vert » : le personnel suit le score sans en connaître les limites et doit être formé avant toute remise en service.',
+        "Attribuer une priorité de soins avec un système automatique est interdit en santé : le triage doit redevenir entièrement une décision humaine."
       ],
       debriefQuestions: [
         "Pourquoi une exactitude moyenne élevée peut-elle masquer des dommages graves sur les sous-groupes ?",
@@ -1340,11 +1343,8 @@ export const fr = {
             "Les personnes sont interpellées sans savoir pourquoi. « Le système l'a signalée. »"
         },
         {
-          title: 'Temps réel, espace public, finalité répressive',
-          text:
-            "L'identification biométrique opère en direct sur les places, les gares et " +
-            'les cortèges, à des fins de police : c\'est le périmètre de l\'interdiction, sauf ' +
-            'exceptions limitativement énumérées et autorisées.'
+          title: 'Fiche de configuration du dispositif',
+          text: "L'identification biométrique opère en direct sur les places, les gares et les cortèges, à des fins de police. La comparaison avec la galerie des personnes d'intérêt se déclenche à chaque passage, et le dossier ne contient aucune autorisation au cas par cas."
         },
         {
           title: 'Des erreurs disproportionnées',
@@ -1372,7 +1372,7 @@ export const fr = {
         'annuel l\'enregistre comme une « amélioration de l\'ordre public ».',
       motivations: [
         'Le système produit trop de faux positifs et doit être vérifié.',
-        "Il faut améliorer l'exactitude de la reconnaissance pour réduire les erreurs.",
+        "Le problème est la qualité technique : avec un taux d'erreur plus faible, des audits périodiques des faux positifs et des seuils révisés, la reconnaissance en temps réel devient acceptable : c’est ce que l’annexe III, point 1, demande aux systèmes biométriques.",
         "Identification biométrique à distance en temps réel dans des espaces publics à des fins répressives : interdiction (art. 5), sauf exceptions limitativement énumérées."
       ],
       debriefQuestions: [
@@ -1430,7 +1430,7 @@ export const fr = {
       consequenceWrong:
         "Le crédit civique est étendu aux transports et aux cantines. L'efficacité augmente. Des quartiers entiers glissent au bas de chaque liste, sans savoir pourquoi.",
       motivations: [
-        "C'est un instrument ordinaire d'efficacité administrative : il optimise les files d'attente et les priorités.",
+        "C'est un instrument ordinaire d'efficacité administrative : il hiérarchise les priorités, réduit les files d'attente aux guichets et laisse malgré tout à l'agent la faculté de réexaminer chaque dossier individuellement.",
         "Le score agrège des comportements sociaux et des données non pertinentes pour limiter l'accès à des services essentiels dans des contextes sans rapport : il relève de l'interdiction de la notation sociale.",
         'Les citoyens ne reçoivent pas d\'explications adéquates sur le score.'
       ],
@@ -1493,7 +1493,7 @@ export const fr = {
       motivations: [
         "C'est un simple service d'information : s'il se trompe, la responsabilité incombe au citoyen qui s'y fie.",
         "L'assistant automatique crée une confiance légitime : il faut la transparence sur le fait qu'il s'agit d'une machine, une information exacte, un canal humain et la traçabilité. La responsabilité d'usage reste à l'organisme.",
-        "Le problème est seulement technique : il suffit que le fournisseur mette le modèle à jour."
+        "Le guichet doit être fermé tant que chaque réponse ne passe pas par un agent : une administration ne peut pas laisser une machine parler de primes et d'échéances, et aucun avertissement au bas de la conversation ne rend la chose acceptable."
       ],
       debriefQuestions: [
         'Quand un assistant automatique devient-il une source fiable pour le citoyen ?',
@@ -1553,7 +1553,7 @@ export const fr = {
         "Le système entre en service tel quel. Il fonctionne, jusqu'à ce qu'il se trompe. Et quand il se trompe, personne dans l'organisme ne peut l'ouvrir, l'expliquer ou l'arrêter.",
       motivations: [
         "Achat opaque d'un système à haut risque : documentation, critères de vérification, droits d'accès et d'audit et responsabilités manquent. La reddition de comptes reste à la charge de l'organisme qui l'emploie.",
-        "Le marché est régulier : si le produit est certifié, l'administration n'a rien d'autre à demander.",
+        "Le marché est régulier : si le produit est certifié et que le fournisseur l'a emporté avec la meilleure note, l'administration n'a rien d'autre à demander ; la documentation technique reste l'affaire du fabricant, qui l'a obtenue auprès d'un organisme notifié.",
         "C'est un problème de transparence envers les citoyens : il suffit de publier les pièces du marché."
       ],
       debriefQuestions: [
@@ -1613,7 +1613,7 @@ export const fr = {
       consequenceWrong:
         "Le score de risque s'étend à l'orientation et aux bourses. L'école est plus « efficace ». Certains élèves restent marqués, sans savoir pourquoi.",
       motivations: [
-        "Ce n'est qu'un appui pédagogique neutre : s'il signale un risque, il ne fait qu'aider les enseignants.",
+        "La plateforme doit être désactivée entièrement : aucun score de risque n'est admissible sur des élèves mineurs, et tant qu'elle fonctionne l'école ne peut pas garantir que les décisions restent celles des enseignants, quelle que soit la procédure ajoutée.",
         "Le problème est la communication : il suffit de mieux expliquer aux familles comment cela fonctionne.",
         "La plateforme pèse sur les occasions éducatives : elle est à haut risque et exige un contrôle humain effectif, la minimisation des données, l'explicabilité et la contestabilité. C'est l'école qui l'utilise qui répond."
       ],
@@ -1674,7 +1674,7 @@ export const fr = {
       consequenceWrong:
         "Le modèle à tout faire entre dans d'autres procédures. La productivité augmente. Et de temps en temps, une décision repose sur quelque chose que le modèle a simplement inventé.",
       motivations: [
-        "Un modèle à usage général n'est qu'un outil : l'usage interne n'exige pas de règles particulières.",
+        "Le modèle à usage général doit être retiré des flux internes : tant qu'il fonctionne, le service ne peut pas exclure qu'une décision repose sur une information inventée, et aucune procédure de relecture ne le garantit, car le modèle n'explique pas d'où vient ce qu'il produit ni ce qu'il a omis.",
         "Le modèle à usage général n'est ni interdit ni automatiquement à haut risque, mais il est ici utilisé dans des décisions importantes sans contrôle : il faut une gouvernance de l'usage (révision humaine effective, traçabilité, limites, données admises). C'est le déployeur qui répond.",
         "Il suffit d'un avertissement rappelant que les réponses doivent être vérifiées."
       ],
@@ -1740,7 +1740,7 @@ export const fr = {
     },
     norm_lavoro_alto_rischio: {
       title: "Systèmes à haut risque dans l'emploi",
-      reference: 'AI Act — annexe III (emploi et gestion des travailleurs)',
+      reference: "AI Act — annexe III, point 4 (emploi, gestion de la main-d'œuvre et accès à l'emploi indépendant)",
       explanation:
         "Les systèmes d'IA utilisés pour le recrutement, la sélection, l'évaluation et la gestion " +
         'des travailleurs sont classés à haut risque : ils exigent une gestion des ' +
@@ -1853,7 +1853,7 @@ export const fr = {
     },
     norm_edtech: {
       title: 'Plateformes éducatives et décisions importantes',
-      reference: 'AI Act — annexe III (éducation et formation professionnelle)',
+      reference: 'AI Act — annexe III, point 3 (éducation et formation professionnelle)',
       explanation:
         "Les systèmes d'IA utilisés dans l'éducation pour évaluer, orienter ou décider de l'accès à des parcours et à des opportunités sont à haut risque. Ils exigent un contrôle humain effectif, la qualité et la minimisation des données, l'explicabilité envers les enseignants, les élèves et les familles, et la possibilité de contester. Un appui pédagogique ne doit pas devenir un verdict automatique.",
       notMeaning:

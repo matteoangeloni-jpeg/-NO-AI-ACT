@@ -79,13 +79,18 @@ Note di rilascio: [`docs/RELEASE_NOTES_v5.4.0.md`](docs/RELEASE_NOTES_v5.4.0.md)
 - **Casi giocabili**: 14
 - **Lingue**: Italiano, English, Français, Deutsch, Español, Português, Nederlands
 - **URL pubblici**: 259 (37 IT + 37 EN + 37 FR + 37 DE + 37 ES + 37 PT + 37 NL)
-- **Backend**: nessuno · **Account**: nessuno · **Raccolta dati personali**:
-  nessuna · **Chiamate di rete durante il gameplay**: nessuna
+- **Account**: nessuno · **Profilazione pubblicitaria**: nessuna · **Collegamento tra visite**: nessuno
+- **Salvataggi di gioco**: solo nel browser, mai inviati
+- **Statistiche aggregate**: disattivabili dalla barra del gioco; nessun identificatore di giocatore
+- **Registro di sessione**: facoltativo, pseudonimo, solo con consenso di un maggiorenne, 90 giorni, revocabile ed esportabile; i testi del percorso guidato richiedono un secondo consenso, inizialmente non selezionato
+- **Backend**: nessuno per giocare; il registro e le statistiche, quando attivi, parlano con il collector `telemetry.no-ai-act.eu`
+- **Chiamate di rete durante la partita**: nessuna con statistiche disattivate e registro non attivo
 - **DOI**: non ancora disponibile (previsto via Zenodo)
 - **Efficacia didattica**: non ancora validata empiricamente
 
 In breve, in inglese: 14 playable cases, 259 public URLs,
-no account and no personal-data collection.
+no account; game progress stays in the browser; the optional session journal collects
+pseudonymous data only after an adult has consented.
 
 Riferimenti correnti:
 [`docs/RELEASE_NOTES_v5.4.0.md`](docs/RELEASE_NOTES_v5.4.0.md) ·

@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { getCase } from '../data/cases';
 import type { CaseData, Classification, IndicatorState, Measure, OutcomeQuality, ReportOutcome } from '../data/types';
-import { consequenceFor, noteFor } from '../systems/CaseSystem';
+import { consequenceFor, noteFor, territoryEffect } from '../systems/CaseSystem';
 import { NOTE_BOX } from './consequenceLayout';
 import { AudioSystem } from '../systems/AudioSystem';
 import { INDICATOR_KEYS, randomComment } from '../systems/IndicatorSystem';
@@ -107,7 +107,16 @@ export class ConsequenceScene extends Phaser.Scene {
 
     // conseguenza narrativa — pannello superiore
     new Panel(this, cx - 190, 250, 620, 190);
-    this.add.text(cx - 480, 138, ui.territoryLabel, textStyle(12, COLOR_STR.paperDim));
+    // G04: l'esito sul territorio segue la MISURA impartita, non il voto
+    // complessivo (vedi territoryEffect). L'intestazione dice quale delle tre
+    // vie si sta leggendo, così il riquadro non contraddice ciò che il
+    // giocatore ha disposto.
+    const effetto = territoryEffect(this.caseData, this.params.measure);
+    const territoryLabel = effetto === 'continues' && this.caseData.partialMeasures.includes(this.params.measure)
+      ? ui.territoryLabelPartial
+      : ui.territoryLabel;
+    const territoryText = consequenceFor(this.caseData, texts, this.params.measure, ui.territoryOverblock);
+    this.add.text(cx - 480, 138, territoryLabel, textStyle(12, COLOR_STR.paperDim));
     const consequence = new TypewriterText(this, cx - 480, 176, 14, COLOR_STR.paper, 580);
 
     // nota investigativa — pannello DEDICATO, dimensionato per non far
@@ -179,12 +188,12 @@ export class ConsequenceScene extends Phaser.Scene {
           measure: L().measures[this.params.measure]
         })
       },
-      { heading: ui.territoryLabel, text: consequenceFor(texts, quality) },
+      { heading: territoryLabel, text: territoryText },
       { heading: ui.noteLabel, text: noteText },
       { heading: changeUi.changes, items: changeLines }
     ]);
 
-    consequence.write(consequenceFor(texts, quality), () => {
+    consequence.write(territoryText, () => {
       reveal(this, { targets: note, alpha: 1, duration: 300 });
       nextBtn.setVisible(true);
     });

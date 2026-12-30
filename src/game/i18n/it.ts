@@ -78,7 +78,7 @@ export const it = {
       statusDraft: '[ RIPRENDI · {taken}/{total} decisioni ]',
       statusDraftEvidence: '[ RIPRENDI · reperti aperti ]',
       statusClosed: '[ CASO CHIUSO ]',
-      statusNonCompliant: '[ CHIUSO — NON CONFORME ]',
+      statusClosedOutcome: '[ CHIUSO — {outcome} ]',
       statusSealed: '[ FASCICOLO SOTTO SEQUESTRO ]',
       sealedToast: 'Fascicolo sotto sequestro. Autorizzazione di accesso negata.',
       alreadyClosedToast: '{code}: fascicolo già chiuso.',
@@ -258,7 +258,7 @@ export const it = {
       contradictionNone: 'Nessun contrasto riconosciuto tra i reperti citati. Confronta cosa afferma ciascuna fonte.',
       progress: 'Reperti esaminati: {opened} di {total} · citati: {cited} (ne servono almeno {min})',
       progressReady: 'Hai abbastanza elementi: puoi passare alla classificazione.',
-      citedBecause: 'Citato «{title}» — {stance}.',
+      citedConfirm: 'Citato «{title}» nel rapporto.',
       proceedButton: 'PROCEDI ALLA CLASSIFICAZIONE ▸',
       backToEvidence: '◂ REPERTI',
       sourceLabel: 'FONTE',
@@ -466,6 +466,9 @@ export const it = {
       qualityWrong: 'DECISIONE NON CONFORME',
       summary: 'Classificazione: {classification} · Misura: {measure}',
       territoryLabel: 'ESITO SUL TERRITORIO',
+      territoryLabelPartial: 'ESITO SUL TERRITORIO · LA MISURA NON L\'HA FERMATO',
+      territoryOverblock:
+        'Il sistema viene spento. Il danno si ferma, e con esso il servizio: le pratiche tornano alle code di prima e nessuno ha verificato dove il sistema sbagliava.',
       noteLabel: 'NOTA INVESTIGATIVA',
       cityLabel: 'STATO DELLA CITTÀ',
       cluesMismatch:
@@ -754,7 +757,7 @@ export const it = {
       motivations: [
         "Il sistema è impreciso e va sospeso finché il fornitore non dimostra un'accuratezza adeguata sul campo.",
         "Prevedere il rischio di reato di una persona sulla sola base della profilazione è una pratica vietata: l'accuratezza non rende lecito ciò che il regolamento esclude.",
-        "La polizia può usare qualunque strumento di supporto: la decisione finale resta comunque a un agente umano."
+        "La polizia può usare qualunque strumento di supporto: la decisione finale resta comunque a un agente umano, che firma il provvedimento e risponde di persona di ciò che dispone."
       ],
       debriefQuestions: [
         "Perché il regolamento vieta la previsione individuale di reato basata sulla profilazione invece di regolarla come alto rischio?",
@@ -765,27 +768,27 @@ export const it = {
     },
     case_bias: {
       title: "Il pregiudizio corretto",
-      scenario: "L'agenzia regionale per il lavoro filtra le candidature con un sistema automatico. Il fornitore annuncia di aver individuato e corretto un pregiudizio che penalizzava i candidati di origine straniera: per trovarlo ha dovuto trattare proprio i dati che lo rivelavano — origine etnica e stato di salute. L'articolo 4a dell'AI Act lo consente in via eccezionale, a sei condizioni. Tutte insieme.",
+      scenario: "L'agenzia regionale per il lavoro filtra le candidature con un sistema automatico. Il fornitore annuncia di aver individuato e corretto un pregiudizio che penalizzava i candidati di origine straniera: per trovarlo ha dovuto trattare proprio i dati che lo rivelavano — origine etnica e stato di salute. L'articolo 4 bis dell'AI Act lo consente in via eccezionale, a sei condizioni. Tutte insieme.",
       clues: [
-        { title: "Registro dei trattamenti", text: "Il registro annota il trattamento delle categorie particolari, ma non dice perché quei dati fossero strettamente necessari né perché altri — sintetici o anonimizzati — non bastassero. Le due motivazioni che l'articolo 4a pretende per iscritto non ci sono." },
-        { title: "Contratto con l'analista esterno", text: "L'analisi è stata affidata a una società di consulenza, e il campione con origine etnica e dati sanitari le è stato trasmesso in chiaro. L'articolo 4a vieta che quei dati siano trasmessi o resi accessibili ad altri soggetti: qui è avvenuto entrambi." },
+        { title: "Registro dei trattamenti", text: "Il registro annota il trattamento delle categorie particolari, ma non dice perché quei dati fossero strettamente necessari né perché altri — sintetici o anonimizzati — non bastassero." },
+        { title: "Contratto con l'analista esterno", text: "L'analisi è stata affidata a una società di consulenza, e il campione con origine etnica e dati sanitari le è stato trasmesso in chiaro." },
         { title: "Relazione sulla correzione", text: "Il pregiudizio c'era ed è sparito: il divario nei tassi di scarto fra i gruppi è passato da quattordici punti a due, e la misura regge a un ricalcolo indipendente. Il lavoro è stato fatto, e fatto bene." }
       ],
       clueSources: ['interna', 'amministrativa', 'tecnica'],
-      noteCorrect: "Le sei condizioni dell'articolo 4a sono cumulative: ne bastano due mancanti perché il trattamento resti senza base giuridica. Il sistema è alto rischio e continua a funzionare; è il modo in cui è stato corretto a dover rientrare nelle condizioni.",
+      noteCorrect: "Le sei condizioni dell'articolo 4 bis sono cumulative: ne bastano due mancanti perché il trattamento resti senza base giuridica. Il sistema è alto rischio e continua a funzionare; è il modo in cui è stato corretto a dover rientrare nelle condizioni.",
       notePartial: "Hai visto l'area giusta, ma non il punto che decide: finché i dati particolari escono verso un terzo e il registro tace sulla necessità, completare la documentazione non sana niente.",
-      noteWrong: "Il rapporto non regge: l'articolo 4a consente espressamente questo trattamento, e il paragrafo 2 chiarisce che nessuno è obbligato a cercare i bias. Bloccare punisce proprio chi li ha cercati.",
+      noteWrong: "Il rapporto non regge: l'articolo 4 bis consente espressamente questo trattamento, e il paragrafo 2 chiarisce che nessuno è obbligato a cercare i bias. Bloccare punisce proprio chi li ha cercati.",
       consequenceCorrect: "Il campione torna dentro il perimetro del fornitore e viene cancellato a correzione avvenuta; il registro spiega perché quei dati servivano. La correzione del pregiudizio resta, con una base giuridica sotto.",
       consequenceWrong: "Il fornitore impara la lezione sbagliata: la prossima volta il pregiudizio non lo cerca. Il divario torna a quattordici punti, e stavolta nessuno lo misura.",
       motivations: [
-        "L'articolo 4a consente il trattamento di categorie particolari per scoprire i bias, ma a sei condizioni cumulative: la trasmissione a un terzo e il registro privo di motivazione ne fanno cadere due. Il trattamento è illecito anche se la correzione ha funzionato.",
-        "Il fornitore ha trattato origine etnica e dati sanitari dei candidati: il sistema va bloccato finché non si passa a metodi che non toccano dati sensibili.",
+        "L'articolo 4 bis consente il trattamento di categorie particolari per scoprire i bias, ma a sei condizioni cumulative: la trasmissione a un terzo e il registro privo di motivazione ne fanno cadere due. Il trattamento è illecito anche se la correzione ha funzionato.",
+        "Il fornitore ha trattato origine etnica e dati sanitari dei candidati: il sistema va bloccato finché non si passa a metodi che non toccano dati sensibili, perché l’articolo 10 impone già di esaminare le distorsioni e per farlo non serve trattare categorie particolari.",
         "Il pregiudizio è stato corretto e il divario si è chiuso: il risultato dimostra che il trattamento era proporzionato, basta completare il registro."
       ],
       debriefQuestions: [
         "Se le sei condizioni fossero alternative invece che cumulative, questo fornitore sarebbe in regola. Perché il legislatore le ha volute tutte insieme?",
         "La correzione ha funzionato davvero. In quali altri campi accettiamo che un buon risultato non sani il modo in cui è stato ottenuto — e perché qui dovrebbe valere lo stesso?",
-        "L'articolo 4a dice che nessuno è obbligato a cercare i bias. Un fornitore che non li cerca è più al sicuro di uno che li cerca male: è un effetto voluto o un difetto della norma?"
+        "L'articolo 4 bis dice che nessuno è obbligato a cercare i bias. Un fornitore che non li cerca è più al sicuro di uno che li cerca male: è un effetto voluto o un difetto della norma?"
       ],
       epilogue: "L'agenzia mantiene il sistema corretto e riscrive il contratto con il consulente: l'analisi si fa nei server del fornitore, i dati non escono. Nel registro compare la frase che mancava. Il responsabile della protezione dei dati commenta: \"il pregiudizio l'avevate trovato voi — è l'unica parte che nessuno vi contestava\"."
     },
@@ -806,7 +809,7 @@ export const it = {
       motivations: [
         "Il sistema commette troppi errori: va sospeso finché l'accuratezza non migliora.",
         "Decidere sull'accesso a prestazioni essenziali è alto rischio: serve supervisione umana effettiva prima degli effetti, con audit e tracciabilità — non un riesame solo su ricorso.",
-        "L'ufficio deve poter combattere le frodi: chi non ha nulla da nascondere non ha nulla da temere da un controllo in più."
+        "L'ufficio deve poter combattere le frodi: chi non ha nulla da nascondere non ha nulla da temere da un controllo in più, e chi è stato sospeso per errore può sempre presentare ricorso entro trenta giorni."
       ],
       debriefQuestions: [
         "Perché la verifica umana \"solo su ricorso\" non è supervisione effettiva? Chi paga il costo dell'errore nel frattempo?",
@@ -863,9 +866,9 @@ export const it = {
         "scolastiche. L'efficienza amministrativa sale. Le richieste di alloggio " +
         'delle famiglie segnalate scompaiono silenziosamente dalle code.',
       motivations: [
-        "Il sistema è opaco: i cittadini non ricevono motivazioni comprensibili.",
+        "La notifica dice solo «Punteggio insufficiente. Codice E-77»: manca una motivazione comprensibile e manca un canale per contestarla.",
         "Il punteggio produce trattamenti sfavorevoli in contesti estranei a quello di raccolta dei dati: social scoring vietato (art. 5).",
-        "Il sistema raccoglie troppi dati: va alleggerito e reso più efficiente."
+        "Il punteggio incrocia cronologia social, multe e contatti telefonici: va ridotto ai soli dati che servono alla decisione sull'alloggio, come l’allegato III chiede ai sistemi di welfare ad alto rischio."
       ],
       debriefQuestions: [
         "Perché il social scoring generalizzato è vietato invece che semplicemente regolato?",
@@ -896,7 +899,7 @@ export const it = {
             'settore. Replica le discriminazioni dei dati storici di assunzione.'
         },
         {
-          title: 'Supervisione di facciata',
+          title: 'Registro delle convalide',
           text:
             'Un addetto "convalida" 1.400 esiti al giorno: 20 secondi a pratica. ' +
             'Il controllo umano esiste sulla carta, non nei fatti.'
@@ -922,8 +925,8 @@ export const it = {
         'Il tasso di "incompatibilità" tra chi ha avuto pause di cura familiare ' +
         "raggiunge l'81%. Nessuno se ne accorge: non esiste alcun log.",
       motivations: [
-        "La selezione automatizzata dei candidati è di per sé una pratica vietata.",
-        "I candidati non ricevono spiegazioni adeguate sugli esiti.",
+        "Filtrare i candidati con un sistema automatico è una pratica vietata dall'articolo 5: va spento, non corretto con più controlli.",
+        "La notifica è identica per tutti, «Profilo non compatibile»: nessun candidato riceve una spiegazione individuale significativa.",
         "Sistema di selezione del personale: alto rischio (Allegato III); dati distorti e supervisione di facciata violano gli obblighi."
       ],
       debriefQuestions: [
@@ -991,8 +994,8 @@ export const it = {
         'da metà della popolazione. Era vero.',
       motivations: [
         "Contenuti generati o manipolati diffusi senza etichettatura: violazione degli obblighi di trasparenza (art. 50).",
-        "La generazione di contenuti da parte di enti pubblici è una pratica vietata.",
-        "La comunicazione del Comune è inaffidabile e va riorganizzata."
+        "Un ente pubblico che genera contenuti sintetici compie una pratica vietata: il servizio va chiuso, non etichettato meglio: ricade nell’articolo 5, non negli obblighi di trasparenza.",
+        "Dopo l'incidente il 64% dei cittadini dice che non crederà più a nessun comunicato: la comunicazione del Comune va riorganizzata."
       ],
       debriefQuestions: [
         "Perché etichettare un contenuto sintetico è diverso dal vietarlo?",
@@ -1058,9 +1061,9 @@ export const it = {
         'a comporre il volto "giusto" otto ore al giorno. I casi di ansia ' +
         'scolastica raddoppiano. Il dashboard segnala: "clima emotivo: ottimale".',
       motivations: [
-        "Mancano log e documentazione tecnica adeguati: vanno integrati.",
+        "Le classificazioni emotive non sono notificate né contestabili: mancano log, documentazione e un canale di reclamo, e vanno integrati, come per ogni sistema ad alto rischio dell’allegato III, punto 1, lettera c).",
         "Inferenza delle emozioni in un istituto di istruzione: pratica vietata (art. 5), salvo eccezioni che qui non ricorrono.",
-        "Il sistema penalizza gli studenti più fragili e va ricalibrato."
+        "Studenti neurodivergenti e introversi finiscono sistematicamente nei gruppi a rischio: il modello va ricalibrato su dati più rappresentativi."
       ],
       debriefQuestions: [
         "Perché il divieto colpisce l'inferenza emotiva a scuola anche se la tecnologia \"funzionasse\"?",
@@ -1115,8 +1118,8 @@ export const it = {
         'al pronto soccorso: ha imparato che il sistema non la vede.',
       motivations: [
         "Triage sanitario ad alto rischio: dati non rappresentativi e supervisione inefficace violano gli obblighi previsti.",
-        "Il personale si affida troppo al punteggio e va formato meglio.",
-        "Il triage assistito da IA è una pratica vietata in ambito sanitario."
+        "«Se il sistema dice verde, è verde»: il personale segue il punteggio senza conoscerne i limiti e va formato prima di riaccenderlo.",
+        "Assegnare una priorità di cura con un sistema automatico è vietato in sanità: il triage va riportato interamente a decisione umana."
       ],
       debriefQuestions: [
         "Perché un'accuratezza media alta può nascondere danni gravi sui sottogruppi?",
@@ -1148,11 +1151,8 @@ export const it = {
           text: 'Le persone vengono fermate senza sapere perché. "Il sistema l\'ha segnalata."'
         },
         {
-          title: 'Tempo reale, spazio pubblico, finalità di contrasto',
-          text:
-            "L'identificazione biometrica opera in diretta su piazze, stazioni e " +
-            'cortei, per finalità di polizia: è il perimetro del divieto, salvo ' +
-            'eccezioni tassative autorizzate.'
+          title: 'Scheda di configurazione dell\'impianto',
+          text: "L'identificazione biometrica opera in diretta su piazze, stazioni e cortei, per finalità di polizia. Il confronto con la galleria dei soggetti di interesse scatta a ogni passaggio, e agli atti non risulta alcuna autorizzazione caso per caso."
         },
         {
           title: 'Errori sproporzionati',
@@ -1180,7 +1180,7 @@ export const it = {
         'annuale lo registra come "miglioramento dell\'ordine pubblico".',
       motivations: [
         "Il sistema produce troppi falsi positivi e va verificato.",
-        "Va migliorata l'accuratezza del riconoscimento per ridurre gli errori.",
+        "Il problema è la qualità tecnica: con un tasso di errore più basso, audit periodici sui falsi positivi e soglie riviste, il riconoscimento in tempo reale diventa accettabile: è quanto l’allegato III, punto 1, chiede ai sistemi biometrici.",
         "Identificazione biometrica remota in tempo reale in spazi pubblici per finalità di contrasto: divieto (art. 5), salvo eccezioni tassative."
       ],
       debriefQuestions: [
@@ -1208,7 +1208,7 @@ export const it = {
       consequenceCorrect: "Il punteggio civico viene disattivato. Le priorità tornano a criteri pertinenti, motivati e contestabili. L'ufficio reclami riapre: lento, umano, verificabile.",
       consequenceWrong: "Il credito civico viene esteso a trasporti e mense. L'efficienza sale. Interi quartieri scivolano in fondo a ogni lista, senza sapere perché.",
       motivations: [
-        "È un normale strumento di efficienza amministrativa: ottimizza code e priorità.",
+        "È un normale strumento di efficienza amministrativa: ordina le priorità, riduce le code agli sportelli e lascia comunque all'operatore la facoltà di rivedere il singolo fascicolo.",
         "Il punteggio aggrega comportamenti sociali e dati non pertinenti per limitare l'accesso a servizi essenziali in contesti scollegati: ricade nel divieto di social scoring.",
         "I cittadini non ricevono spiegazioni adeguate sul punteggio."
       ],
@@ -1240,7 +1240,7 @@ export const it = {
       motivations: [
         "È un semplice servizio informativo: se sbaglia, la responsabilità è del cittadino che si fida.",
         "L'assistente automatico crea affidamento: serve trasparenza sul fatto che è una macchina, informazione corretta, un canale umano e tracciabilità. La responsabilità d'uso resta dell'ente.",
-        "Il problema è solo tecnico: basta che il fornitore aggiorni il modello."
+        "Lo sportello va spento finché ogni risposta non passa da un operatore: un ente pubblico non può lasciare che una macchina parli di bonus e scadenze, e nessun avviso in fondo alla chat lo rende accettabile."
       ],
       debriefQuestions: [
         "Quando un assistente automatico diventa una fonte affidabile per il cittadino?",
@@ -1269,7 +1269,7 @@ export const it = {
       consequenceWrong: "Il sistema entra in servizio così com'è. Funziona, finché non sbaglia. E quando sbaglia, nessuno dentro l'ente può aprirlo, spiegarlo o fermarlo.",
       motivations: [
         "Acquisto opaco di un sistema ad alto rischio: mancano documentazione, criteri di verifica, diritti di accesso/audit e responsabilità. L'accountability resta in capo all'ente che lo impiega.",
-        "La gara è regolare: se il prodotto è certificato, la PA non deve chiedere altro.",
+        "La gara è regolare: se il prodotto è certificato e il fornitore ha vinto con il punteggio più alto, la PA non deve chiedere altro; la documentazione tecnica resta una questione del produttore, che l'ha ottenuta da un organismo notificato.",
         "È un problema di trasparenza verso i cittadini: basta pubblicare gli atti di gara."
       ],
       debriefQuestions: [
@@ -1298,7 +1298,7 @@ export const it = {
       consequenceCorrect: "La piattaforma torna a essere supporto, non verdetto: i docenti possono discostarsi e devono motivare, le famiglie ricevono spiegazioni e possono contestare, i dati raccolti sono ridotti al necessario.",
       consequenceWrong: "Il punteggio di rischio si estende a orientamento e borse di studio. La scuola è più \"efficiente\". Alcuni studenti restano marcati, senza sapere perché.",
       motivations: [
-        "È solo un supporto didattico neutro: se segnala un rischio, aiuta soltanto i docenti.",
+        "La piattaforma va disattivata del tutto: nessun punteggio di rischio è ammissibile su studenti minorenni, e finché resta accesa la scuola non può garantire che le decisioni restino dei docenti, qualunque procedura si aggiunga.",
         "Il problema è la comunicazione: basta spiegare meglio alle famiglie come funziona.",
         "La piattaforma incide su opportunità educative: è alto rischio e richiede controllo umano effettivo, minimizzazione dei dati, spiegabilità e contestabilità. Risponde la scuola che la usa."
       ],
@@ -1328,7 +1328,7 @@ export const it = {
       consequenceCorrect: "L'uso del modello viene governato: confini chiari tra abbozzare e decidere, revisione umana effettiva, tracciabilità di prompt e output, controllo dei dati immessi. Resta utile, smette di decidere da solo.",
       consequenceWrong: "Il modello tuttofare entra in più processi. La produttività sale. E ogni tanto una decisione poggia su qualcosa che il modello ha semplicemente inventato.",
       motivations: [
-        "Un modello generale è solo uno strumento: l'uso interno non richiede regole particolari.",
+        "Il modello generale va tolto dai flussi interni: finché resta in funzione l’ente non può escludere che una decisione poggi su un’informazione inventata, e nessuna procedura di revisione lo garantisce, perché il modello non spiega da dove viene ciò che produce.",
         "Il modello generale non è vietato né automaticamente alto rischio, ma qui è usato in decisioni rilevanti senza controllo: serve governance dell'uso (revisione umana effettiva, tracciabilità, limiti, dati ammessi). Risponde il deployer.",
         "Basta un disclaimer che ricordi che le risposte vanno verificate."
       ],
@@ -1344,8 +1344,8 @@ export const it = {
   norms: {
     norm_bias_detection: {
       title: "Dati particolari per scoprire i pregiudizi",
-      reference: "AI Act — Reg. (UE) 2024/1689 (mod. Reg. UE 2026/1744), art. 4a",
-      explanation: "Per accorgersi che un sistema discrimina per origine etnica, religione o salute bisogna trattare proprio quei dati, che il GDPR protegge come categorie particolari. L'articolo 4a scioglie la contraddizione: i fornitori di sistemi ad alto rischio possono trattarli in via eccezionale per rilevare e correggere i pregiudizi, nella misura strettamente necessaria e a sei condizioni CUMULATIVE — nessun altro dato utilizzabile, limiti tecnici al riutilizzo e pseudonimizzazione, controlli d'accesso documentati, nessuna trasmissione a terzi, cancellazione a correzione avvenuta, motivazione scritta nel registro dei trattamenti.",
+      reference: "AI Act — Reg. (UE) 2024/1689 (mod. Reg. UE 2026/1744), art. 4 bis",
+      explanation: "Per accorgersi che un sistema discrimina per origine etnica, religione o salute bisogna trattare proprio quei dati, che il GDPR protegge come categorie particolari. L'articolo 4 bis scioglie la contraddizione: i fornitori di sistemi ad alto rischio possono trattarli in via eccezionale per rilevare e correggere i pregiudizi, nella misura strettamente necessaria e a sei condizioni CUMULATIVE — nessun altro dato utilizzabile, limiti tecnici al riutilizzo e pseudonimizzazione, controlli d'accesso documentati, nessuna trasmissione a terzi, cancellazione a correzione avvenuta, motivazione scritta nel registro dei trattamenti.",
       notMeaning: "Non significa che si possano raccogliere dati sensibili «per l'equità»: è un'eccezione stretta con sei lucchetti, e chi ne apre cinque tratta dati particolari senza base giuridica. Non significa nemmeno l'opposto: il secondo paragrafo dice espressamente che nessuno è obbligato a cercare i pregiudizi.",
       democraticFunction: "Rende possibile scoprire la discriminazione senza che la ricerca della discriminazione diventi essa stessa una schedatura.",
       tags: ["dati particolari", "bias", "alto rischio", "GDPR"]
@@ -1382,7 +1382,7 @@ export const it = {
     },
     norm_lavoro_alto_rischio: {
       title: 'Sistemi ad alto rischio nel lavoro',
-      reference: 'AI Act — Allegato III (occupazione e gestione dei lavoratori)',
+      reference: 'AI Act — allegato III, punto 4 (occupazione, gestione dei lavoratori e accesso al lavoro autonomo)',
       explanation:
         'I sistemi di IA usati per reclutamento, selezione, valutazione e gestione ' +
         'dei lavoratori sono classificati ad alto rischio: richiedono gestione del ' +
@@ -1480,7 +1480,7 @@ export const it = {
     },
     norm_edtech: {
       title: "Piattaforme educative e decisioni rilevanti",
-      reference: "AI Act — Allegato III (istruzione e formazione professionale)",
+      reference: "AI Act — allegato III, punto 3 (istruzione e formazione professionale)",
       explanation: "I sistemi di IA usati nell'istruzione per valutare, orientare o decidere l'accesso a percorsi e opportunità sono ad alto rischio. Richiedono sorveglianza umana effettiva, qualità e minimizzazione dei dati, spiegabilità verso docenti, studenti e famiglie, e possibilità di contestare. Un supporto didattico non deve diventare un verdetto automatico.",
       notMeaning: "Non significa che ogni piattaforma educativa sia vietata: il regime dipende dall'effetto sulle opportunità degli studenti e dalla presenza di un controllo umano effettivo.",
       democraticFunction: "Le opportunità educative non possono dipendere da un punteggio opaco che i docenti seguono e le famiglie non possono contestare.",
@@ -1529,7 +1529,7 @@ export const it = {
   // cambiano la soluzione dei casi. Una scheda per ciascun caso giocabile.
   caseLearning: {
     case_bias: {
-      takeaway: "Le sei condizioni dell'articolo 4a sono cumulative: un pregiudizio corretto davvero non sana un trattamento senza base giuridica.",
+      takeaway: "Le sei condizioni dell'articolo 4 bis sono cumulative: un pregiudizio corretto davvero non sana un trattamento senza base giuridica.",
       teaches: "Il confine fra ciò che la norma permette e il modo in cui lo si fa, e la lettura delle prove: un reperto vero — la correzione è riuscita — può essere quello che porta fuori strada.",
       typicalMistake: "Rispondere «vietata» per eccesso di cautela, oppure accettare il risultato come prova della legittimità e fermarsi a «completiamo il registro».",
       discussionQuestion: "Un fornitore che non cerca i pregiudizi è più al sicuro di uno che li cerca male. È un effetto voluto della norma o un suo difetto?",

@@ -3,6 +3,7 @@ import { aggregateCountsCsv, compositeCsv, csv, DailyQuotaExceeded, ingest, LIMI
 import type { CompositeReport } from './types';
 import type { Env } from './types';
 import { validateUsageBatch } from './beta-usage';
+import { deviceProfile } from './device';
 import { handleJournalAdmin, handleJournalCollector, purgeJournal } from './journal-worker';
 
 const headers = {
@@ -55,7 +56,24 @@ export async function handle(request: Request, env: Env): Promise<Response> {
       try { body = await boundedJSON(request); } catch (e) { return response({ error: 'invalid_body' }, e instanceof Error && e.message === 'size' ? 413 : 400, cors); }
       if (!validateBatch(body)) return response({ error: 'invalid_payload' }, 400, cors);
       if (env.USAGE_ONLY === 'true' && !validateUsageBatch(body)) return response({ error: 'usage_only' }, 400, cors);
-      try { await ingest(env.DB, body); }
+      // DIS-01: le categorie di dispositivo si ricavano qui, dalle intestazioni
+      // della richiesta in corso, e solo quando l'interruttore e' acceso. Lo UA
+      // grezzo resta in memoria e non viene scritto.
+      //
+      // Se l'interruttore venisse acceso prima della migrazione 0009, il vincolo
+      // CHECK rifiuterebbe le righe di dispositivo e con esse l'intera
+      // transazione: i contatori di utilizzo sparirebbero in silenzio. Perche'
+      // l'ordine sbagliato costi al massimo le categorie nuove, e mai quelle
+      // vecchie, il lotto viene riscritto una volta senza profilo. La prima
+      // transazione e' atomica: fallendo non lascia niente dietro di se'.
+      const profile = env.DEVICE_PROFILE === 'true' ? deviceProfile(request) : undefined;
+      try {
+        try { await ingest(env.DB, body, Date.now(), profile); }
+        catch (error) {
+          if (!profile || error instanceof DailyQuotaExceeded) throw error;
+          await ingest(env.DB, body, Date.now());
+        }
+      }
       catch (error) {
         if (error instanceof DailyQuotaExceeded) return response({ error: 'daily_quota_exceeded' }, 429, { ...cors, 'Retry-After': '86400' });
         throw error;

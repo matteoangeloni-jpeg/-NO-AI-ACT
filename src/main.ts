@@ -10,6 +10,7 @@ import { installKeyEventDedupe } from './game/ui/keyInput';
 import { initMobilePresentation } from './game/ui/mobilePresentation';
 import { AnalyticsSystem } from './game/systems/AnalyticsSystem';
 import { installAnalyticsInstrumentation } from './game/systems/analyticsInstrumentation';
+import { onStorageFailure } from './game/systems/SaveSystem';
 import { initUsageNotice } from './game/ui/usageNotice';
 import { sessionJournal, phaseForScene } from './game/systems/SessionJournal';
 import { initSessionJournalNotice } from './game/ui/sessionJournalNotice';
@@ -48,6 +49,45 @@ if (AnalyticsSystem.provider === 'first-party') {
     if (!event.persisted) void AnalyticsSystem.flush();
   });
 }
+/**
+ * TEL-01 · v5.5 — `interface_error` e `accessibility_used` esistevano nello
+ * schema, nell'allowlist di produzione e nella dashboard, ma nessuno in `src/`
+ * li emetteva. Qui sono collegati ai segnali che il gioco già produce, senza
+ * nuovi dati: cinque codici chiusi e quattro impostazioni chiuse.
+ *
+ * `audio` resta non collegato: l'unico `catch` del sottosistema audio copre una
+ * sorgente già ferma, che non è un guasto. Meglio un codice inutilizzato di un
+ * codice che conta la cosa sbagliata.
+ */
+function installInterfaceSignals(): void {
+  onStorageFailure(() => AnalyticsSystem.interfaceError('storage'));
+  window.addEventListener('error', () => AnalyticsSystem.interfaceError('unexpected'));
+  window.addEventListener('unhandledrejection', () => AnalyticsSystem.interfaceError('unexpected'));
+  // Perdita del contesto WebGL: è il guasto di rendering che si può riconoscere
+  // davvero, invece di dedurlo dal testo di un messaggio d'errore.
+  document.addEventListener('webglcontextlost', () => AnalyticsSystem.interfaceError('render'), true);
+  // Le impostazioni persistenti si rileggono a ogni inizio sessione, non una
+  // volta all'avvio della pagina: una impostazione tenuta accesa vale in tutte
+  // le sessioni, e la deduplica per sessione resta l'unica regola.
+  AnalyticsSystem.setAccessibilityProbe(() => [
+    ...(StateManager.reducedMotion ? ['reduced_motion' as const] : []),
+    ...(StateManager.textSpeed === 'instant' ? ['instant_text' as const] : [])
+  ]);
+  StateManager.on('reduced-motion-changed', (reduced: unknown) => {
+    if (reduced === true) AnalyticsSystem.accessibilityUsed('reduced_motion');
+  });
+  StateManager.on('text-speed-changed', (speed: unknown) => {
+    if (speed === 'instant') AnalyticsSystem.accessibilityUsed('instant_text');
+  });
+  document.getElementById('reading-toggle')?.addEventListener('click',
+    () => AnalyticsSystem.accessibilityUsed('reading_layer'));
+  // `keyboard_navigation` resta nel vocabolario ma senza emettitore: la prima
+  // versione contava ogni pressione di Tab, cioè la navigazione ordinaria da
+  // tastiera, e la faceva figurare come attivazione di un'impostazione di
+  // accessibilità. Il riquadro e l'informativa dicono «impostazioni»: meglio un
+  // valore non usato di un valore che conta un'altra cosa.
+}
+installInterfaceSignals();
 if (import.meta.env.DEV) {
   (window as unknown as { playerTelemetry?: unknown }).playerTelemetry = {
     snapshot: () => AnalyticsSystem.snapshot(), diagnostics: () => ({ ...AnalyticsSystem.diagnostics })

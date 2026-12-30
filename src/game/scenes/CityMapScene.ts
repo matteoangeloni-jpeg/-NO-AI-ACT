@@ -51,9 +51,26 @@ function caseStatus(caseId: string | null | undefined, playable: boolean): { lab
     label: `${STATE_MARKS[state].glyph} ${label}`,
     color: STATE_MARKS[state].color
   });
-  if (quality === 'wrong') return con('contestabile', t.statusNonCompliant);
-  if (quality === 'partial') return con('parziale', t.statusClosed);
-  if (quality !== undefined) return con('conforme', t.statusClosed);
+  /**
+   * IL NOME DELL'ESITO È UNO SOLO (difetto G09).
+   *
+   * La mappa aveva un vocabolario suo: un caso chiuso in parte portava
+   * «[ CASO CHIUSO ]», la stessa riga di un caso chiuso bene, e un caso
+   * chiuso male portava «NON CONFORME» mentre lo stato visivo diceva
+   * «contestabile». Il rapporto, intanto, lo chiamava «PARZIALMENTE
+   * CONFORME» o «CONTESTABILE». Tre schermi, tre nomi per la stessa
+   * decisione.
+   *
+   * Ora il nome viene dal rapporto firmato (`caseReports[id].outcome`) e
+   * passa per lo stesso dizionario del rapporto, `ui.outcomes`. Per i
+   * salvataggi che non hanno un rapporto archiviato resta la conversione
+   * dalla qualità, con gli stessi nomi.
+   */
+  if (quality !== undefined) {
+    const esito = (caseId ? StateManager.caseReports[caseId]?.outcome : undefined)
+      ?? (quality === 'wrong' ? 'contestabile' : quality === 'partial' ? 'parziale' : 'conforme');
+    return con(esito, fmt(t.statusClosedOutcome, { outcome: L().ui.outcomes[esito] }));
+  }
   if (!playable) return con('sigillato', t.statusSealed);
 
   const draft = caseId ? StateManager.draftFor(caseId) : null;

@@ -1,7 +1,7 @@
 {
   "en": "en/ai-act-application-timeline",
   "slug": "calendrier-application-ai-act",
-  "sourceHash": "58b6f79a01071ecf3a68a45ce8f1d5fe715c24c0342d06afcad94f550623b1ed",
+  "sourceHash": "8e524a38e4df5390f12a59ed231284f28fd8a0d4988cc14a0913b3730578e876",
   "title": "Calendrier d'application de l'AI Act | NO AI ACT",
   "description": "Entrée en vigueur et application de l'AI Act : étapes de 2024 à 2030, transparence, modèles à usage général et haut risque après le Digital Omnibus.",
   "blocks": [
@@ -38,7 +38,7 @@
     "À la dernière révision de la source, en septembre 2026, s'appliquent les <strong>interdictions initiales</strong>, la <strong>maîtrise de l'IA</strong>, les règles sur les <strong>modèles à usage général</strong> et, depuis le 2 août 2026, l'application générale avec les obligations de <strong>transparence</strong>.",
     "Les <strong>exigences du haut risque ne sont pas encore applicables</strong>. Le <a href=\"http://data.europa.eu/eli/reg/2026/1744/oj\" rel=\"noopener\">règlement (UE) 2026/1744</a> du 8 juillet 2026, Digital Omnibus, les reporte au <strong>2 décembre 2027</strong> pour l'annexe III et au <strong>2 août 2028</strong> pour les produits de l'annexe I, en raison du retard des normes, orientations et désignations des autorités compétentes.",
     "<strong>Reporter n'est pas abroger.</strong> Les obligations restent à préparer : le calendrier supplémentaire ne dispense pas de leur respect à l'échéance.",
-    "Le même règlement <strong>ajoute</strong> deux pratiques interdites à compter du <strong>2 décembre 2026</strong> : certains systèmes générant ou manipulant des images intimes réalistes de personnes identifiables sans consentement explicite et certains systèmes générant des contenus pédopornographiques. Leur champ dépend de conditions précises : destination, prévisibilité des abus, absence de garanties et finalité du déployeur. Voir les <a href=\"/fr/pratiques-interdites-ai-act/\">pratiques interdites</a>.",
+    "Le même règlement <strong>ajoute</strong> deux pratiques interdites à compter du <strong>2 décembre 2026</strong> : certains systèmes générant ou manipulant des images intimes réalistes de personnes identifiables sans leur consentement libre, spécifique, éclairé, univoque et explicite et certains systèmes générant des contenus pédopornographiques. Leur champ dépend de conditions précises : destination, prévisibilité des abus, absence de garanties et finalité du déployeur. Voir les <a href=\"/fr/pratiques-interdites-ai-act/\">pratiques interdites</a>.",
     "Les dates sont fixées par le règlement ; autorités nationales, orientations et normes évoluent. Vérifiez les sources officielles avant toute décision opérationnelle.",
     "Pour les priorités d'une organisation : <a href=\"/fr/ai-act-entreprises/\">AI Act pour les entreprises</a>.",
     "<span class=\"num\">04</span>Le rôle du jeu",

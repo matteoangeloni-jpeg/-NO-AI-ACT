@@ -90,9 +90,60 @@ export function showsSecondaryErrors(difficulty: DifficultyMode): boolean {
   return difficulty !== 'expert';
 }
 
+/**
+ * DUE ETICHETTE PER LO STESSO SOGGETTO (difetto G05).
+ *
+ * IL DIFETTO. Il passo 3 offre cinque soggetti, fra cui «Deployer (chi lo
+ * usa)» e «Autorità pubblica utilizzatrice». In tredici fascicoli su
+ * quattordici chi usa il sistema È un ente pubblico — il Comune, la polizia
+ * municipale, l'ufficio sussidi, la rete scolastica — quindi le due etichette
+ * descrivono lo stesso attore. La soluzione attesa però era «autorita» in sei
+ * fascicoli e «deployer» in sette, senza alcuna regola che il giocatore
+ * potesse imparare: lo stesso Comune era «autorita» in AX-031 e «deployer» in
+ * AX-115. Una lettura corretta veniva contata come errore a testa o croce, e
+ * l'errore pesava sull'esito del rapporto.
+ *
+ * FONDAMENTO. Regolamento (UE) 2024/1689, art. 3, punto 4: «deployer» è «una
+ * persona fisica o giuridica, un'autorità pubblica, un'agenzia o un altro
+ * organismo che utilizza un sistema di IA sotto la propria autorità». Un'
+ * autorità pubblica che usa il sistema è quindi un deployer per definizione:
+ * le due voci non sono due soggetti, sono la stessa posizione giuridica, con
+ * obblighi aggiuntivi per gli organismi di diritto pubblico.
+ *
+ * CITAZIONE VERIFICATA. Il 29 dicembre 2026 la formulazione è stata riletta
+ * sul testo consolidato 02024R1689-20260727 su EUR-Lex e corrisponde parola
+ * per parola, in tutte e sette le lingue pubblicate. (EUR-Lex non è leggibile
+ * con curl da queste sessioni: il WAF risponde 202 con una challenge
+ * JavaScript, quindi va letto dal browser.)
+ *
+ * COSA CAMBIA. Nessuna soluzione è stata toccata: restano gli stessi soggetti
+ * attesi fascicolo per fascicolo. A cambiare è il confronto, che ora riconosce
+ * le due voci come lo stesso soggetto. Il glossario di «Autorità pubblica
+ * utilizzatrice» punta alla voce «Deployer», che già dice «es. un ente
+ * pubblico».
+ *
+ * NON TOCCATO, PER MANCANZA DI FONDAMENTO VERIFICABILE. La coppia
+ * «Provider»/«Fornitore esterno» si sovrappone in alcuni fascicoli (in AX-163
+ * chi ha sviluppato il filtro è anche il fornitore esterno), ma le due
+ * posizioni possono essere distinte — un rivenditore o un integratore non è il
+ * fornitore ai sensi dell'art. 3, punto 3. La regola resta com'è e il punto è
+ * segnalato per revisione umana in revisione-candidatura/CHECKLIST.md.
+ */
+const SOGGETTI_EQUIVALENTI: ReadonlyArray<ReadonlySet<ResponsibleSubject>> = [
+  new Set<ResponsibleSubject>(['deployer', 'autorita'])
+];
+
+/** Vero se le due voci descrivono la stessa posizione giuridica. */
+export function sameResponsibleSubject(a: ResponsibleSubject, b: ResponsibleSubject): boolean {
+  if (a === b) return true;
+  return SOGGETTI_EQUIVALENTI.some((gruppo) => gruppo.has(a) && gruppo.has(b));
+}
+
 export function gradeSubject(caseData: CaseData, subject: ResponsibleSubject): SubjectGrade {
-  if (subject === caseData.responsibleSubjectCorrect) return 'full';
-  if (caseData.responsibleSubjectPartial && subject === caseData.responsibleSubjectPartial) return 'partial';
+  if (sameResponsibleSubject(subject, caseData.responsibleSubjectCorrect)) return 'full';
+  if (caseData.responsibleSubjectPartial && sameResponsibleSubject(subject, caseData.responsibleSubjectPartial)) {
+    return 'partial';
+  }
   return 'wrong';
 }
 

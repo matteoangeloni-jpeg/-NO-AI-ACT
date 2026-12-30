@@ -192,9 +192,13 @@ describe('lo stato di un fascicolo distingue "mai toccato" da "lasciato a metà"
   });
 
   it('un rapporto firmato vince sempre su una bozza dello stesso caso', () => {
-    // stesso ordine di precedenza del modello: i rami sugli esiti vengono prima
+    // stesso ordine di precedenza del modello: i rami sugli esiti vengono prima.
+    // G09: l'etichetta «statusNonCompliant» non esiste più — la mappa chiama
+    // l'esito con il nome del rapporto (`statusClosedOutcome` + `ui.outcomes`),
+    // e il ramo da controllare è quello su `quality !== undefined`.
     expect(status.indexOf('statusClosed')).toBeLessThan(status.indexOf('draftFor('));
-    expect(status.indexOf('statusNonCompliant')).toBeLessThan(status.indexOf('draftFor('));
+    expect(status.indexOf("quality !== undefined")).toBeLessThan(status.indexOf('draftFor('));
+    expect(status).not.toContain('statusNonCompliant');
   });
 
   it('un fascicolo sotto sequestro non mostra una ripresa', () => {

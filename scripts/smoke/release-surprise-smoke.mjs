@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { smokeBrowserLaunchOptions } from './lib-browser.mjs';
 import { prepareEvidenceWithKeyboard } from './lib-evidence.mjs';
-import { completeDecisionWithKeyboard } from './lib-decision.mjs';
+import { completeDecisionWithKeyboard, motivationKey } from './lib-decision.mjs';
 const browser=await chromium.launch(smokeBrowserLaunchOptions());const results=[];
 try {
   for(const language of ['it','en','fr']) {
@@ -25,7 +25,7 @@ try {
     await p.keyboard.press('Enter');if(data.hasIncident){await scene('Incident');await p.keyboard.press('1');}await scene('Decision');
     const keys=[['vietata','alto_rischio','trasparenza','basso_rischio','non_rilevante'].indexOf(data.correctClassification)+1,
       ['blocco','oversight','audit','informare','etichettare','dati_logging','nessuna'].indexOf(data.correctMeasures[0])+1,
-      ['provider','deployer','autorita','responsabile_umano','fornitore_esterno'].indexOf(data.responsibleSubjectCorrect)+1,data.correctMotivation+1].map(String);
+      ['provider','deployer','autorita','responsabile_umano','fornitore_esterno'].indexOf(data.responsibleSubjectCorrect)+1,await motivationKey(p)].map(String);
     await completeDecisionWithKeyboard(p,keys);await p.keyboard.press('Enter');await scene('Report');
     assert.equal(await p.evaluate(()=>window.game.scene.getScene('Report').params.result.quality),'correct');
     await p.getByRole('button',{name:/^PROSEGUI|^CONTINUE|^POURSUIVRE|^CONTINUER/}).tap();await scene('Consequence');

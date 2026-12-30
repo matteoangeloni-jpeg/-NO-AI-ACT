@@ -36,6 +36,18 @@ const fail = [];
  * I micro-tag dei reperti, letti dal dizionario del gioco invece che
  * trascritti: un tag nuovo entra nel controllo il giorno che nasce.
  */
+/**
+ * L'etichetta con cui il RAPPORTO nomina le prove decisive, letta dal
+ * dizionario inglese perché il flusso principale di questo smoke gioca in
+ * inglese. Serve a dimostrare che il giudizio sulle prove non è sparito
+ * quando è stato tolto dalla scheda del reperto: si è spostato dopo la firma.
+ */
+const REPORT_DECISIVE_LABEL = (() => {
+  const src = readFileSync(pathResolve(dirname(fileURLToPath(import.meta.url)), '../../src/game/i18n/en.ts'), 'utf8');
+  const m = /decisiveEvidenceLabel:\s*'([^']+)'/.exec(src);
+  return m ? m[1] : '';
+})();
+
 const EVIDENCE_STANCES = (() => {
   const src = readFileSync(pathResolve(dirname(fileURLToPath(import.meta.url)), '../../src/game/i18n/it.ts'), 'utf8');
   const blocco = (chiave) => {
@@ -191,6 +203,27 @@ await page.waitForTimeout(800); // let the report body render
 
 const reportOk = await page.evaluate(() => document.querySelector('canvas') !== null);
 if (!reportOk) fail.push('no game canvas at report stage');
+
+// Il giudizio sulle prove decisive appartiene al rapporto, dopo la firma:
+// qui si verifica che ci sia davvero, altrimenti toglierlo dalla scheda del
+// reperto lo avrebbe fatto sparire invece che spostare.
+const reportTexts = await page.evaluate(() => {
+  const s = window.game.scene.getScenes(true).slice(-1)[0];
+  const out = [];
+  const walk = (list, shown) => {
+    for (const o of list) {
+      const vis = shown && o.visible !== false && (o.alpha === undefined || o.alpha > 0.05);
+      if (typeof o.text === 'string' && o.text.trim() && vis) out.push(o.text);
+      if (Array.isArray(o.list)) walk(o.list, vis);
+    }
+  };
+  walk(s.children.list, true);
+  return out;
+});
+if (!REPORT_DECISIVE_LABEL) fail.push('rapporto: etichetta delle prove decisive non leggibile dal dizionario');
+else if (!reportTexts.some((t) => t.toLowerCase().includes(REPORT_DECISIVE_LABEL.toLowerCase()))) {
+  fail.push(`rapporto: non nomina le prove decisive (${REPORT_DECISIVE_LABEL})`);
+}
 
 await clickButton(/DECISION DEBRIEF/, 700); // open decision debrief overlay
 await clickButton(/RULE AND REFLECTION/, 300);
@@ -352,8 +385,22 @@ await ctx.close();
     walk(s.children.list.filter((o) => o.type === 'Container' && typeof o.activate === 'function'), true);
     return texts;
   });
-  if (!stanceLabels.some((label) => contiene(afterOpen, label))) {
-    fail.push('reperti aperti: il micro-tag non compare nemmeno dopo aver esaminato — nascosto, non rivelato');
+  /**
+   * IL MICRO-TAG NON DEVE COMPARIRE NEMMENO DOPO L'APERTURA.
+   *
+   * Fin qui questo controllo pretendeva il contrario: sigillato no, aperto
+   * sì. Era una scelta deliberata, ed era sbagliata — la funzione del
+   * reperto («prova decisiva», «minimizza») è il giudizio dell'autore sulla
+   * soluzione, e in 14 casi su 14 i due reperti decisivi sono esattamente
+   * `relevantClues`. Mostrarlo all'apertura significava consegnare la
+   * risposta prima della classificazione. Ora la regola è più severa, non
+   * più debole: prima della firma il tag non si vede mai, e il rapporto lo
+   * dice dopo — verificato sopra, sulla scena del rapporto, con
+   * REPORT_DECISIVE_LABEL.
+   */
+  const trapelati = stanceLabels.filter((label) => contiene(afterOpen, label));
+  if (trapelati.length) {
+    fail.push(`reperti aperti: la funzione del reperto è visibile prima della firma (${trapelati.join(', ')})`);
   }
   await ev.close();
 }
