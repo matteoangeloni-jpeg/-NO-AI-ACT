@@ -29,3 +29,7 @@ scripts/smoke/out/
 #    pubblicamente di non inviare nulla a fornitori terzi oltre a Cloudflare.
 #    Tenerlo ignorato è la prima delle due barriere; la seconda è un test.
 graphify-out/
+
+# Bytecode Python degli script di analisi
+__pycache__/
+*.pyc

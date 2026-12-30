@@ -173,9 +173,12 @@ describe('quel che arriva nel database', () => {
       expect(DIMENSIONS).toContain(dimension);
       expect(parseQuery(new URL(`https://insights.invalid/api/stats?dimension=${dimension}`))).toMatchObject({ dimension });
     }
+    // TEL-01 · la guardia non è più appuntata al nome 0009: ogni migrazione
+    // successiva deve riportare queste dimensioni verbatim, altrimenti
+    // ricreerebbe il guasto che la 0009 ha chiuso. Vincolare il nome rendeva
+    // rossa la guardia per il solo fatto di aggiungerne un'altra.
     const migrations = readdirSync(resolve(root, 'analytics/migrations')).sort();
     const latest = migrations[migrations.length - 1];
-    expect(latest).toBe('0009_device_dimensions.sql');
     for (const dimension of DEVICE_DIMENSIONS) expect(read(`analytics/migrations/${latest}`)).toContain(`'${dimension}'`);
     const dashboard = read('analytics/dashboard/dashboard.js');
     for (const dimension of DEVICE_DIMENSIONS) expect(dashboard).toContain(`'${dimension}'`);

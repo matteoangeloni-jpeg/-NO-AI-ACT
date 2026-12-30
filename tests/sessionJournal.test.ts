@@ -112,6 +112,12 @@ describe('the raw observer precedes legacy aggregate minimisation',()=>{
   const bodies:Record<string,unknown>[]=[];const analytics=new Analytics({dev:false,provider:'first-party',origin:'https://www.no-ai-act.eu',releaseChannel:'production',remoteApproved:true,approvedEndpoints:['https://beta.no-ai-act.eu/collect'],collectionMode:'automatic'},async(_url,body)=>{bodies.push(body);},()=>120000);
   analytics.setRawObserver(p=>f.journal.observe(p));analytics.startCase('case_scoring');analytics.track('hint_requested',{caseId:'case_scoring'});analytics.track('case_completed',{caseId:'case_scoring',result:'partial'});
   await analytics.flush();await f.journal.flush();const full=sent(f).find(e=>e.type==='case_completed')!;expect(full.properties).toMatchObject({result:'partial',hintUsed:true,durationBucket:'under_1m'});
-  expect(JSON.stringify(bodies)).toContain('usage_case_completed');expect(JSON.stringify(bodies)).not.toContain('partial');expect(phaseForScene('Evidence')).toBe('evidence');
+  // TEL-01 · v5.5 — l'aggregato porta di nuovo esito, durata e aiuto: erano
+  // vietati qui, ed era quel divieto a produrre i `n.d.` nella dashboard.
+  // Il registro resta più ricco dell'aggregato, che è il punto dell'osservatore.
+  const aggregate=(bodies[0] as {cells:{event:string;properties:Record<string,unknown>}[]}).cells;
+  expect(aggregate.find(c=>c.event==='usage_case_completed')?.properties).toMatchObject({result:'partial',durationBucket:'under_1m',hintUsed:true});
+  expect(JSON.stringify(bodies)).not.toContain('attemptId');expect(JSON.stringify(bodies)).not.toContain('elapsedMs');
+  expect(phaseForScene('Evidence')).toBe('evidence');
  });
 });

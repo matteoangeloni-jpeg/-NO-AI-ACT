@@ -1,6 +1,7 @@
 export const DIMENSIONS = ['all', 'language', 'mode', 'caseId', 'phase', 'result', 'durationBucket', 'hintUsed', 'tutorialVersion',
   'classificationPair', 'caseEvidenceQuality', 'caseDecisionQuality', 'caseFinalEvaluation', 'caseDuration',
   'caseRevision', 'abandonmentPhase', 'technicalError', 'accessibilitySetting',
+  'difficulty', 'mission', 'audience', 'durationBudget',
   // DIS-01: categorie di dispositivo ricavate dalla richiesta, mai inviate dal gioco.
   'deviceClass', 'osFamily', 'browserFamily', 'country'] as const;
 export type Dimension = typeof DIMENSIONS[number];

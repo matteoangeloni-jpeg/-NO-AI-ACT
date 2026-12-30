@@ -141,6 +141,7 @@ class StateManagerImpl extends Phaser.Events.EventEmitter {
   setTextSpeed(value: TextSpeed): void {
     this.data.textSpeed = value;
     this.persist();
+    this.emit('text-speed-changed', value);
   }
 
   get gameMode(): GameModeId {
@@ -368,6 +369,7 @@ class StateManagerImpl extends Phaser.Events.EventEmitter {
     this.data.reducedMotion = reduced;
     this.persist();
     document.body.classList.toggle('reduced-motion', reduced);
+    this.emit('reduced-motion-changed', reduced);
   }
 
   setCrtOverlay(enabled: boolean): void {
