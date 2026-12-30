@@ -10,8 +10,12 @@
   ],
   "assets": { "directory": "../../analytics/dashboard", "binding": "ASSETS", "run_worker_first": true },
   "observability": { "enabled": false },
+  // DIS-01 · DEVICE_PROFILE vale solo dopo la migrazione 0009 sul D1 di produzione.
+  // Se il Worker partisse prima, il collector riscriverebbe il lotto senza profilo:
+  // i contatori di utilizzo restano, le categorie di dispositivo no.
   "vars": {
     "COLLECTION_ENABLED": "true", "USAGE_ONLY": "true", "DATA_CLASSIFICATION": "observed", "JOURNAL_ENABLED":"true",
+    "DEVICE_PROFILE": "true",
     "ALLOWED_ORIGIN": "https://www.no-ai-act.eu",
     "ADMIN_HOST": "insights.no-ai-act.eu", "COLLECTION_HOST": "telemetry.no-ai-act.eu"
   },
