@@ -1,6 +1,8 @@
 export const DIMENSIONS = ['all', 'language', 'mode', 'caseId', 'phase', 'result', 'durationBucket', 'hintUsed', 'tutorialVersion',
   'classificationPair', 'caseEvidenceQuality', 'caseDecisionQuality', 'caseFinalEvaluation', 'caseDuration',
-  'caseRevision', 'abandonmentPhase', 'technicalError', 'accessibilitySetting'] as const;
+  'caseRevision', 'abandonmentPhase', 'technicalError', 'accessibilitySetting',
+  // DIS-01: categorie di dispositivo ricavate dalla richiesta, mai inviate dal gioco.
+  'deviceClass', 'osFamily', 'browserFamily', 'country'] as const;
 export type Dimension = typeof DIMENSIONS[number];
 export interface Cell { day: string; version: string; event: string; dimension: Dimension; value: string; count: number }
 export const COMPOSITE_REPORTS = ['case_performance', 'decision_evidence', 'technical_quality'] as const;
@@ -37,5 +39,7 @@ export interface Env {
   DATA_CLASSIFICATION?: string;
   ASSETS?: { fetch(request: Request): Promise<Response> };
   JOURNAL_ENABLED?: string;
+  /** DIS-01: 'true' attiva i contatori di dispositivo, solo dopo la migrazione 0009. */
+  DEVICE_PROFILE?: string;
   JOURNAL_TEXT_KEY?: string;
 }

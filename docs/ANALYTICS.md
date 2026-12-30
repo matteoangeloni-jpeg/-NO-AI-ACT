@@ -113,3 +113,56 @@ Implementazione e controlli: [PLAYER_INSIGHTS_4_0.md](PLAYER_INSIGHTS_4_0.md) e
 L'esistenza del codice non implica attivazione, accesso Cloudflare, dati reali o
 conformita legale. La modalita ricerca e disabilitata, non implementata nel runtime
 e non distribuita; resta separata dalla telemetria pubblica.
+
+## Categorie di dispositivo (DIS-01)
+
+Le statistiche aggregate includono quattro dimensioni di contesto, ricavate dal
+collector e **mai inviate dal gioco**:
+
+| Dimensione | Valori | Origine |
+| --- | --- | --- |
+| `deviceClass` | `mobile`, `tablet`, `desktop`, `other` | User-Agent + `Sec-CH-UA-Mobile` |
+| `osFamily` | `android`, `ios`, `windows`, `macos`, `linux`, `chromeos`, `other` | User-Agent + `Sec-CH-UA-Platform` |
+| `browserFamily` | `chrome`, `edge`, `firefox`, `safari`, `samsung`, `opera`, `other` | User-Agent |
+| `country` | ISO 3166-1 alpha-2, oppure `ZZ` | `CF-IPCountry`, già calcolato da Cloudflare |
+
+Il confine scelto, e perché:
+
+- **Nessuna lettura dal terminale.** Il client non tocca schermo, modello,
+  memoria, processori, font o `navigator.userAgentData`: leggere quei dati e
+  spedirli sarebbe «accesso a informazioni archiviate nel terminale» ai sensi
+  dell'art. 5(3) ePrivacy (art. 122 Codice privacy), e le Linee guida EDPB
+  2/2023 (v2.0, 7 ottobre 2024) ci arrivano attraverso il criterio
+  dell'istruzione impartita al browser. Qui non si impartisce nessuna
+  istruzione: si legge quello che il browser allega da sé alla POST che il
+  gioco fa comunque. Nessun `Accept-CH`, quindi nessun hint ad alta entropia.
+- **Nessun dato grezzo conservato.** User-Agent e indirizzo IP restano in
+  memoria per il tempo di una richiesta; nel D1 entra solo la categoria.
+- **Nessuna impronta ricomponibile.** Le quattro dimensioni finiscono in
+  contatori marginali separati (`counters`), non nelle tuple dei
+  `composite_counters`: non esiste una riga che tenga insieme dispositivo,
+  sistema, browser e paese di una stessa sessione.
+- **Stesse garanzie dei contatori esistenti**: soglia 10 per cella giornaliera,
+  finestra di 90 giorni, rispetto di DNT/GPC, disattivazione dalla barra del
+  gioco (se il client non invia, non c'è richiesta da cui ricavare niente).
+- **Base giuridica**: statistiche di prima parte del titolare, senza consenso ma
+  con informativa, nella linea delle Linee guida cookie del Garante del 10
+  giugno 2021 per gli analitici di prima parte. L'informativa aggiornata è in
+  `public/game-statistics.html`, nelle sette lingue.
+
+Cosa resterebbe fuori e richiederebbe un consenso esplicito: risoluzione dello
+schermo, modello del dispositivo, versione esatta di sistema e browser, memoria,
+numero di processori, hint ad alta entropia, qualunque identificatore stabile.
+
+### Ordine di attivazione
+
+1. applicare la migrazione `0009_device_dimensions.sql` al D1 di produzione (il
+   vincolo `CHECK` sulle dimensioni è l'unica ragione della migrazione);
+2. solo dopo, impostare la variabile `DEVICE_PROFILE=true` sul Worker.
+
+Invertire i due passi farebbe fallire l'intera transazione di ingest. Perché
+l'errore costi al massimo le categorie nuove, il collector riscrive il lotto una
+volta senza profilo quando la prima transazione viene rifiutata: i contatori di
+utilizzo restano, le categorie di dispositivo no. Con `DEVICE_PROFILE` assente o `false`
+non viene scritta nessuna categoria e la sezione «Dispositivi e contesto» della
+dashboard mostra `n.d.`.

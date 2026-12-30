@@ -1,5 +1,17 @@
 # CHANGELOG — NO AI ACT
 
+## [Non rilasciato]
+
+- Statistiche aggregate: quattro categorie di contesto (tipo di dispositivo,
+  sistema operativo, famiglia di browser, paese della connessione) ricavate dal
+  collector dalle intestazioni che il browser invia da sé, senza alcuna lettura
+  dal terminale e senza conservare User-Agent o indirizzo IP.
+- Dashboard privata: nuova sezione «Dispositivi e contesto», con i limiti di
+  lettura dichiarati accanto ai grafici.
+- Migrazione D1 `0009_device_dimensions.sql` e interruttore `DEVICE_PROFILE`,
+  spento finché la migrazione non è applicata. Informativa statistiche aggiornata
+  nelle sette lingue.
+
 ## [5.2.1] — 2026-11-22
 
 - Ripristinati doctype e metadati nella testa del documento di gioco dopo una

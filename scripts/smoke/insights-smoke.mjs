@@ -21,7 +21,10 @@ try{
   const source=await(await fetch(url+'/api/stats',{headers:auth})).json();const sum=e=>source.rows.filter(r=>r.event===e).reduce((n,r)=>n+r.count,0);
   const metrics=await page.locator('#overview-kpis .metric strong').allTextContents();
   assert.equal(Number(metrics[0].replace(/\./g,'')),sum('game_started'));assert.equal(Number(metrics[1].replace(/\./g,'')),sum('game_resumed'));
-  for(const id of ['overview','case-performance','decision-quality','educational-insights','technical-quality'])assert.equal(await page.locator(`#${id}`).count(),1);
+  for(const id of ['overview','case-performance','decision-quality','educational-insights','devices','technical-quality'])assert.equal(await page.locator(`#${id}`).count(),1);
+  // DIS-01: la sezione dispositivi deve disegnare le quattro distribuzioni.
+  for(const id of ['device-class','device-os','device-browser','device-country'])assert.ok(await page.locator(`#${id} .bar-row`).count()>0,`device distribution missing: ${id}`);
+  assert.match(await page.locator('#device-kpis .metric strong').first().innerText(),/[0-9]/,'device KPI missing');
   assert.ok(await page.locator('#evidence-quality .bar-row').count()>0,'schema v2 evidence distribution missing');
   assert.ok(await page.locator('#classification-pair .bar-row').count()>0,'schema v2 classification matrix missing');
   for(const viewport of [{width:360,height:800},{width:390,height:844},{width:768,height:1024},{width:1280,height:720},{width:1920,height:1080}]){

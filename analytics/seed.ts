@@ -1,7 +1,8 @@
 import { ANALYTICS_GAME_VERSION, ANALYTICS_SCHEMA_VERSION, LANGUAGES, MODES, type AnalyticsAggregate, type AnalyticsEvent } from '../src/game/systems/analyticsSchema';
 import { PLAYABLE_CASES } from '../src/game/data/cases';
-import { project, projectComposite } from './aggregation';
-import type { Database } from './types';
+import { project, projectComposite, projectDevice } from './aggregation';
+import type { DeviceProfile } from './device';
+import type { Cell, Database } from './types';
 
 // Deterministic fixtures, never exported as live player observations.
 export async function seedSynthetic(db: Database, now = Date.now()): Promise<void> {
@@ -35,7 +36,27 @@ export async function seedSynthetic(db: Database, now = Date.now()): Promise<voi
         add('tutorial_skipped', Math.round(n * .2), { caseId: c.id, tutorialVersion: 'investigation-v1' });
       }
     }
-    const rows = project({ batchId: crypto.randomUUID(), cells }, day);
+    // Profili sintetici di dispositivo, per provare la sezione in locale.
+    const profiles: DeviceProfile[] = [
+      { deviceClass: 'mobile', osFamily: 'android', browserFamily: 'chrome', country: 'IT' },
+      { deviceClass: 'desktop', osFamily: 'windows', browserFamily: 'chrome', country: 'IT' },
+      { deviceClass: 'mobile', osFamily: 'ios', browserFamily: 'safari', country: 'FR' },
+      { deviceClass: 'desktop', osFamily: 'macos', browserFamily: 'safari', country: 'DE' },
+      { deviceClass: 'tablet', osFamily: 'android', browserFamily: 'firefox', country: 'ES' },
+      { deviceClass: 'desktop', osFamily: 'linux', browserFamily: 'firefox', country: 'ZZ' }
+    ];
+    // Profili diversi possono produrre la stessa riga (due profili dallo stesso
+    // paese): le righe vanno sommate prima dell'inserimento, che qui non ha
+    // ON CONFLICT perche' parte da tabelle vuote.
+    const merged = new Map<string, Cell>();
+    for (const row of [...project({ batchId: crypto.randomUUID(), cells }, day),
+      ...profiles.flatMap((profile, index) => projectDevice({ batchId: crypto.randomUUID(),
+        cells: cells.filter((_, n) => n % profiles.length === index) }, day, profile))]) {
+      const key = JSON.stringify([row.version, row.event, row.dimension, row.value]);
+      const existing = merged.get(key);
+      if (existing) existing.count += row.count; else merged.set(key, { ...row });
+    }
+    const rows = [...merged.values()];
     const composites = projectComposite({ batchId: crypto.randomUUID(), cells }, day);
     await db.prepare(`INSERT INTO counters(day,version,event,dimension,value,count)
       SELECT json_extract(value,'$.day'),json_extract(value,'$.version'),json_extract(value,'$.event'),
