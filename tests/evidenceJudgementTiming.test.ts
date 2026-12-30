@@ -85,10 +85,10 @@ describe('il giudizio sulle prove decisive non precede la decisione', () => {
    *   - AX-088 i1 si intitolava «Tempo reale, spazio pubblico, finalità di
    *     contrasto» — la motivazione attesa parola per parola — e il testo
    *     aggiungeva «è il perimetro del divieto»;
-   *   - AX-163 i0 chiudeva con «Le due motivazioni che l'articolo 4a pretende
+   *   - AX-163 i0 chiudeva con «Le due motivazioni che l'articolo 4 bis pretende
    *     per iscritto non ci sono», cioè proprio l'individuazione che il brief
    *     lascia al giocatore;
-   *   - AX-163 i1 con «L'articolo 4a vieta che quei dati siano trasmessi».
+   *   - AX-163 i1 con «L'articolo 4 bis vieta che quei dati siano trasmessi».
    *
    * I fatti restano tutti (diretta, piazze e stazioni, finalità di polizia;
    * registro senza giustificazione; campione trasmesso in chiaro): a sparire è

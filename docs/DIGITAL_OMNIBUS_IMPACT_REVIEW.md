@@ -80,7 +80,7 @@ Articolo 113, terzo comma, riscritto dalla voce (40); considerando 40 concordant
 | Oggetto | Data |
 |---|---|
 | Capi I e II | 2 febbraio 2025 |
-| **Nuovi divieti art. 5(1)(ba), (bb) e art. 5(1a), (1b)** | **2 dicembre 2026** |
+| **Nuovi divieti art. 5, par. 1, lett. b bis) e b ter), e art. 5, par. 1 bis e 1 ter** | **2 dicembre 2026** |
 | Capo III sezioni 1, 2, 3 — alto rischio **Allegato III** (art. 6(2)) | **2 dicembre 2027** |
 | Capo III sezioni 1, 2, 3 — alto rischio **Allegato I** (art. 6(1)) | **2 agosto 2028** |
 | Articoli 102-110 | 27 luglio 2026 |
@@ -102,17 +102,28 @@ della loro esigibilità.
 
 Voce (7). All'articolo 5(1), primo comma, si inseriscono:
 
-- **(ba)** immissione sul mercato, messa in servizio o uso di un sistema di IA
-  che genera o manipola immagini, video, audio o materiale simile **realistici**
-  raffiguranti le parti intime di una persona identificabile, o una persona
-  identificabile in attività sessualmente esplicite, **senza il suo consenso**
-  libero, specifico, informato, inequivocabile ed esplicito;
-- **(bb)** generazione o manipolazione di materiale o rappresentazioni ai sensi
-  dell'articolo 2, lettere (c) ed (e), della direttiva 2011/93/UE (materiale
-  pedopornografico), salvo che si applichi una scriminante «senza diritto»
-  prevista dal diritto nazionale.
+- **b bis)** immissione sul mercato, messa in servizio o uso di un sistema di IA
+  che genera o manipola immagini, video e audio **realistici** o materiale
+  analogo delle parti intime di una persona fisica **riconoscibile**, o di una
+  persona fisica riconoscibile che partecipi ad atti sessualmente espliciti,
+  **senza il consenso** liberamente prestato, specifico, informato e
+  inequivocabile di tale persona;
+- **b ter)** generazione o manipolazione di materiale o **spettacoli** ai sensi
+  dell'articolo 2, lettere c) ed e), della direttiva 2011/93/UE (materiale
+  pedopornografico), salvo nei casi in cui sussista una **causa di
+  giustificazione** ai sensi del diritto nazionale.
 
-I nuovi paragrafi 1a e 1b delimitano la portata, e vanno insegnati insieme al
+> **Attenzione alle versioni linguistiche.** I qualificatori del consenso non
+> coincidono fra le lingue ufficiali. Il testo **italiano** ne elenca quattro —
+> «liberamente prestato, specifico, informato e inequivocabile» — e **non**
+> contiene «esplicito»; l'**inglese** («freely-given, specific, informed,
+> unambiguous and explicit»), il **francese**, il **tedesco**, lo **spagnolo**,
+> il **portoghese** e l'**olandese** ne elencano cinque, «esplicito» compreso.
+> Quando si scrive in italiano va citata la formula italiana. Anche la lettera
+> cambia nome: **b bis) / b ter)** in italiano, francese, spagnolo e olandese,
+> **ba) / bb)** in inglese e tedesco, **b-A) / b-B)** in portoghese.
+
+I nuovi paragrafi 1 bis e 1 ter delimitano la portata, e vanno insegnati insieme al
 divieto, altrimenti il divieto sembra più ampio di quanto è:
 
 - l'**immissione sul mercato** è vietata solo se quella generazione è la
@@ -161,7 +172,7 @@ altri operatori senza crearne l'obbligo. In parallelo l'articolo 10(5) è
 
 ### 2.5 Articolo 6 — che cosa è «componente di sicurezza» — **MODIFICATO**
 
-Voce (8), nuovi paragrafi 1a-1c. I sistemi usati **solo** per aspetti non legati
+Voce (8), nuovi paragrafi 1 bis, 1 ter e 1 quater. I sistemi usati **solo** per aspetti non legati
 alla sicurezza — assistenza all'utente, ottimizzazione, efficienza del servizio,
 automazione, comodità, controllo qualità — **non** sono componenti di sicurezza;
 ma restano tali quelli il cui guasto metterebbe in pericolo salute e sicurezza.
@@ -255,7 +266,7 @@ fondamentali possono chiedere e ottenere qualunque informazione o documentazione
 creata o detenuta dall'autorità di vigilanza del mercato **in linguaggio
 accessibile e in formato leggibile dalla macchina**, per via elettronica. La
 nuova rubrica dell'articolo aggiunge «e cooperazione con le autorità di
-vigilanza del mercato», e i paragrafi 1a e 1b impongono all'autorità di vigilanza
+vigilanza del mercato», e i paragrafi 1 bis e 1 ter impongono all'autorità di vigilanza
 di **procurarsi quella documentazione dal fornitore o dall'utilizzatore** se non
 la ha, senza indebito ritardo, più un dovere di assistenza reciproca.
 
@@ -327,7 +338,7 @@ testi dei casi uno per uno: è la prima verifica del prossimo passo.
 **Confermato.** Nessuna carta norma contiene date; i riferimenti citati non sono
 stati modificati nella sostanza. Nessuna riscrittura necessaria.
 
-Possibile aggiunta futura, non urgente: una carta sulle nuove lettere (ba)/(bb).
+Possibile aggiunta futura, non urgente: una carta sulle nuove lettere b bis) / b ter).
 
 ## 6. Impatto sul sito editoriale
 
@@ -340,7 +351,7 @@ per una:
 | `sanzioni-ai-act` / `en/ai-act-penalties` | «dal 2 agosto 2026 è scattata l'applicazione generale, che porta con sé la maggior parte degli obblighi» | **P0** ✅ |
 | `sanzioni-ai-act` / `en/ai-act-penalties` | ✅ «chi applica le sanzioni» elencava tre soggetti e si fermava ai **modelli** GPAI. Aggiunta la quarta voce: competenza **esclusiva** dell'AI Office sui **sistemi** basati sul proprio modello e su quelli integrati in VLOP/VLOSE, con le quattro eccezioni (§2.10) | **P1** |
 | `obblighi-trasparenza-ai-act` / `en/transparency-obligations` | ✅ corretto: l'art. 50 non è rinviato; l'art. 111(4) rinvia al 2 dicembre 2026 **solo l'art. 50(2)** e solo per i fornitori di sistemi già sul mercato | **P1** |
-| `pratiche-vietate` | non nomina le lettere (ba) e (bb) | **P1** |
+| `pratiche-vietate` | non nomina le lettere b bis) e b ter) | **P1** |
 | `ai-act-per-docenti` / `en/ai-act-for-teachers` | cita date di applicazione | **P1** |
 | `alfabetizzazione-ai` | poggia sull'articolo 4, riscritto | **P1** |
 | `ai-act-e-gdpr` / `en/ai-act-and-gdpr` | ✅ integrati art. 4a (sei condizioni cumulative) e art. 27(4) riscritto | **P2** |
@@ -468,8 +479,8 @@ pagine non divergano fra loro.
    «currently required»). I testi dei casi insegnano *quali* obblighi esistono,
    non *da quando* si possono pretendere: è per questo che il gioco sopravvive
    intatto a una riscrittura del calendario.
-3. ✅ **P1** — Aggiungere le lettere (ba) e (bb) alla pagina pratiche vietate,
-   con i limiti dei paragrafi 1a e 1b.
+3. ✅ **P1** — Aggiungere le lettere b bis) e b ter) alla pagina pratiche vietate,
+   con i limiti dei paragrafi 1 bis e 1 ter.
 4. ✅ **P1** — Aggiornare la pagina sull'articolo 4 con il nuovo testo.
 5. ✅ **P1** — Verificare trasparenza, alto rischio e pagine docenti. Esito:
    le pagine trasparenza portano ora l'eccezione dell'art. 111(4) *circoscritta
@@ -504,7 +515,7 @@ dell'articolo 50. Il testo dice altro: l'articolo 111(4) rinvia **solo**
 l'articolo 50(2), la marcatura dei contenuti sintetici, e solo per i *fornitori*
 di quei sistemi. L'avviso sui deepfake e la dichiarazione del chatbot valgono
 per tutti dal 2 agosto 2026. È lo stesso difetto che Sourcery aveva segnalato
-sui paragrafi 1a e 1b — insegnare una norma più larga del vero — ripetuto da me
+sui paragrafi 1 bis e 1 ter — insegnare una norma più larga del vero — ripetuto da me
 due commit dopo averlo riconosciuto.
 
 **La guardia ha trovato un residuo che la scansione a mano aveva mancato.**

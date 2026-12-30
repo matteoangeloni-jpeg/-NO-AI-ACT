@@ -879,7 +879,7 @@
         "consequenceWrong": "Der Anbieter zieht die falsche Lehre: Beim nächsten Mal sucht er gar nicht erst nach Verzerrungen. Der Abstand steigt wieder auf vierzehn Punkte. Diesmal misst ihn niemand.",
         "motivations": [
           "Artikel 4a erlaubt besondere Daten zur Verzerrungssuche unter sechs kumulativen Bedingungen. Weitergabe und fehlende Notwendigkeitsbegründung verletzen zwei davon. Die Verarbeitung ist trotz erfolgreicher Korrektur rechtswidrig.",
-          "Der Anbieter verarbeitete Herkunfts- und Gesundheitsdaten. Das System muss gesperrt werden, bis ausschließlich Methoden ohne sensible Daten eingesetzt werden, denn jede Verwendung dieser Kategorien bei der Personalauswahl ist grundsätzlich ausgeschlossen: Artikel 10 zur Daten-Governance sieht keine Ausnahme vor.",
+          "Der Anbieter verarbeitete Herkunfts- und Gesundheitsdaten. Das System muss gesperrt werden, bis ausschließlich Methoden ohne sensible Daten eingesetzt werden, denn Artikel 10 verlangt ohnehin eine Prüfung auf Verzerrungen, und dafür sind besondere Kategorien personenbezogener Daten nicht erforderlich.",
           "Die Verzerrung wurde korrigiert und der Abstand geschlossen. Das Ergebnis belegt die Verhältnismäßigkeit; das Verzeichnis zu ergänzen genügt."
         ],
         "debriefQuestions": [
@@ -1071,7 +1071,7 @@
         "consequenceCorrect": "Die Emotionskameras werden entfernt. Über Gruppen entscheiden wieder Lehrkräfte, die mit ihren Schülern sprechen. Die Dreizehnjährige kehrt in ihre Klasse zurück.",
         "consequenceWrong": "Das System wird auf Flure und Mensa ausgeweitet. Schüler lernen acht Stunden täglich das „richtige“ Gesicht aufzusetzen. Schulangstfälle verdoppeln sich. Die Anzeige meldet: „Emotionales Klima: optimal“.",
         "motivations": [
-          "Die emotionalen Einstufungen werden weder mitgeteilt noch sind sie anfechtbar: Protokolle, Dokumentation und ein Beschwerdeweg fehlen und müssen ergänzt werden, wie bei jedem Hochrisikosystem nach Anhang III Nummer 3.",
+          "Die emotionalen Einstufungen werden weder mitgeteilt noch sind sie anfechtbar: Protokolle, Dokumentation und ein Beschwerdeweg fehlen und müssen ergänzt werden, wie bei jedem Hochrisikosystem nach Anhang III Nummer 1 Buchstabe c.",
           "Emotionsableitung in einer Bildungseinrichtung ist nach Artikel 5 verboten, außer in hier nicht einschlägigen Ausnahmefällen.",
           "Neurodivergente und introvertierte Schüler landen systematisch in den Risikogruppen: Das Modell muss auf repräsentativere Daten neu eingestellt werden."
         ],
@@ -1482,7 +1482,7 @@
       },
       "norm_lavoro_alto_rischio": {
         "title": "Hochrisiko-KI-Systeme in der Arbeitswelt",
-        "reference": "KI-Verordnung — Anhang III, Beschäftigung und Personalmanagement",
+        "reference": "KI-Verordnung — Anhang III Nummer 4 (Beschäftigung, Personalmanagement und Zugang zur Selbstständigkeit)",
         "explanation": "KI-Systeme für Einstellung, Auswahl, Bewertung und Führung von Beschäftigten gelten als hochriskant. Sie erfordern Risikomanagement, Datenqualität, wirksame menschliche Aufsicht, Protokollierung und Information der Betroffenen.",
         "democraticFunction": "Der Zugang zu Arbeit darf nicht von undurchsichtigen Einstufungen abhängen, die Verständnis, berufliche Entwicklung und Anfechtung verhindern.",
         "notMeaning": "Nicht jedes digitale Personalwerkzeug ist verboten. Systeme, die Menschen auswählen, bewerten oder führen, benötigen jedoch starke Schutzmaßnahmen.",
@@ -1583,7 +1583,7 @@
       },
       "norm_edtech": {
         "title": "Lernplattformen und relevante Entscheidungen",
-        "reference": "KI-Verordnung — Anhang III, allgemeine und berufliche Bildung",
+        "reference": "KI-Verordnung — Anhang III Nummer 3 (allgemeine und berufliche Bildung)",
         "explanation": "KI-Systeme, die in der Bildung bewerten, lenken oder über den Zugang zu Bildungswegen und Chancen entscheiden, sind hochriskant. Erforderlich sind wirksame menschliche Aufsicht, Datenqualität und Datenminimierung, Erklärbarkeit gegenüber Lehrkräften, Lernenden und Familien sowie eine Möglichkeit zur Anfechtung. Eine Lernhilfe darf kein automatisches Urteil werden.",
         "notMeaning": "Nicht jede Lernplattform ist verboten. Die Regelung hängt von den Auswirkungen auf Bildungschancen und von wirksamer menschlicher Kontrolle ab.",
         "democraticFunction": "Bildungschancen dürfen nicht von einem undurchsichtigen Punktwert abhängen, dem Lehrkräfte folgen und den Familien nicht anfechten können.",

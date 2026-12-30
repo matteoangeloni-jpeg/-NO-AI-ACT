@@ -28,7 +28,7 @@ export const LOCATIONS: LocationData[] = [
   { id: 'commissariato', x: 0.50, y: 0.56, iconKey: 'icon_lock', caseId: 'case_predpol' },
   { id: 'sussidi', x: 0.28, y: 0.42, iconKey: 'icon_doc', caseId: 'case_frodi' },
   /**
-   * 2.4 — il caso dell'articolo 4a. Coordinate scelte misurando le distanze
+   * 2.4 — il caso dell'articolo 4 bis. Coordinate scelte misurando le distanze
    * dalle tredici sedi esistenti, non a occhio: (0,62 · 0,44) dista 0,16 dalla
    * più vicina (municipio a 0,46 · 0,36), cioè più del minimo già presente
    * sulla mappa (0,12 fra municipio e commissariato). Riusa icon_eye — il
@@ -368,9 +368,9 @@ export const CASES: CaseData[] = [
     estimatedMinutes: 15
   },
   /**
-   * 2.4 — ARTICOLO 4a: LA CORREZIONE CHE HA FUNZIONATO ED ERA ILLECITA.
+   * 2.4 — ARTICOLO 4 BIS: LA CORREZIONE CHE HA FUNZIONATO ED ERA ILLECITA.
    *
-   * Il Digital Omnibus ha inserito nell'AI Act l'articolo 4a, che affronta una
+   * Il Digital Omnibus ha inserito nell'AI Act l'articolo 4 bis, che affronta una
    * contraddizione pratica: per accorgersi che un sistema discrimina per
    * origine etnica, religione o salute bisogna trattare proprio quei dati, che
    * per il GDPR sono categorie particolari. L'articolo lo consente in via
@@ -390,14 +390,14 @@ export const CASES: CaseData[] = [
    * `minimizes_risk` non perché menta, ma perché sposta lo sguardo dal come al
    * quanto — l'errore che un ispettore vero fa più spesso.
    *
-   * CLASSIFICAZIONE: alto rischio, non vietata. L'articolo 4a non cambia la
+   * CLASSIFICAZIONE: alto rischio, non vietata. L'articolo 4 bis non cambia la
    * classe del sistema: è un permesso condizionato su un trattamento fatto
    * PER quel sistema. Chi risponde «vietata» commette eccesso di cautela, ed è
    * l'errore che il paragrafo 2 dell'articolo previene espressamente dicendo
    * che non esiste alcun obbligo di cercare i bias.
    *
    * SOGGETTO: il fornitore. Parziale il fornitore esterno, che è difendibile —
-   * i dati li ha trattati lui — ma incompleto: l'obbligo dell'articolo 4a sta
+   * i dati li ha trattati lui — ma incompleto: l'obbligo dell'articolo 4 bis sta
    * sul fornitore del sistema ad alto rischio, e delegare l'analisi non
    * delega la condizione.
    */

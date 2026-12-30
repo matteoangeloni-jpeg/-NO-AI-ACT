@@ -1,7 +1,7 @@
 {
   "en": "en/ai-act-penalties",
   "slug": "sanctions-ai-act",
-  "sourceHash": "ac42fbadab15449df8c8969c964f4735a0b1b2faa1ec28146fb478ff9f0255fe",
+  "sourceHash": "2afb0ff738c9b11db5d83a0377edaa5a4456eac98494e888960ae8688c0fc7ec",
   "title": "Sanctions de l'AI Act : montants et calendrier | NO AI ACT",
   "description": "Comprendre les sanctions de l'AI Act : plafonds, règles pour les PME, autorités compétentes et calendrier, dans une lecture pédagogique du règlement.",
   "attributes": {
@@ -35,6 +35,7 @@
     "<span class=\"num\">02</span>Pour les PME, le calcul est inversé",
     "Pour les petites et moyennes entreprises, y compris les jeunes pousses, c'est le montant <strong>le plus faible</strong> entre le montant fixe et le pourcentage qui s'applique. Cette inversion du calcul change sensiblement l'exposition d'une entreprise au chiffre d'affaires modeste.",
     "Ce n'est cependant pas une exemption : le plafond reste élevé en valeur absolue et la proportionnalité s'apprécie au cas par cas — gravité, durée, infractions antérieures, coopération et mesures prises. Une petite entreprise utilisant un système interdit n'est pas protégée par sa taille.",
+    "Depuis 2026, ce calcul inversé s'applique aussi aux <strong>petites entreprises de capitalisation moyenne</strong>, mais seulement pour les manquements visés à l'article 99, paragraphes 4 et 5, et non pour les pratiques interdites de l'article 5 (article 99, paragraphe 6 bis, inséré par le règlement (UE) 2026/1744).",
     "<span class=\"num\">03</span>Qui impose les sanctions",
     "Il n'existe pas une autorité unique. L'autorité compétente dépend de l'acteur sanctionné, du type de règle enfreinte et, depuis le Digital Omnibus, du <em>type de système</em> concerné.",
     "Les <strong>États membres</strong> établissent le régime national de sanctions et désignent les autorités compétentes. Les sanctions doivent être effectives, proportionnées et dissuasives ; les règles sont notifiées à la Commission.",

@@ -75,7 +75,7 @@ describe('ogni norma ha un’identità, e ogni identità ha almeno una norma', (
    *
    * Dichiarava di esistere perché «due regimi molto diversi non tornino a
    * essere la stessa cosa a schermo», ma pretendeva solo che le due identità
-   * FOSSERO PRESENTI. Aggiungendo la carta dell'articolo 4a — `restrittivo`
+   * FOSSERO PRESENTI. Aggiungendo la carta dell'articolo 4 bis — `restrittivo`
    * come la biometria — il test è rimasto verde mentre a schermo la carta
    * nuova portava il distintivo «BIOMETRIA A CONDIZIONI»: proprio il difetto
    * che diceva di sorvegliare. L'ho visto giocando il caso, non eseguendo i

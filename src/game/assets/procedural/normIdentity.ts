@@ -49,7 +49,7 @@ export const NORM_IDENTITIES: Record<NormIdentity, NormIdentityStyle> = {
    * Consentita a condizioni: il permesso che esiste solo finché le condizioni
    * reggono. La chiave si chiama ancora `biometria` perché è il nome nei dati
    * e nei salvataggi, ma l'ETICHETTA no: fino alla 2.3 diceva «BIOMETRIA A
-   * CONDIZIONI», cioè il nome del suo unico membro. Con l'articolo 4a — dati
+   * CONDIZIONI», cioè il nome del suo unico membro. Con l'articolo 4 bis — dati
    * particolari per scoprire i pregiudizi — il regime ha un secondo membro che
    * con la biometria non c'entra, e il distintivo gli avrebbe messo addosso
    * l'etichetta sbagliata. Il glifo, il colore e il trattamento del fondo non

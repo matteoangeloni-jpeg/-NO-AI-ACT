@@ -945,7 +945,7 @@ export const fr = {
         'Le fournisseur retient la mauvaise leçon : la prochaine fois, il ne cherchera pas le biais. L\'écart revient à quatorze points, et cette fois personne ne le mesure.',
       motivations: [
         "L'article 4 bis autorise le traitement de catégories particulières pour détecter les biais, mais à six conditions cumulatives : la transmission à un tiers et le registre sans motivation en font tomber deux. Le traitement est illicite même si la correction a fonctionné.",
-        "Le fournisseur a traité l’origine ethnique et les données de santé des candidats : le système doit être bloqué jusqu’au passage à des méthodes qui ne touchent pas aux données sensibles, car aucun contrôle des biais ne peut en justifier l’usage : l’article 10 sur la gouvernance des données ne prévoit pas d’exception.",
+        "Le fournisseur a traité l’origine ethnique et les données de santé des candidats : le système doit être bloqué jusqu’au passage à des méthodes qui ne touchent pas aux données sensibles, car l’article 10 impose déjà d’examiner les biais et cet examen n’exige pas de traiter des catégories particulières.",
         "Le biais a été corrigé et l'écart s'est refermé : le résultat démontre que le traitement était proportionné, il suffit de compléter le registre."
       ],
       debriefQuestions: [
@@ -1249,7 +1249,7 @@ export const fr = {
         'à composer le « bon » visage huit heures par jour. Les cas d\'anxiété ' +
         'scolaire doublent. Le tableau de bord signale : « climat émotionnel : optimal ».',
       motivations: [
-        'Les classifications émotionnelles ne sont ni notifiées ni contestables : journaux, documentation et voie de réclamation manquent et doivent être ajoutés, comme pour tout système à haut risque de l’annexe III, point 3.',
+        'Les classifications émotionnelles ne sont ni notifiées ni contestables : journaux, documentation et voie de réclamation manquent et doivent être ajoutés, comme pour tout système à haut risque de l’annexe III, point 1, c).',
         "Inférence des émotions dans un établissement d'enseignement : pratique interdite (art. 5), sauf exceptions qui ne se présentent pas ici.",
         'Les élèves neurodivergents et introvertis se retrouvent systématiquement dans les groupes à risque : le modèle doit être recalibré sur des données représentatives.'
       ],
@@ -1740,7 +1740,7 @@ export const fr = {
     },
     norm_lavoro_alto_rischio: {
       title: "Systèmes à haut risque dans l'emploi",
-      reference: 'AI Act — annexe III (emploi et gestion des travailleurs)',
+      reference: "AI Act — annexe III, point 4 (emploi, gestion de la main-d'œuvre et accès à l'emploi indépendant)",
       explanation:
         "Les systèmes d'IA utilisés pour le recrutement, la sélection, l'évaluation et la gestion " +
         'des travailleurs sont classés à haut risque : ils exigent une gestion des ' +
@@ -1853,7 +1853,7 @@ export const fr = {
     },
     norm_edtech: {
       title: 'Plateformes éducatives et décisions importantes',
-      reference: 'AI Act — annexe III (éducation et formation professionnelle)',
+      reference: 'AI Act — annexe III, point 3 (éducation et formation professionnelle)',
       explanation:
         "Les systèmes d'IA utilisés dans l'éducation pour évaluer, orienter ou décider de l'accès à des parcours et à des opportunités sont à haut risque. Ils exigent un contrôle humain effectif, la qualité et la minimisation des données, l'explicabilité envers les enseignants, les élèves et les familles, et la possibilité de contester. Un appui pédagogique ne doit pas devenir un verdict automatique.",
       notMeaning:
