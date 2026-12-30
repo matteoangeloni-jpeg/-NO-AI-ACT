@@ -79,11 +79,11 @@ describe('G03 · la motivazione attesa non si riconosce dal lessico', () => {
    * DUE SCORCIATOIE CHE NON SI VEDONO CONTANDO I CARATTERI.
    *
    * «Scegli quella che cita la legge»: in cinque fascicoli solo la motivazione
-   * attesa nominava una disposizione (art. 5, art. 4a) — 35 combinazioni su 98,
+   * attesa nominava una disposizione (art. 5, art. 4 bis) — 35 combinazioni su 98,
    * e dove valeva era infallibile. Ora anche un'alternativa nomina la
    * disposizione di contrasto che docs/v5/LEGAL_LEARNING_MATRIX.md associa al
    * caso: l'allegato III dove l'attesa dice art. 5, l'art. 5 dove l'attesa dice
-   * art. 50, l'art. 10 dove l'attesa dice art. 4a. Sbagliare la norma giusta è
+   * art. 50, l'art. 10 dove l'attesa dice art. 4 bis. Sbagliare la norma giusta è
    * esattamente l'errore che il gioco deve poter misurare.
    *
    * «Scarta quelle che minimizzano»: in AX-115, AX-128 e AX-134 entrambe le

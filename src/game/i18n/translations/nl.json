@@ -879,7 +879,7 @@
         "consequenceWrong": "De aanbieder leert de verkeerde les: de volgende keer zoekt hij helemaal niet naar bias. Het verschil keert terug naar veertien procentpunten en deze keer meet niemand het.",
         "motivations": [
           "Artikel 4 bis staat verwerking van bijzondere persoonsgegevens toe om bias op te sporen, maar onder zes cumulatieve voorwaarden. Doorgifte aan een derde partij en ontbrekende vastlegging van de noodzaak schenden er twee. De verwerking is onrechtmatig, ook als de correctie werkte.",
-          "De aanbieder verwerkte gegevens over etnische afkomst en gezondheid van sollicitanten. Het systeem moet worden geblokkeerd totdat uitsluitend methoden zonder gevoelige gegevens worden gebruikt, want geen enkele controle op vooringenomenheid rechtvaardigt dat gebruik: artikel 10 over datagovernance voorziet geen uitzondering.",
+          "De aanbieder verwerkte gegevens over etnische afkomst en gezondheid van sollicitanten. Het systeem moet worden geblokkeerd totdat uitsluitend methoden zonder gevoelige gegevens worden gebruikt, want artikel 10 verplicht sowieso al tot onderzoek naar bias, en daarvoor zijn bijzondere categorieën persoonsgegevens niet nodig.",
           "De bias is gecorrigeerd en de kloof is verdwenen. Dat resultaat toont aan dat de verwerking evenredig was; het aanvullen van het register volstaat."
         ],
         "debriefQuestions": [
@@ -1071,7 +1071,7 @@
         "consequenceCorrect": "De emotiecamera’s worden verwijderd. Docenten bepalen groepen weer door met hun leerlingen te praten. Het meisje van dertien keert terug naar haar klas.",
         "consequenceWrong": "Het systeem wordt uitgebreid naar gangen en kantine. Leerlingen leren acht uur per dag het „juiste” gezicht op te zetten. Angstklachten op school verdubbelen. Het dashboard meldt: „Emotioneel klimaat: optimaal.”",
         "motivations": [
-          "De emotionele indelingen worden niet meegedeeld en zijn niet aanvechtbaar: logboeken, documentatie en een klachtenkanaal ontbreken en moeten erbij, zoals bij elk systeem met een hoog risico uit bijlage III, punt 3.",
+          "De emotionele indelingen worden niet meegedeeld en zijn niet aanvechtbaar: logboeken, documentatie en een klachtenkanaal ontbreken en moeten erbij, zoals bij elk systeem met een hoog risico uit bijlage III, punt 1, c).",
           "Emoties afleiden in een onderwijsinstelling is verboden, artikel 5. De uitzonderingen zijn hier niet van toepassing.",
           "Neurodivergente en introverte leerlingen belanden stelselmatig in de risicogroepen: het model moet opnieuw worden afgesteld op representatievere gegevens."
         ],
@@ -1482,7 +1482,7 @@
       },
       "norm_lavoro_alto_rischio": {
         "title": "AI-systemen met een hoog risico op het werk",
-        "reference": "AI-verordening — bijlage III, werkgelegenheid en personeelsbeheer",
+        "reference": "AI-verordening — bijlage III, punt 4 (werkgelegenheid, personeelsbeheer en toegang tot zelfstandige arbeid)",
         "explanation": "AI-systemen voor werving, selectie, beoordeling en aansturing van werknemers worden als hoog risico ingedeeld. Ze vereisen risicobeheer, gegevenskwaliteit, effectief menselijk toezicht, logboeken en informatie voor de betrokken personen.",
         "democraticFunction": "Toegang tot werk mag niet afhangen van ondoorzichtige indelingen die begrip, mobiliteit en bezwaar onmogelijk maken.",
         "notMeaning": "Niet elk digitaal HR-instrument is verboden. Systemen die mensen selecteren, beoordelen of aansturen, vereisen stevige waarborgen.",
@@ -1583,7 +1583,7 @@
       },
       "norm_edtech": {
         "title": "Leerplatforms en beslissingen met gevolgen",
-        "reference": "AI-verordening — bijlage III, onderwijs en beroepsopleiding",
+        "reference": "AI-verordening — bijlage III, punt 3 (onderwijs en beroepsopleiding)",
         "explanation": "AI-systemen die in het onderwijs worden gebruikt om te beoordelen, te begeleiden of te beslissen over toegang tot leertrajecten en kansen, hebben een hoog risico. Zij vereisen effectief menselijk toezicht, gegevenskwaliteit en gegevensminimalisatie, uitleg aan docenten, leerlingen en gezinnen en een mogelijkheid tot bezwaar. Een leerhulpmiddel mag geen automatisch oordeel worden.",
         "notMeaning": "Niet elk leerplatform is verboden. Het regime hangt af van de gevolgen voor onderwijskansen en van effectief menselijk toezicht.",
         "democraticFunction": "Onderwijskansen mogen niet afhangen van een ondoorzichtige score die docenten volgen en waartegen gezinnen geen bezwaar kunnen maken.",

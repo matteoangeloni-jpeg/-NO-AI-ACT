@@ -100,7 +100,7 @@ export const LEGAL_MATRIX: LegalMatrixRow[] = [
     // Inserito nell'AI Act dal Digital Omnibus: non classifica un sistema,
     // autorizza un trattamento a sei condizioni cumulative.
     provision: 'art4a',
-    articleRef: 'Reg. (UE) 2024/1689 (mod. Reg. UE 2026/1744), art. 4a',
+    articleRef: 'Reg. (UE) 2024/1689 (mod. Reg. UE 2026/1744), art. 4 bis',
     normIds: ['norm_bias_detection'],
     caseIds: ['case_bias']
   },
@@ -249,7 +249,7 @@ export const CASE_OBJECTIVES: CaseObjectiveMap[] = [
      * giuridica mancante.
      *
      * `mis_high_risk_means_banned` copre l'altro errore, speculare: rispondere
-     * «vietata» a un trattamento che l'articolo 4a espressamente consente.
+     * «vietata» a un trattamento che l'articolo 4 bis espressamente consente.
      */
     caseId: 'case_bias',
     primaryObjective: 'obj_decisive_evidence',

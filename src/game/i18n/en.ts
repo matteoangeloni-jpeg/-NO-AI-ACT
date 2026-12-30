@@ -768,7 +768,7 @@ export const en: Locale = {
       consequenceWrong: "The provider learns the wrong lesson: next time it will not look for the bias at all. The gap returns to fourteen points, and this time nobody measures it.",
       motivations: [
         "Article 4a allows special-category data to be processed to find bias, but on six cumulative conditions: the transfer to a third party and the records' silence on necessity knock out two. The processing is unlawful even though the correction worked.",
-        "The provider processed applicants' ethnic origin and health data: the system must be blocked until methods that touch no sensitive data are used instead, because any use of these categories in staff selection is barred in principle and no bias check can justify it: Article 10 on data governance provides no exception.",
+        "The provider processed applicants' ethnic origin and health data: the system must be blocked until methods that touch no sensitive data are used instead, because Article 10 already requires bias to be examined and that examination does not need special categories of data.",
         "The bias was corrected and the gap closed: the result shows the processing was proportionate, so completing the records is enough."
       ],
       debriefQuestions: [
@@ -1049,7 +1049,7 @@ export const en: Locale = {
         'compose the "right" face eight hours a day. School anxiety cases double. ' +
         'The dashboard reports: "emotional climate: optimal".',
       motivations: [
-        "The emotional classifications are neither notified nor contestable: logs, documentation and a complaint channel are missing and must be added, as for any high-risk system under Annex III, point 3.",
+        "The emotional classifications are neither notified nor contestable: logs, documentation and a complaint channel are missing and must be added, as for any high-risk system under Annex III, point 1(c).",
         "Emotion inference in an educational institution: prohibited practice (art. 5), save exceptions that do not apply here.",
         "Neurodivergent and introverted students end up systematically in the at-risk groups: the model must be recalibrated on more representative data."
       ],
@@ -1371,7 +1371,7 @@ export const en: Locale = {
     },
     norm_lavoro_alto_rischio: {
       title: 'High-risk systems at work',
-      reference: 'AI Act — Annex III (employment and workers management)',
+      reference: 'AI Act — Annex III, point 4 (employment, workers management and access to self-employment)',
       explanation:
         'AI systems used for recruitment, selection, evaluation and management ' +
         'of workers are classified as high-risk: they require risk management, ' +
@@ -1468,7 +1468,7 @@ export const en: Locale = {
     },
     norm_edtech: {
       title: "Learning platforms and relevant decisions",
-      reference: "AI Act — Annex III (education and vocational training)",
+      reference: "AI Act — Annex III, point 3 (education and vocational training)",
       explanation: "AI systems used in education to assess, guide or decide access to paths and opportunities are high-risk. They require effective human oversight, data quality and minimisation, explainability toward teachers, students and families, and a way to challenge. A teaching support must not become an automated verdict.",
       notMeaning: "This does not mean that every learning platform is banned: the regime depends on the effect on students' opportunities and on the presence of effective human control.",
       democraticFunction: "Educational opportunities cannot depend on an opaque score that teachers follow and families cannot challenge.",
