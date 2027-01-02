@@ -174,11 +174,36 @@ async function waitForExposureAlignment(timeout = 10000) {
   return false;
 }
 
+/**
+ * ASPETTA CHE LA PAGINA SI SIA RIASSESTATA, POI CONTROLLA.
+ *
+ * Il riquadro disegnato si ricava dalla posizione del canvas adesso; quello del
+ * pulsante accessibile è uno stile in linea scritto dal livello azioni su un
+ * fotogramma precedente (`ActionLayer.sync`, su POST_STEP). Quando il canvas si
+ * sposta — l'avviso d'uso si richiude dopo otto secondi e il gioco si riprende
+ * la fascia alta, 53 px — i due valori restano in disaccordo finché il livello
+ * non riscrive le posizioni. Il 2 gennaio 2027 la CI ha segnato tutti e cinque
+ * i pulsanti del pannello «nuova partita» come disallineati di esattamente
+ * 53 px, con larghezze e altezze identiche: la firma di uno sfasamento
+ * temporale, non di un pulsante fuori posto.
+ *
+ * Lo script lo sapeva già: sulla schermata del fascicolo aspettava
+ * l'allineamento prima di controllare. Mancava sul titolo e sul pannello, che
+ * sono proprio quelli che cadono. Qui l'attesa diventa esplicita per tutte e
+ * tre, e un'attesa che scade è un fallimento dichiarato: un disallineamento che
+ * non si ricompone resta rosso, e la tolleranza non è stata toccata.
+ */
+async function requireExposureAlignment(where) {
+  if (await waitForExposureAlignment()) return;
+  fail.push(`${where}: l'anello di fuoco non si è mai allineato ai pulsanti disegnati entro 10 secondi`);
+}
+
 await page.addInitScript((seed) => localStorage.setItem('no-ai-act-save-v2', seed), SEED);
 await page.goto(`${BASE}/play/?lang=it`, { waitUntil: 'load' });
 await waitScene('Title', 40000);
 await page.waitForTimeout(700);
 
+await requireExposureAlignment('titolo');
 const title = await checkExposure('titolo');
 if (title.front.length === 0) fail.push('titolo: nessun pulsante disegnato trovato — il contrassegno del lato disegnato non arriva');
 
@@ -190,6 +215,7 @@ await page.evaluate(() => {
   if (start) start.click();
 });
 await page.waitForTimeout(900);
+await requireExposureAlignment('pannello nuova partita');
 const panel = await checkExposure('pannello nuova partita');
 const leaked = (await exposed()).map((x) => x.label).filter((l) => behind.includes(l));
 if (leaked.length) fail.push(`pannello: il TAB raggiunge ancora ciò che sta dietro: ${JSON.stringify(leaked)}`);
@@ -268,7 +294,7 @@ await page.waitForFunction(() => {
   return labels.some((label) => /ESAMINA I REPERTI/i.test(label))
     && labels.some((label) => /MAPPA/i.test(label));
 }, undefined, { timeout: 10000 });
-await waitForExposureAlignment();
+await requireExposureAlignment('fascicolo');
 await checkExposure('fascicolo');
 
 // conto le transizioni di scena da un unico punto (il piano della scena),
